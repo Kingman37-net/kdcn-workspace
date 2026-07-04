@@ -1,0 +1,397 @@
+pkg updata && upgrade -yy
+exit
+apt update
+pkg upgrade -yy
+whom
+apt install git nano curl wget python3-pip neofetch htop -y
+exit
+cd
+pkg install figlet toilet termux-api -y
+nano ~/.bashrc
+source ~/.bashrc
+nano ~/.bashrc
+source ~/.bashrc
+nano ~/.bashrc
+source ~/.bashrc
+pkg update && pkg upgrade -y
+pkg install rclone -y
+rclone config
+rclone ls gdrive
+rclone help backends
+drive
+rclone help backends drive
+rclone config
+rclone ls gdrive
+rclone sync ~/KDCN37K gdrive:KDCN37K
+rclone lsd gdrive:
+rclone tree gdrive:KDCN37K
+exit
+pkg update && pkg upgrade -y
+pkg install git python -y
+git --version
+python --version
+pip --version
+cd ~
+git clone https://github.com/alfredredbird/tookie-osint.git
+cd tookie-osint
+ls
+chmod +x install.sh
+bash install.sh
+tookie-osint -h
+tookie-osint
+ls
+python brib.py -h
+exit
+Use web browser to automatically authenticate rclone with remote?
+If not sure try Y. If Y failed, try N.
+y) Yes (default)
+n) No
+y/n> n
+Option config_token.
+For this to work, you will need rclone available on a machine that has
+a web browser available.
+For more help and alternate methods see: https://rclone.org/remote_setup/
+Execute the following on the machine with the web browser (same rclone
+version recommended):
+Use web browser to automatically authenticate rclone with remote?
+If not sure try Y. If Y failed, try N.
+y) Yes (default)
+n) No
+y/n> n
+Option config_token.
+For this to work, you will need rclone available on a machine that has
+a web browser available.
+For more help and alternate methods see: https://rclone.org/remote_setup/
+Execute the following on the machine with the web browser (same rclone
+version recommended):
+clear
+Use web browser to automatically authenticate rclone with remote?
+If not sure try Y. If Y failed, try N.                     
+y) Yes (default)
+n) No
+y/n> n
+Option config_token.                                       For this to work, you will need rclone available on a machine that has
+a web browser available.
+For more help and alternate methods see: https://rclone.org/remote_setup/
+Execute the following on the machine with the web browser (same rclone
+version recommended):
+nano ~/.bashrc
+source ~/.bashrc
+ls ~
+rclone tree gdrive:KDCN37K
+clear
+rclone copy gdrive:KDCN37K ~/KDCN37K
+ls ~/KDCN37K
+tree ~/KDCN37K -L 2
+pkg install tree
+tree ~/KDCN37K
+tree ~/KDCN37K -L 2
+rclone sync ~/KDCN37K gdrive:KDCN37K
+nano ~/.bashrc
+source ~/.bashrc
+cd
+Ls
+ls
+rclone sync ~/KDCN37K gdrive:KDCN37K --exclude "**/.git/**"
+tree ~/KDCN37K
+ls ~/KDCN37K
+rclone lsd gdrive:
+exit
+ls
+cd
+ls
+restore-kdcn
+clear
+ls
+tree ~/ls
+ls tress
+clear
+ls
+ls -l ~/n
+rm -r ~/n
+ls
+clear
+kdcn
+mkdir -p ~/KDCN37K/{Recovery,Scripts,Configs}
+tree ~/KDCN37K -L 1
+cd
+mv ~/tookie-osint ~/KDCN37K/Tools/
+ls ~/KDCN37K/Tools
+tree ~/KDCN37K/Tools -L 2
+backup
+rclone tree gdrive:KDCN37K
+kdcn
+mv ~/KDCN37K/Tools/tookie-osint ~/KDCN37K/Tools/OSINT/
+tree ~/KDCN37K/Tools -L 2
+clear
+exit
+mkdir -p ~/KDCN37K/Configs ~/KDCN37K/Recovery ~/KDCN37K/Scripts ~/KDCN37K/Backups/Ubuntu
+cp ~/.bashrc ~/KDCN37K/Configs/bashrc
+ls ~/KDCN37K/Configs
+cp ~/.termux/colors.properties ~/KDCN37K/Configs/colors.properties
+ls ~/KDCN37K/Configs
+cp ~/.termux/termux.properties ~/KDCN37K/Configs/termux.properties
+ls ~/KDCN37K/Configs
+cp ~/.termux/font.ttf ~/KDCN37K/Configs/font.ttf
+ls ~/KDCN37K/Configs
+cp ~/.config/rclone/rclone.conf ~/KDCN37K/Configs/rclone.conf
+ls ~/KDCN37K/Configs
+tree ~/KDCN37K/Configs
+nano ~/KDCN37K/Configs/aliases.sh
+nano ~/KDCN37K/Recovery/restore.sh
+cd
+nano ~/KDCN37K/Recovery/restore.sh
+kdcn37k
+kdcn
+nano ~/KDCN37K/Recovery/restore.sh
+nano ~/KDCN37K/Configs/aliases.sh
+chmod +x ~/KDCN37K/Configs/aliases.sh
+nano ~/KDCN37K/Recovery/restore.sh
+chmod +x ~/KDCN37K/Recovery/restore.sh
+nano ~/KDCN37K/Recovery/install.sh
+chmod +x ~/KDCN37K/Recovery/install.sh
+nano ~/KDCN37K/Recovery/first_boot.sh
+chmod +x ~/KDCN37K/Recovery/first_boot.sh
+nano ~/KDCN37K/Recovery/README.md
+nano ~/KDCN37K/Scripts/backup.sh
+chmod +x ~/KDCN37K/Scripts/backup.sh
+nano ~/KDCN37K/Scripts/update.sh
+chmod +x ~/KDCN37K/Scripts/update.sh
+nano ~/KDCN37K/Scripts/clean.sh
+chmod +x ~/KDCN37K/Scripts/clean.sh
+nano ~/KDCN37K/Scripts/system-info.sh
+chmod +x ~/KDCN37K/Scripts/system-info.sh
+nano ~/KDCN37K/Scripts/start-vnc.sh
+chmod +x ~/KDCN37K/Scripts/start-vnc.sh
+nano ~/KDCN37K/Scripts/stop-vnc.sh
+chmod +x ~/KDCN37K/Scripts/stop-vnc.sh
+mkdir -p ~/KDCN37K/Backups/Ubuntu
+tree ~/KDCN37K
+cd
+tree ~/KDCN37K -L 2
+tree ~/KDCN37K
+tree ~/KDCN37K -L 1
+nano ~/KDCN37K/VERSION
+nano ~/KDCN37K/CHANGELOG.md
+nano ~/KDCN37K/README.md
+nano ~/KDCN37K/LICENSE
+tree ~/KDCN37K -L 1
+rclone sync ~/KDCN37K gdrive:KDCN37K --progress
+exit
+python brib.py -U usernames.txt
+cd ~/KDCN37K/Tools/OSINT/GhostTrack
+python GhostTR.py
+cd ~/KDCN37K/Tools/OSINT/UserFinder
+bash UserFinder.sh
+cd
+python brib.py -u kingman254k
+kdcn
+python brib.py -u kingman254k
+python brib.py -u "$USERNAME"
+pkg install jq -y
+cd ~/KDCN37K/Tools/OSINT/UserFinder
+bash UserFinder.sh
+KINGMAN254K
+UserFinder.sh
+cd ~/KDCN37K/Tools/OSINT/UserFinder
+bash UserFinder.sh
+clear
+pkg install jq
+clear
+cd
+pkg install jq
+exit
+7)
+bash ~/KDCN37K/Scripts/webdev.sh
+exit
+clear
+ls ~/KDCN37K
+tree ~/KDCN37K -L 1
+rclone sync ~/KDCN37K gdrive:KDCN37K --progress
+clear
+nano ~/KDCN37K/Scripts/backup.sh
+chmod +x ~/KDCN37K/Scripts/backup.sh
+bash ~/KDCN37K/Scripts/backup.sh
+nano ~/KDCN37K/Scripts/update.sh
+chmod +x ~/KDCN37K/Scripts/update.sh
+bash ~/KDCN37K/Scripts/update.sh
+nano ~/KDCN37K/Scripts/clean.sh
+chmod +x ~/KDCN37K/Scripts/clean.sh
+bash ~/KDCN37K/Scripts/clean.sh
+nano ~/KDCN37K/Scripts/system-info.sh
+chmod +x ~/KDCN37K/Scripts/system-info.sh
+bash ~/KDCN37K/Scripts/system-info.sh
+nano ~/KDCN37K/Scripts/start-vnc.sh
+chmod +x ~/KDCN37K/Scripts/start-vnc.sh
+bash ~/KDCN37K/Scripts/start-vnc.sh
+nano ~/KDCN37K/Scripts/stop-vnc.sh
+chmod +x ~/KDCN37K/Scripts/stop-vnc.sh
+nano ~/KDCN37K/Recovery/install.sh
+chmod +x ~/KDCN37K/Recovery/install.sh
+bash ~/KDCN37K/Recovery/install.sh
+nano ~/KDCN37K/Recovery/restore.sh
+chmod +x ~/KDCN37K/Recovery/restore.sh
+bash ~/KDCN37K/Recovery/restore.sh
+nano ~/KDCN37K/Recovery/first_boot.sh
+chmod +x ~/KDCN37K/Recovery/first_boot.sh
+bash ~/KDCN37K/Recovery/first_boot.sh
+pip install --upgrade pip
+cd
+pip install --upgrade pip
+python -m pip install --upgrade pip
+python --version
+pip --version
+clear
+pkg update -y && pkg upgrade -y
+pip install requests
+pip install -U requests
+pip install -r requirements.txt
+pip install --upgrade pip
+python -m pip install --upgrade pip
+pkg update -y && pkg upgrade -y
+cd ~/KDCN37K/Tools/OSINT/tookie-osint
+pip install -r requirements.txt
+cd ~/KDCN37K/Tools/OSINT/GhostTrack
+pip install -r requirements.txt
+cd ~/KDCN37K
+bash Scripts/backup.sh
+nano ~/KDCN37K/Scripts/setup-python.sh
+chmod +x ~/KDCN37K/Scripts/setup-python.sh
+bash ~/KDCN37K/Scripts/setup-python.sh
+cd ~/KDCN37K
+bash Scripts/backup.sh
+find ~/KDCN37K -type d -name ".git" -exec rm -rf {} +
+bash ~/KDCN37K/Scripts/backup.sh
+find ~/KDCN37K -type d -name ".git"
+tree ~/KDCN37K -L 1
+nano ~/KDCN37K/Scripts/backup.sh
+chmod +x ~/KDCN37K/Scripts/backup.sh
+bash ~/KDCN37K/Scripts/backup.sh
+ls ~/KDCN37K/Backups
+ls ~/KDCN37K/Backups/History
+cat ~/KDCN37K/Backups/backup.log
+pkg list-installed
+nano ~/KDCN37K/Scripts/backup.sh
+chmod +x ~/KDCN37K/Scripts/backup.sh
+bash ~/KDCN37K/Scripts/backup.sh
+cd
+backup
+rclone lsd gdrive:
+pkg update && pkg upgrade -y
+tree ~/KDCN37K -L 1
+kdcn
+nano ~/KDCN37K/Scripts/osint-center.sh
+chmod +x ~/KDCN37K/Scripts/osint-center.sh
+bash ~/KDCN37K/Scripts/osint-center.sh
+ls -la ~/KDCN37K/Tools/OSINT/GhostTrack
+ls -la ~/KDCN37K/Tools/OSINT/UserFinder
+ls -la ~/KDCN37K/Tools/OSINT/tookie-osint
+find ~/KDCN37K/Tools/OSINT -maxdepth 2 -name "*.py"
+nano ~/KDCN37K/Scripts/osint-center.sh
+chmod +x ~/KDCN37K/Scripts/osint-center.sh
+bash ~/KDCN37K/Scripts/osint-center.sh
+cd ~/KDCN37K/Tools/OSINT/tookie-osint
+python brib.py -u kingman254k
+python ~/KDCN37K/Tools/OSINT/tookie-osint/brib.py -u kingman254k
+cd
+cd ~/KDCN37K/Tools/OSINT/tookie-osint
+read -p "Username: " USER
+pkg install jq
+cd
+python brib.py -u kingman254k
+cd ~/KDCN37K/Tools/OSINT/tookie-osint
+read -p "Username: " USER
+python brib.py -u kingman254k
+cd
+cd ~/KDCN37K/Tools/OSINT/GhostTrack
+python GhostTR.py
+cd
+kdcn
+nano ~/KDCN37K/Scripts/webdev.sh
+chmod +x ~/KDCN37K/Scripts/webdev.sh
+7)
+bash ~/KDCN37K/Scripts/webdev.sh
+clear
+cd
+exit
+ls
+clear
+exit
+pkg update && pkg upgrade -y
+cd
+pkg update && pkg upgrade -y
+pkg install python -y
+pkg install git -y
+pip install requests
+cd /sdcard/Download
+python main.py
+python main.py --help
+pip install package_name
+clear
+python main.py
+cd
+pkg update -y && pkg upgrade -y
+pkg install git -y
+git clone https://github.com/nomi-cracker/NOMI-CYBER-X-NETWORK-TOOLKIT.git
+cd NOMI-CYBER-X-NETWORK-TOOLKIT
+chmod +x install.sh
+bash install.sh
+bash toolkit.sh
+cd
+pkg update -y && pkg upgrade -y
+pkg install git -y
+git clone https://github.com/thehackingsage/hacktronian
+cd hacktronian
+chmod +x hacktronian.py
+python2 hacktronian.py
+pkg install python2
+python2 hacktronian.py
+cd
+chmod +x hacktronian.py
+python2 hacktronian.py
+cd hacktronian
+python2 hacktronian.py
+cd hacktronian
+python2 hacktronian.py
+clear
+cs
+cd
+7)
+bash ~/KDCN37K/Scripts/webdev.sh
+ls
+pkg install php -y
+7)
+bash ~/KDCN37K/Scripts/webdev.sh
+nano ~/KDCN37K/Scripts/cleanup.sh
+chmod +x ~/KDCN37K/Scripts/cleanup.sh
+bash ~/KDCN37K/Scripts/cleanup.sh
+backup
+cd ~/KDCN37K/T-Header
+ls -la
+cd ~/KDCN37K/T-Header
+bash install.sh
+pip install -r requirements.txt
+python main.py
+cd ~/KDCN37K/T-Header
+bash t-header
+cd
+find ~/KDCN37K/T-Header -maxdepth 2 -type f
+kdcn
+find ~/KDCN37K/T-Header -maxdepth 2 -type f
+clear
+cd ~/KDCN37K/T-Header
+ls -la
+t-header.sh
+chmod +x t-header.sh
+bash t-header.sh
+pkg install fzf -y
+bash t-header.sh
+t-header.sh
+bash t-header.sh
+cd
+exit
+bash t-header.sh
+backup
+cd ~/KDCN37K
+bash Scripts/backup.sh
+exit

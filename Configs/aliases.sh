@@ -1,0 +1,5 @@
+alias kdcn='cd ~/KDCN37K'
+alias backup='rclone sync ~/KDCN37K gdrive:KDCN37K'
+alias update='pkg update && pkg upgrade -y'
+alias ll='ls -lah'
+alias tree='tree -C'

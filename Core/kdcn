@@ -1,0 +1,38 @@
+#!/data/data/com.termux/files/usr/bin/bash
+
+clear
+
+bash ~/KDCN37K/Theme/banner.sh
+
+echo
+echo "═══════════════════════════════════════════════"
+echo "        KDCN37K CONTROL CENTER v1.0"
+echo "═══════════════════════════════════════════════"
+echo
+echo "[01] CyberLab"
+echo "[02] Web Development"
+echo "[03] OSINT"
+echo "[04] Projects"
+echo "[05] Backup System"
+echo "[06] Recovery"
+echo "[07] Configurations"
+echo "[08] Update Framework"
+echo "[09] System Status"
+echo "[10] Exit"
+echo
+
+read -p "Select option: " opt
+
+case $opt in
+1) cd ~/KDCN37K/CyberLab ;;
+2) cd ~/KDCN37K/WebDev ;;
+3) cd ~/KDCN37K/OSINT ;;
+4) cd ~/KDCN37K/Projects ;;
+5) bash ~/KDCN37K/Scripts/backup.sh ;;
+6) cd ~/KDCN37K/Recovery ;;
+7) cd ~/KDCN37K/Configs ;;
+8) pkg update && pkg upgrade ;;
+9) bash ~/KDCN37K/Scripts/system-info.sh ;;
+10) exit ;;
+*) echo "Invalid option." ;;
+esac
