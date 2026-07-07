@@ -1,0 +1,34 @@
+#!/data/data/com.termux/files/usr/bin/bash
+
+clear
+
+echo "======================================"
+echo "        KDCN37K CONTROL CENTER"
+echo "======================================"
+
+echo ""
+echo "1. Dashboard"
+echo "2. Backup"
+echo "3. Update"
+echo "4. Storage"
+echo "5. OSINT Center"
+echo "6. Web Development"
+echo "7. System Information"
+echo "8. Health Monitor"
+echo "9. Exit"
+echo ""
+
+read -p "Select option: " choice
+
+case $choice in
+1) bash ~/KDCN37K/Scripts/dashboard.sh ;;
+2) bash ~/KDCN37K/Scripts/backup.sh ;;
+3) bash ~/KDCN37K/Scripts/update.sh ;;
+4) bash ~/KDCN37K/Scripts/storage.sh ;;
+5) bash ~/KDCN37K/Scripts/osint-center.sh ;;
+6) bash ~/KDCN37K/Scripts/webdev.sh ;;
+7) bash ~/KDCN37K/Scripts/system-info.sh ;;
+8) bash ~/KDCN37K/Scripts/health-monitor.sh ;;
+9) exit ;;
+*) echo "Invalid option." ;;
+esac
