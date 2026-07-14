@@ -22,3 +22,4 @@ Thumbs.db
 
 Backups/Termux/.ssh/
 *.log
+storage/

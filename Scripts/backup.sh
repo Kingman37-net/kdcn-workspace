@@ -24,6 +24,7 @@ rclone sync "$HOME/KDCN37K" gdrive:KDCN37K \
     --copy-links \
     --exclude "**/.git/**" \
     --exclude "Backups/Termux/.termux/shell" \
+    --exclude "**/.ssh/agent/**" \
     --progress
 
 echo ""
@@ -66,9 +67,9 @@ Backup Information
 ------------------
 Backup Name    : KDCN37K
 Version        : 1.0
-Backup Date    : 2026-07-02
-Backup Time    : 11:39 PM
-Backup ID      : 20260702-233938
+Backup Date    : $(date "+%Y-%m-%d")
+Backup Time    : $(date "+%I:%M %p")
+Backup ID      : $(date "+%Y%m%d-%H%M%S")
 Status         : SUCCESS ✓
 
 System Information
@@ -104,7 +105,6 @@ Modules
 ✓ Templates
 ✓ Tools
 ✓ WebDev
-
 Backup Contents
 ---------------
 ✓ Workspace Files
