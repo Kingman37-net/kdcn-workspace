@@ -6,19 +6,28 @@ bash ~/KDCN37K/Theme/banner.sh
 
 echo
 echo "═══════════════════════════════════════════════"
-echo "        KDCN37K CONTROL CENTER v1.0"
+echo "     KDCN37K CONTROL CENTER v2.0"
+echo "     Professional Release"
 echo "═══════════════════════════════════════════════"
 echo
-echo "[01] CyberLab"
-echo "[02] Web Development"
-echo "[03] OSINT"
-echo "[04] Projects"
-echo "[05] Backup System"
-echo "[06] Recovery"
-echo "[07] Configurations"
-echo "[08] Update Framework"
-echo "[09] System Status"
-echo "[10] Exit"
+echo "📦  CORE MODULES:"
+echo "  [01] CyberLab"
+echo "  [02] Web Development"
+echo "  [03] OSINT Center"
+echo "  [04] Projects"
+echo "  [05] Backup System (Google Drive)"
+echo "  [06] Recovery"
+echo "  [07] Configurations"
+echo "  [08] Update Framework"
+echo "  [09] System Status"
+echo ""
+echo "📡  NETWORK (Zero Trust Mode):"
+echo "  [10] Cellular Info (Signal/Tower)"
+echo "  [11] Public IP & Geolocation"
+echo "  [12] VPN/Tunnel Status"
+echo "  [13] Full Network Dashboard"
+echo ""
+echo "  [14] Exit"
 echo
 
 read -p "Select option: " opt
@@ -26,13 +35,81 @@ read -p "Select option: " opt
 case $opt in
 1) cd ~/KDCN37K/CyberLab ;;
 2) cd ~/KDCN37K/WebDev ;;
-3) cd ~/KDCN37K/OSINT ;;
+3) cd ~/KDCN37K/Scripts && bash osint-center.sh ;;
 4) cd ~/KDCN37K/Projects ;;
 5) bash ~/KDCN37K/Scripts/backup.sh ;;
 6) cd ~/KDCN37K/Recovery ;;
 7) cd ~/KDCN37K/Configs ;;
-8) pkg update && pkg upgrade ;;
+8) pkg update && pkg upgrade -y ;;
 9) bash ~/KDCN37K/Scripts/system-info.sh ;;
-10) exit ;;
-*) echo "Invalid option." ;;
+10) 
+    echo ""
+    echo "📡 Cellular Network Info..."
+    echo "═══════════════════════════════════════"
+    if command -v termux-telephony-cellinfo &> /dev/null; then
+        termux-telephony-cellinfo 2>/dev/null | grep -E '"registered"|"operatorName"|"signalStrength"|"cellId"' | sed 's/^[ \t]*//;s/,$//' | sed 's/"//g' || echo "⚠️  No cellular data available"
+    else
+        echo "❌ Termux:API not installed."
+        echo "Run: pkg install termux-api"
+    fi
+    echo ""
+    read -p "Press Enter to return..."
+    ;;
+11)
+    echo ""
+    echo "🌍 Public IP & Geolocation..."
+    echo "═══════════════════════════════════════"
+    if command -v jq &> /dev/null; then
+        curl -s http://ip-api.com/json | jq '{ip, isp, country, region, city, lat, lon}'
+    else
+        echo "⚠️  Install 'jq' for pretty output: pkg install jq"
+        curl -s http://ip-api.com/json
+    fi
+    echo ""
+    read -p "Press Enter to return..."
+    ;;
+12)
+    echo ""
+    echo "🔒 VPN / Tunnel Status..."
+    echo "═══════════════════════════════════════"
+    if ip link show tun0 &> /dev/null; then
+        echo "✅ VPN Tunnel (tun0) is ACTIVE"
+        ip addr show tun0 | grep inet
+    elif ip link show wg0 &> /dev/null; then
+        echo "✅ WireGuard Tunnel (wg0) is ACTIVE"
+        ip addr show wg0 | grep inet
+    else
+        echo "❌ No active VPN/Tunnel interface found."
+    fi
+    echo ""
+    read -p "Press Enter to return..."
+    ;;
+13)
+    echo ""
+    echo "🌐 Full Network Dashboard (Zero Trust Mode)"
+    echo "═══════════════════════════════════════"
+    echo ""
+    echo "📡 CELLULAR:"
+    termux-telephony-cellinfo 2>/dev/null | grep -E '"operatorName"|"signalStrength"' | sed 's/^[ \t]*//' || echo "⚠️  No cellular data"
+    echo ""
+    echo "🌍 PUBLIC IP:"
+    curl -s ifconfig.me || echo "⚠️  Offline"
+    echo ""
+    echo "🔒 VPN STATUS:"
+    if ip link show tun0 &> /dev/null || ip link show wg0 &> /dev/null; then
+        echo "✅ Tunnel Active"
+    else
+        echo "❌ No Tunnel"
+    fi
+    echo ""
+    read -p "Press Enter to return..."
+    ;;
+14) 
+    echo "Exiting KDCN37K Control Center..."
+    exit 0
+    ;;
+*) 
+    echo "❌ Invalid option. Please select 1-14."
+    read -p "Press Enter to continue..."
+    ;;
 esac
