@@ -27,7 +27,8 @@ echo "  [11] Public IP & Geolocation"
 echo "  [12] VPN/Tunnel Status"
 echo "  [13] Full Network Dashboard"
 echo ""
-echo "  [14] Exit"
+echo "  [14] Launch Automation Engine (n8n)"
+echo "  [15] Exit"
 echo
 
 read -p "Select option: " opt
@@ -104,12 +105,18 @@ case $opt in
     echo ""
     read -p "Press Enter to return..."
     ;;
-14) 
+14)
+    echo "🚀 Launching n8n Automation Engine..."
+    echo "🌐 Open your browser: http://localhost:5678"
+    echo "⚠️  Press CTRL+C to stop the server when done."
+    n8n start
+    ;;
+15) 
     echo "Exiting KDCN37K Control Center..."
     exit 0
     ;;
 *) 
-    echo "❌ Invalid option. Please select 1-14."
+    echo "❌ Invalid option. Please select 1-15."
     read -p "Press Enter to continue..."
     ;;
 esac
