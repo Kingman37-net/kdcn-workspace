@@ -23,3 +23,5 @@ Thumbs.db
 Backups/Termux/.ssh/
 *.log
 storage/
+WebDev/KDCN-Site/
+node_modules/
