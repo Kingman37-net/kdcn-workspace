@@ -1,5 +1,0 @@
-password123
-admin123
-hello123
-letmein
-welcome
