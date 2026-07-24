@@ -1,397 +1,500 @@
-pkg updata && upgrade -yy
+  --card-bg: rgba(255, 255, 255, 0.04);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --nav-bg: #0a1118;
+  --footer-bg: #05080c;
+
+  --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.3);
+  --radius: 16px;
+  --transition: 0.3s ease;
+}
+
+/* Light Theme Overrides */
+body.light {
+  --primary: #0b7fab;
+  --accent: #0077b6;
+  --bg-body: #f0f4f8;
+  --bg-gradient: linear-gradient(180deg, #eef2f5, #ffffff);
+  --text-primary: #111111;
+  --text-muted: #2c3e44;
+  --card-bg: rgba(0, 0, 0, 0.02);
+  --card-border: rgba(0, 0, 0, 0.08);
+  --nav-bg: #f8fafc;
+  --footer-bg: #eef2f5;
+  --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+body.light .card,
+body.light .layer-item,
+body.light .system {
+  background: var(--card-bg);
+  border-color: var(--card-border);
+}
+body.light nav {
+  background: var(--nav-bg);
+  border-bottom-color: var(--card-border);
+}
+body.light nav a {
+  color: var(--text-primary);
+}
+body.light footer {
+  background: var(--footer-bg);
+  color: var(--text-muted);
+}
+body.light .system {
+  background: linear-gradient(135deg, #d4e4f0, #e0edf5);
+  color: var(--text-primary);
+}
+body.light .system p {
+  color: var(--text-muted);
+}
+
+/* ---------- BASE BODY ---------- */
+body {
+  background: var(--bg-body);
+  background-image: var(--bg-gradient);
+  color: var(--text-primary);
+  line-height: 1.7;
+  min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ---------- NAVIGATION ---------- */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--card-border);
+  z-index: 999;
+  padding: 0.8rem 1rem;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.logo img {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+.nav-menu {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+  align-items: center;
+}
+.nav-menu a {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color var(--transition);
+  position: relative;
+}
+.nav-menu a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--accent);
+  transition: width var(--transition);
+}
+.nav-menu a:hover {
+  color: var(--accent);
+}
+.nav-menu a:hover::after {
+  width: 100%;
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+  padding: 0 0.5rem;
+  color: var(--text-primary);
+  transition: transform 0.2s;
+}
+.theme-toggle:hover {
+  transform: rotate(20deg);
+}
+
+/* Hamburger (Mobile) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+}
+.bar {
+  width: 26px;
+  height: 3px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: 0.3s;
+}
+
+/* ---------- HERO SECTION ---------- */
+.hero {
+  text-align: center;
+  padding: 140px 20px 80px;
+}
+.hero h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text-primary);
+}
+.hero h1 span {
+  color: var(--accent);
+}
+.hero p {
+  margin-top: 15px;
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.hero-buttons {
+  margin-top: 30px;
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ---------- BUTTONS ---------- */
+.btn {
+  display: inline-block;
+  padding: 14px 36px;
+  border-radius: 40px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all var(--transition);
+  border: none;
+  cursor: pointer;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #000000;
+  box-shadow: 0 4px 20px var(--accent-glow);
+}
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px var(--accent-glow);
+}
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+.btn-secondary:hover {
+  background: var(--accent);
+  color: #0a0f14;
+}
+
+/* ---------- SECTIONS ---------- */
+section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 70px 20px;
+}
+.section-title {
+  text-align: center;
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 50px;
+  color: var(--text-primary);
+}
+.section-title span {
+  color: var(--accent);
+}
+
+/* ---------- CARDS (General) ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 30px;
+  transition: all var(--transition);
+}
+.card:hover {
+  transform: translateY(-8px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 40px rgba(0, 209, 255, 0.08);
+}
+.card h3 {
+  color: var(--accent);
+  margin-bottom: 10px;
+  font-size: 1.3rem;
+}
+.card p {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+/* ---------- LAYER GRID (5 Layers) ---------- */
+.layer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+.layer-item {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 22px 16px;
+  text-align: center;
+  transition: all var(--transition);
+}
+.layer-item:hover {
+  border-color: var(--accent);
+  transform: scale(1.02);
+}
+.layer-item h4 {
+  color: var(--accent);
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+.layer-item p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ---------- SYSTEM PHILOSOPHY BLOCK ---------- */
+.system {
+  background: linear-gradient(135deg, #07141d, #0b1f2c);
+  border-radius: 20px;
+  padding: 60px 35px;
+  text-align: center;
+  margin-top: 10px;
+  border: 1px solid var(--card-border);
+}
+.system h2 {
+  font-size: 2rem;
+  color: var(--text-primary);
+  margin-bottom: 15px;
+}
+.system p {
+  max-width: 820px;
+  margin: 0 auto;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+.system p br {
+  display: block;
+  content: '';
+  margin: 8px 0;
+}
+
+/* ---------- TEXT BLOCK (About / Services) ---------- */
+.text-block {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 1.08rem;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+  background: var(--footer-bg);
+  text-align: center;
+  padding: 35px 20px;
+  border-top: 1px solid var(--card-border);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+footer span {
+  color: var(--accent);
+  font-weight: 600;
+}
+footer p:last-child {
+  margin-top: 4px;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+/* ---------- FLOATING SOCIAL ICONS ---------- */
+.social-fixed {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 999;
+}
+.social-fixed img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s;
+}
+.social-fixed img:hover {
+  transform: scale(1.1);
+}
+
+/* ---------- RESPONSIVE (Mobile First) ---------- */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-menu {
+    position: fixed;
+    left: -100%;
+    top: 70px;
+    flex-direction: column;
+    background: var(--nav-bg);
+    width: 100%;
+    text-align: center;
+    padding: 2rem 0;
+    gap: 1.8rem;
+    border-bottom: 1px solid var(--card-border);
+    transition: left 0.3s ease;
+    backdrop-filter: blur(12px);
+  }
+  .nav-menu.active {
+    left: 0;
+  }
+  .nav-container .theme-toggle {
+    order: 2;
+  }
+
+  .hero {
+    padding-top: 120px;
+  }
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .layer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .system {
+    padding: 40px 20px;
+  }
+  .system h2 {
+    font-size: 1.6rem;
+  }
+
+  .social-fixed img {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .layer-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero h1 {
+    font-size: 1.7rem;
+  }
+  .btn {
+    padding: 12px 24px;
+    font-size: 0.9rem;
+  }
+}
+EOF
+
+nano ~/KDCN37K/WebDev/KDCN-Development/public/index.html
+nano ~/KDCN37K/WebDev/KDCN-Development/public/about.html
+nano ~/KDCN37K/WebDev/KDCN-Development/public/index.html
 exit
-apt update
-pkg upgrade -yy
-whom
-apt install git nano curl wget python3-pip neofetch htop -y
-exit
+nano ~/KDCN37K/Core/kdcn
+cd ~/KDCN37K
+git add WebDev/KDCN-Development/
+git commit -m "🏗️ Added KDCN Digital Platform - full enterprise ecosystem (Public layer + Assets)"
+git push
+git status
+# 1. Set your identity
+git config --global user.email "kingmandigitalcybernetwork@gmail.com"
+git config --global user.name "KINGMAN -KDCN 37K"
+# 2. Force-add the ignored folder
+git add -f WebDev/KDCN-Development/
+# 3. Commit
+git commit -m "🏗️ Added KDCN Digital Platform - full enterprise ecosystem (Public layer + Assets)"
+# 4. Push
+git push
+git status
+# 1. Remove the submodule pointer from Git
+git rm --cached WebDev/KDCN-Development
+# 2. Delete the inner .git folder (so it stops being a separate repo)
+rm -rf WebDev/KDCN-Development/.git
+# 3. Now add the actual files
+git add WebDev/KDCN-Development/
+# 4. Clean up other leftover files (optional but recommended)
+git add Core/kdcn
+git rm --cached package-lock.json package.json 2>/dev/null
+rm -f Core/kdcn_v2_backup
+# 5. Commit everything properly
+git commit -m "🏗️ Added KDCN Digital Platform files (fixed submodule issue)"
+# 6. Push
+git push
+git stauts
+git statu
+git status
+pkg update && pkg upgrade -y
+pkg install git python nodejs -y
+git clone https://github.com/cedroid/groq-bot.git
+cd groq-bot
+chmod +x bot.sh
+bash bot.sh
+bot start
+bot
+statis
+status
+bot -status
+bot -start
+info
+INFO
+bot config
+bot reindex
+bot config
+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
+bot reindex
+bot start
+ls -la ~/groq-bot/
+cd ~/groq-bot
+bash bot.sh
 cd
-pkg install figlet toilet termux-api -y
-nano ~/.bashrc
-source ~/.bashrc
-nano ~/.bashrc
-source ~/.bashrc
-nano ~/.bashrc
-source ~/.bashrc
-pkg update && pkg upgrade -y
-pkg install rclone -y
-rclone config
-rclone ls gdrive
-rclone help backends
-drive
-rclone help backends drive
-rclone config
-rclone ls gdrive
-rclone sync ~/KDCN37K gdrive:KDCN37K
-rclone lsd gdrive:
-rclone tree gdrive:KDCN37K
-exit
-pkg update && pkg upgrade -y
-pkg install git python -y
-git --version
-python --version
-pip --version
+ls -la ~/groq-bot/
+cd ~/groq-bot
+bash bot.sh
 cd ~
-git clone https://github.com/alfredredbird/tookie-osint.git
-cd tookie-osint
-ls
-chmod +x install.sh
-bash install.sh
-tookie-osint -h
-tookie-osint
-ls
-python brib.py -h
-exit
-Use web browser to automatically authenticate rclone with remote?
-If not sure try Y. If Y failed, try N.
-y) Yes (default)
-n) No
-y/n> n
-Option config_token.
-For this to work, you will need rclone available on a machine that has
-a web browser available.
-For more help and alternate methods see: https://rclone.org/remote_setup/
-Execute the following on the machine with the web browser (same rclone
-version recommended):
-Use web browser to automatically authenticate rclone with remote?
-If not sure try Y. If Y failed, try N.
-y) Yes (default)
-n) No
-y/n> n
-Option config_token.
-For this to work, you will need rclone available on a machine that has
-a web browser available.
-For more help and alternate methods see: https://rclone.org/remote_setup/
-Execute the following on the machine with the web browser (same rclone
-version recommended):
-clear
-Use web browser to automatically authenticate rclone with remote?
-If not sure try Y. If Y failed, try N.                     
-y) Yes (default)
-n) No
-y/n> n
-Option config_token.                                       For this to work, you will need rclone available on a machine that has
-a web browser available.
-For more help and alternate methods see: https://rclone.org/remote_setup/
-Execute the following on the machine with the web browser (same rclone
-version recommended):
-nano ~/.bashrc
-source ~/.bashrc
-ls ~
-rclone tree gdrive:KDCN37K
-clear
-rclone copy gdrive:KDCN37K ~/KDCN37K
-ls ~/KDCN37K
-tree ~/KDCN37K -L 2
-pkg install tree
-tree ~/KDCN37K
-tree ~/KDCN37K -L 2
-rclone sync ~/KDCN37K gdrive:KDCN37K
-nano ~/.bashrc
-source ~/.bashrc
-cd
-Ls
-ls
-rclone sync ~/KDCN37K gdrive:KDCN37K --exclude "**/.git/**"
-tree ~/KDCN37K
-ls ~/KDCN37K
-rclone lsd gdrive:
-exit
-ls
-cd
-ls
-restore-kdcn
-clear
-ls
-tree ~/ls
-ls tress
-clear
-ls
-ls -l ~/n
-rm -r ~/n
-ls
-clear
-kdcn
-mkdir -p ~/KDCN37K/{Recovery,Scripts,Configs}
-tree ~/KDCN37K -L 1
-cd
-mv ~/tookie-osint ~/KDCN37K/Tools/
-ls ~/KDCN37K/Tools
-tree ~/KDCN37K/Tools -L 2
-backup
-rclone tree gdrive:KDCN37K
-kdcn
-mv ~/KDCN37K/Tools/tookie-osint ~/KDCN37K/Tools/OSINT/
-tree ~/KDCN37K/Tools -L 2
-clear
-exit
-mkdir -p ~/KDCN37K/Configs ~/KDCN37K/Recovery ~/KDCN37K/Scripts ~/KDCN37K/Backups/Ubuntu
-cp ~/.bashrc ~/KDCN37K/Configs/bashrc
-ls ~/KDCN37K/Configs
-cp ~/.termux/colors.properties ~/KDCN37K/Configs/colors.properties
-ls ~/KDCN37K/Configs
-cp ~/.termux/termux.properties ~/KDCN37K/Configs/termux.properties
-ls ~/KDCN37K/Configs
-cp ~/.termux/font.ttf ~/KDCN37K/Configs/font.ttf
-ls ~/KDCN37K/Configs
-cp ~/.config/rclone/rclone.conf ~/KDCN37K/Configs/rclone.conf
-ls ~/KDCN37K/Configs
-tree ~/KDCN37K/Configs
-nano ~/KDCN37K/Configs/aliases.sh
-nano ~/KDCN37K/Recovery/restore.sh
-cd
-nano ~/KDCN37K/Recovery/restore.sh
-kdcn37k
-kdcn
-nano ~/KDCN37K/Recovery/restore.sh
-nano ~/KDCN37K/Configs/aliases.sh
-chmod +x ~/KDCN37K/Configs/aliases.sh
-nano ~/KDCN37K/Recovery/restore.sh
-chmod +x ~/KDCN37K/Recovery/restore.sh
-nano ~/KDCN37K/Recovery/install.sh
-chmod +x ~/KDCN37K/Recovery/install.sh
-nano ~/KDCN37K/Recovery/first_boot.sh
-chmod +x ~/KDCN37K/Recovery/first_boot.sh
-nano ~/KDCN37K/Recovery/README.md
-nano ~/KDCN37K/Scripts/backup.sh
-chmod +x ~/KDCN37K/Scripts/backup.sh
-nano ~/KDCN37K/Scripts/update.sh
-chmod +x ~/KDCN37K/Scripts/update.sh
-nano ~/KDCN37K/Scripts/clean.sh
-chmod +x ~/KDCN37K/Scripts/clean.sh
-nano ~/KDCN37K/Scripts/system-info.sh
-chmod +x ~/KDCN37K/Scripts/system-info.sh
-nano ~/KDCN37K/Scripts/start-vnc.sh
-chmod +x ~/KDCN37K/Scripts/start-vnc.sh
-nano ~/KDCN37K/Scripts/stop-vnc.sh
-chmod +x ~/KDCN37K/Scripts/stop-vnc.sh
-mkdir -p ~/KDCN37K/Backups/Ubuntu
-tree ~/KDCN37K
-cd
-tree ~/KDCN37K -L 2
-tree ~/KDCN37K
-tree ~/KDCN37K -L 1
-nano ~/KDCN37K/VERSION
-nano ~/KDCN37K/CHANGELOG.md
-nano ~/KDCN37K/README.md
-nano ~/KDCN37K/LICENSE
-tree ~/KDCN37K -L 1
-rclone sync ~/KDCN37K gdrive:KDCN37K --progress
-exit
-python brib.py -U usernames.txt
-cd ~/KDCN37K/Tools/OSINT/GhostTrack
-python GhostTR.py
-cd ~/KDCN37K/Tools/OSINT/UserFinder
-bash UserFinder.sh
-cd
-python brib.py -u kingman254k
-kdcn
-python brib.py -u kingman254k
-python brib.py -u "$USERNAME"
-pkg install jq -y
-cd ~/KDCN37K/Tools/OSINT/UserFinder
-bash UserFinder.sh
-KINGMAN254K
-UserFinder.sh
-cd ~/KDCN37K/Tools/OSINT/UserFinder
-bash UserFinder.sh
-clear
-pkg install jq
-clear
-cd
-pkg install jq
-exit
-7)
-bash ~/KDCN37K/Scripts/webdev.sh
-exit
-clear
-ls ~/KDCN37K
-tree ~/KDCN37K -L 1
-rclone sync ~/KDCN37K gdrive:KDCN37K --progress
-clear
-nano ~/KDCN37K/Scripts/backup.sh
-chmod +x ~/KDCN37K/Scripts/backup.sh
-bash ~/KDCN37K/Scripts/backup.sh
-nano ~/KDCN37K/Scripts/update.sh
-chmod +x ~/KDCN37K/Scripts/update.sh
-bash ~/KDCN37K/Scripts/update.sh
-nano ~/KDCN37K/Scripts/clean.sh
-chmod +x ~/KDCN37K/Scripts/clean.sh
-bash ~/KDCN37K/Scripts/clean.sh
-nano ~/KDCN37K/Scripts/system-info.sh
-chmod +x ~/KDCN37K/Scripts/system-info.sh
-bash ~/KDCN37K/Scripts/system-info.sh
-nano ~/KDCN37K/Scripts/start-vnc.sh
-chmod +x ~/KDCN37K/Scripts/start-vnc.sh
-bash ~/KDCN37K/Scripts/start-vnc.sh
-nano ~/KDCN37K/Scripts/stop-vnc.sh
-chmod +x ~/KDCN37K/Scripts/stop-vnc.sh
-nano ~/KDCN37K/Recovery/install.sh
-chmod +x ~/KDCN37K/Recovery/install.sh
-bash ~/KDCN37K/Recovery/install.sh
-nano ~/KDCN37K/Recovery/restore.sh
-chmod +x ~/KDCN37K/Recovery/restore.sh
-bash ~/KDCN37K/Recovery/restore.sh
-nano ~/KDCN37K/Recovery/first_boot.sh
-chmod +x ~/KDCN37K/Recovery/first_boot.sh
-bash ~/KDCN37K/Recovery/first_boot.sh
-pip install --upgrade pip
-cd
-pip install --upgrade pip
-python -m pip install --upgrade pip
-python --version
-pip --version
-clear
-pkg update -y && pkg upgrade -y
-pip install requests
-pip install -U requests
-pip install -r requirements.txt
-pip install --upgrade pip
-python -m pip install --upgrade pip
-pkg update -y && pkg upgrade -y
-cd ~/KDCN37K/Tools/OSINT/tookie-osint
-pip install -r requirements.txt
-cd ~/KDCN37K/Tools/OSINT/GhostTrack
-pip install -r requirements.txt
-cd ~/KDCN37K
-bash Scripts/backup.sh
-nano ~/KDCN37K/Scripts/setup-python.sh
-chmod +x ~/KDCN37K/Scripts/setup-python.sh
-bash ~/KDCN37K/Scripts/setup-python.sh
-cd ~/KDCN37K
-bash Scripts/backup.sh
-find ~/KDCN37K -type d -name ".git" -exec rm -rf {} +
-bash ~/KDCN37K/Scripts/backup.sh
-find ~/KDCN37K -type d -name ".git"
-tree ~/KDCN37K -L 1
-nano ~/KDCN37K/Scripts/backup.sh
-chmod +x ~/KDCN37K/Scripts/backup.sh
-bash ~/KDCN37K/Scripts/backup.sh
-ls ~/KDCN37K/Backups
-ls ~/KDCN37K/Backups/History
-cat ~/KDCN37K/Backups/backup.log
-pkg list-installed
-nano ~/KDCN37K/Scripts/backup.sh
-chmod +x ~/KDCN37K/Scripts/backup.sh
-bash ~/KDCN37K/Scripts/backup.sh
-cd
-backup
-rclone lsd gdrive:
-pkg update && pkg upgrade -y
-tree ~/KDCN37K -L 1
-kdcn
-nano ~/KDCN37K/Scripts/osint-center.sh
-chmod +x ~/KDCN37K/Scripts/osint-center.sh
-bash ~/KDCN37K/Scripts/osint-center.sh
-ls -la ~/KDCN37K/Tools/OSINT/GhostTrack
-ls -la ~/KDCN37K/Tools/OSINT/UserFinder
-ls -la ~/KDCN37K/Tools/OSINT/tookie-osint
-find ~/KDCN37K/Tools/OSINT -maxdepth 2 -name "*.py"
-nano ~/KDCN37K/Scripts/osint-center.sh
-chmod +x ~/KDCN37K/Scripts/osint-center.sh
-bash ~/KDCN37K/Scripts/osint-center.sh
-cd ~/KDCN37K/Tools/OSINT/tookie-osint
-python brib.py -u kingman254k
-python ~/KDCN37K/Tools/OSINT/tookie-osint/brib.py -u kingman254k
-cd
-cd ~/KDCN37K/Tools/OSINT/tookie-osint
-read -p "Username: " USER
-pkg install jq
-cd
-python brib.py -u kingman254k
-cd ~/KDCN37K/Tools/OSINT/tookie-osint
-read -p "Username: " USER
-python brib.py -u kingman254k
-cd
-cd ~/KDCN37K/Tools/OSINT/GhostTrack
-python GhostTR.py
-cd
-kdcn
-nano ~/KDCN37K/Scripts/webdev.sh
-chmod +x ~/KDCN37K/Scripts/webdev.sh
-7)
-bash ~/KDCN37K/Scripts/webdev.sh
-clear
-cd
-exit
-ls
-clear
-exit
-pkg update && pkg upgrade -y
-cd
-pkg update && pkg upgrade -y
-pkg install python -y
-pkg install git -y
-pip install requests
-cd /sdcard/Download
-python main.py
-python main.py --help
-pip install package_name
-clear
-python main.py
-cd
-pkg update -y && pkg upgrade -y
-pkg install git -y
-git clone https://github.com/nomi-cracker/NOMI-CYBER-X-NETWORK-TOOLKIT.git
-cd NOMI-CYBER-X-NETWORK-TOOLKIT
-chmod +x install.sh
-bash install.sh
-bash toolkit.sh
-cd
-pkg update -y && pkg upgrade -y
-pkg install git -y
-git clone https://github.com/thehackingsage/hacktronian
-cd hacktronian
-chmod +x hacktronian.py
-python2 hacktronian.py
-pkg install python2
-python2 hacktronian.py
-cd
-chmod +x hacktronian.py
-python2 hacktronian.py
-cd hacktronian
-python2 hacktronian.py
-cd hacktronian
-python2 hacktronian.py
-clear
-cs
-cd
-7)
-bash ~/KDCN37K/Scripts/webdev.sh
-ls
-pkg install php -y
-7)
-bash ~/KDCN37K/Scripts/webdev.sh
-nano ~/KDCN37K/Scripts/cleanup.sh
-chmod +x ~/KDCN37K/Scripts/cleanup.sh
-bash ~/KDCN37K/Scripts/cleanup.sh
-backup
-cd ~/KDCN37K/T-Header
-ls -la
-cd ~/KDCN37K/T-Header
-bash install.sh
-pip install -r requirements.txt
-python main.py
-cd ~/KDCN37K/T-Header
-bash t-header
-cd
-find ~/KDCN37K/T-Header -maxdepth 2 -type f
-kdcn
-find ~/KDCN37K/T-Header -maxdepth 2 -type f
-clear
-cd ~/KDCN37K/T-Header
-ls -la
-t-header.sh
-chmod +x t-header.sh
-bash t-header.sh
-pkg install fzf -y
-bash t-header.sh
-t-header.sh
-bash t-header.sh
-cd
-exit
-bash t-header.sh
-backup
-cd ~/KDCN37K
-bash Scripts/backup.sh
+rm -rf groq-bot
+git clone https://github.com/cedroid/groq-bot.git
+cd groq-bot
+bash bot.sh
+bot config
+bot reindex
+cp ~/storage/downloads/KDCN-BOT/*.txt ~/groq-bot/docs/
+ls -la ~/groq-bot/docs/
+bot reindex
+bot start
+bot start &
 exit

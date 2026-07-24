@@ -4,20 +4,11 @@
 
 clear
 
-GREEN="\e[1;32m"
-RED="\e[1;31m"
-BLUE="\e[1;34m"
-CYAN="\e[1;36m"
-YELLOW="\e[1;33m"
-PURPLE="\e[1;35m"
-WHITE="\e[1;37m"
-NC="\e[0m"
-
 # Blue Main Banner
 echo -e "\e[1;34m"
 toilet -f future "KINGMAN"
 echo -e "\e[1;34m"
-toilet -f future "DIGITAL CYBER NETWORK"
+toilet -f small "DIGITAL CYBER NETWORK"
 echo -e "\e[0m"
 
 echo ""
@@ -54,7 +45,7 @@ echo ""
 cd ~/KDCN37K
 
 # Cyan prompt
-export='%F{cyan}KINGMAN@%m %1~ $ %f'
+export PS1='\[\e[1;36m\]KINGMAN@\h \W \$ \[\e[0m\]'
 
 # Aliases
 alias kdcn='cd ~/KDCN37K'
@@ -63,6 +54,7 @@ alias cyber='cd ~/KDCN37K/CyberLab'
 alias web='cd ~/KDCN37K/WebDev'
 alias clients='cd ~/KDCN37K/Clients'
 alias projects='cd ~/KDCN37K/Projects'
+alias menu="bash ~/KDCN37K/Core/kdcn"
 
 # Utilities
 alias update='pkg update && pkg upgrade -y'
@@ -70,13 +62,8 @@ alias backup='rclone sync ~/KDCN37K gdrive:KDCN37K --exclude "**/.git/**"'
 alias ll='ls -lah'
 alias kdcn-tree='tree ~/KDCN37K'
 alias home='cd ~'
-alias control="control-center"
 
 # Welcome Message
-echo -e "\e[1;32mKDCN37K Workspace Loaded Successfully ✓\e[0m"
+echo -e "${GREEN}KDCN37K Workspace Loaded Successfully ✓${NC}"
 echo ""
-eval $(ssh-agent) >/dev/null 2>&1
-ssh-add ~/.ssh/id_ed25519 >/dev/null 2>&1
-export PATH="$HOME/KDCN37K/Core:$HOME/KDCN37K/Scripts:$HOME/KDCN37K/Theme:$HOME/KDCN37K/Keyboard:$HOME/KDCN37K/Recovery:$HOME/KDCN37K/Tools:$PATH"
-alias john="~/john/run/john"
-alias john="~/john/run/john"
+export PATH="$HOME/KDCN37K/Core:$PATH"
