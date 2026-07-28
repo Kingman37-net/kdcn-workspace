@@ -30,3 +30,4 @@ WebDev/KDCN-Site/
 node_modules/
 groq-bot/
 groq-bot/
+*.pdf
