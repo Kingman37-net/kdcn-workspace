@@ -31,3 +31,15 @@ node_modules/
 groq-bot/
 groq-bot/
 *.pdf
+
+# Ignore auto-generated backup files
+Backups/History/
+Backups/Termux/bashrc.backup
+Backups/Termux/packages.txt
+Backups/Termux/python-packages.txt
+Backups/backup.log
+Backups/manifest.txt
+
+# Ignore backup logs and temp files
+*.log
+*.tmp
