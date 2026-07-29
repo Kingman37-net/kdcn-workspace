@@ -51,6 +51,15 @@ else
 fi
 echo
 
+# Get IP address using multiple methods
+IP=$(ip addr show wlan0 2>/dev/null | grep -oP '(?<=inet\s)\d+\.\d+\.\d+\.\d+' | head -1)
+if [ -z "$IP" ]; then
+    IP=$(ip addr show 2>/dev/null | grep -oP '(?<=inet\s)\d+\.\d+\.\d+\.\d+' | grep -v '127.0.0.1' | head -1)
+fi
+if [ -z "$IP" ]; then
+    IP="Not connected"
+
+fi
 echo "[GIT STATUS]"
 if [ -d "$HOME/KDCN37K/.git" ]; then
     cd $HOME/KDCN37K
