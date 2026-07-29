@@ -20,7 +20,7 @@ echo "[*] Backup started: $DATE"
 
 echo ""
 echo "[1/9] Syncing KDCN37K workspace to Google Drive..."
-rclone sync "$HOME/KDCN37K" gdrive:KDCN37K \
+rclone sync -L "$HOME/KDCN37K" gdrive:KDCN37K \
     --copy-links \
     --exclude "**/.git/**" \
     --exclude "Backups/Termux/.termux/shell" \
