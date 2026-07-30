@@ -43,3 +43,4 @@ Backups/manifest.txt
 # Ignore backup logs and temp files
 *.log
 *.tmp
+Archive/
