@@ -20,11 +20,11 @@ echo "[*] Backup started: $DATE"
 
 echo ""
 echo "[1/9] Syncing KDCN37K workspace to Google Drive..."
-rclone sync -L "$HOME/KDCN37K" gdrive:KDCN37K \
+rclone sync "$HOME/KDCN37K" gdrive:KDCN37K \
     --copy-links \
     --exclude "**/.git/**" \
     --exclude "Backups/Termux/.termux/shell" \
-    --exclude "**/.ssh/agent/**" \
+    --exclude "groq-bot/venv/**" \
     --progress
 
 echo ""
@@ -58,7 +58,7 @@ cp -r ~/.ssh "$TERMUX_BACKUP/" 2>/dev/null || true
 echo ""
 echo "[9/9] Creating backup manifest..."
 
-cat > "$BACKUP_DIR/manifest.txt" <<EOF
+cat > "$BACKUP_DIR/manifest.txt" << "MNF"
 ==========================================
         KDCN37K BACKUP MANIFEST
 ==========================================
@@ -146,9 +146,10 @@ Cloud Sync     : VERIFIED ✓
 
 ==========================================
 KDCN37K Backup completed successfully.
-Take Risk, Not Shortcuts.
+VALUE YOUR PRIVACY. RESPECT THE SYSTEM.
+I ALWAYS KEEP EXPERIENCE, SKILLS, OR LESSONS.
 ==========================================
-EOF
+MNF
 
 echo ""
 echo "===================================="
