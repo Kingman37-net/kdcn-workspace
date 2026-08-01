@@ -335,9 +335,9 @@ show_ai() {
     clear
     bash ~/KDCN37K/Theme/banner.sh
     echo -e "${CYAN}═══════════════════════════════════════════════${NC}"
-    echo -e "${WHITE}           AI TOOLS                        ${NC}"
+    echo -e "${WHITE}           AI TOOLS                         ${NC}"
     echo -e "${CYAN}═══════════════════════════════════════════════${NC}"
-    echo " 1) AI Chat"
+    echo " 1) AI Chat (Agent)"
     echo " 2) Code Assistant"
     echo " 3) Prompt Manager"
     echo " 4) Model Hub"
@@ -345,16 +345,57 @@ show_ai() {
     echo " 0) Back to Main Menu"
     echo -e "${CYAN}═══════════════════════════════════════════════${NC}"
     read -p "Select option: " sub_opt
+
     case $sub_opt in
-        1) echo "AI Chat coming soon." ;;
-        2) echo "Code Assistant coming soon." ;;
-        3) echo "Prompt Manager coming soon." ;;
-        4) echo "Model Hub coming soon." ;;
-        5) echo "API Tools coming soon." ;;
-        0) return ;;
-        *) echo "Invalid option." ;;
+        1)
+            echo "🤖 Launching AI Chat Agent..."
+            if [ -f ~/KDCN37K/AI/Agents/assistant.py ]; then
+                python ~/KDCN37K/AI/Agents/assistant.py
+            else
+                echo "❌ Agent script not found. Run the AI Division setup first."
+            fi
+            ;;
+        2)
+            echo "💻 Code Assistant (coming soon)"
+            echo "You can add a specialized code agent in ~/KDCN37K/AI/Agents/code_assistant.py"
+            read -p "Press Enter to return..."
+            ;;
+        3)
+            echo "📂 Prompt Manager"
+            echo "Prompts are stored in ~/KDCN37K/AI/Prompts/"
+            ls -la ~/KDCN37K/AI/Prompts/ 2>/dev/null || echo "No prompts found yet."
+            read -p "Press Enter to return..."
+            ;;
+        4)
+            echo "🧠 Model Hub"
+            echo "Models are stored in ~/KDCN37K/AI/Models/"
+            ls -la ~/KDCN37K/AI/Models/ 2>/dev/null || echo "No models downloaded yet."
+            echo "To download models, visit: https://huggingface.co/models"
+            read -p "Press Enter to return..."
+            ;;
+        5)
+            echo "🔌 API Tools"
+            echo "Current API keys (hidden):"
+            if [ -f ~/KDCN37K/AI/Configs/api_keys.env ]; then
+                echo "✅ API config file exists at ~/KDCN37K/AI/Configs/api_keys.env"
+                echo "You can edit it to add your Groq/OpenAI/Ollama keys."
+            else
+                echo "⚠️  No API config file found."
+                echo "Create one at ~/KDCN37K/AI/Configs/api_keys.env"
+                echo "Example:"
+                echo "GROQ_API_KEY=your_key_here"
+                echo "OPENAI_API_KEY=your_key_here"
+            fi
+            read -p "Press Enter to return..."
+            ;;
+        0)
+            return
+            ;;
+        *)
+            echo "❌ Invalid option."
+            read -p "Press Enter to continue..."
+            ;;
     esac
-    read -p "Press Enter to continue..."
 }
 
 show_notes() {
