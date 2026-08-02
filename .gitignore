@@ -44,3 +44,4 @@ Backups/manifest.txt
 *.log
 *.tmp
 Archive/
+Reports/*.txt
