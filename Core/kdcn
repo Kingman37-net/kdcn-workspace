@@ -101,26 +101,62 @@ show_webdev() {
     echo -e "${CYAN}═══════════════════════════════════════════════${NC}"
     echo -e "${WHITE}           WEB DEVELOPMENT                   ${NC}"
     echo -e "${CYAN}═══════════════════════════════════════════════${NC}"
-    echo " 1) Start Live Server (KDCN-Site)"
+    echo " 1) Open Live Website (GitHub Pages)"
     echo " 2) Create New Project"
     echo " 3) PHP Tools"
     echo " 4) Database Tools"
-    echo " 5) Web Scanner"
+    echo " 5) Web Scanner (Nikto)"
+    echo " 6) WebSift (Website OSINT)"
     echo " 0) Back to Main Menu"
     echo -e "${CYAN}═══════════════════════════════════════════════${NC}"
     read -p "Select option: " sub_opt
+
     case $sub_opt in
-        1) cd ~/KDCN37K/WebDev/KDCN-Development/public
-    live-server --port=8081 --no-browser
-    ;;
-        2) read -p "Project name: " pname; mkdir -p ~/KDCN37K/WebDev/$pname; cd ~/KDCN37K/WebDev/$pname ;;
-        3) php -v ;;
-        4) sqlite3 --version ;;
-        5) nikto -h localhost ;;
-        0) return ;;
-        *) echo "Invalid option." ;;
+        1)
+            echo "🌐 Opening KDCN Digital Platform..."
+            am start -a android.intent.action.VIEW -d https://kingman37-net.github.io/kdcn-digital-platform/ 2>/dev/null || termux-open-url https://kingman37-net.github.io/kdcn-digital-platform/
+            read -p "Press Enter to return..."
+            ;;
+        2)
+            read -p "📁 Project name: " pname
+            mkdir -p ~/KDCN37K/WebDev/$pname
+            echo "✅ Project created at ~/KDCN37K/WebDev/$pname"
+            read -p "Press Enter to continue..."
+            ;;
+        3)
+            echo "🐘 PHP Version:"
+            php -v
+            read -p "Press Enter to continue..."
+            ;;
+        4)
+            echo "🗄️ SQLite Version:"
+            sqlite3 --version
+            read -p "Press Enter to continue..."
+            ;;
+        5)
+            echo "🔍 Running Nikto web scanner on localhost..."
+            nikto -h localhost
+            read -p "Press Enter to continue..."
+            ;;
+        6)
+            echo "🌐 Running WebSift (Website OSINT)..."
+            if [ -f ~/KDCN37K/Tools/OSINT/WebSift/websift.sh ]; then
+                cd ~/KDCN37K/Tools/OSINT/WebSift
+                bash websift.sh
+            else
+                echo "❌ WebSift not found. Install it with:"
+                echo "cd ~/KDCN37K/Tools/OSINT && git clone https://github.com/s-r-e-e-r-a-j/WebSift"
+            fi
+            read -p "Press Enter to continue..."
+            ;;
+        0)
+            return
+            ;;
+        *)
+            echo "❌ Invalid option."
+            read -p "Press Enter to continue..."
+            ;;
     esac
-    read -p "Press Enter to continue..."
 }
 
 show_ubuntu() {
