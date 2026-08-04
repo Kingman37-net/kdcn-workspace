@@ -39,6 +39,9 @@ Backups/Termux/packages.txt
 Backups/Termux/python-packages.txt
 Backups/backup.log
 Backups/manifest.txt
+Backups/*.sha256
+Backups/termux-packages.txt
+installed-packages.txt
 
 # Ignore backup logs and temp files
 *.log
