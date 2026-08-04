@@ -66,7 +66,7 @@ cat > "$BACKUP_DIR/manifest.txt" << "MNF"
 Backup Information
 ------------------
 Backup Name    : KDCN37K
-Version        : 1.0
+Version        : 2.0
 Backup Date    : $(date "+%Y-%m-%d")
 Backup Time    : $(date "+%I:%M %p")
 Backup ID      : $(date "+%Y%m%d-%H%M%S")
