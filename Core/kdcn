@@ -223,6 +223,7 @@ show_tools() {
     echo " 4) Image Tools"
     echo " 5) Converter"
     echo " 6) Subfinder (Subdomain Discovery)"
+    echo " 7) Mr. Crawley (Website Crawler)"
     echo " 0) Back to Main Menu"
     echo -e "${CYAN}═══════════════════════════════════════════════${NC}"
     read -p "Select option: " sub_opt
@@ -239,7 +240,15 @@ show_tools() {
     echo "✅ Results saved to ~/KDCN37K/Reports/subfinder_*.txt"
     read -p "Press Enter to continue..."
     ;;
-        0) return ;;
+        7)
+    echo "🕷️ Mr. Crawley Website Crawler"
+    read -p "Enter target URL (e.g., https://example.com): " url
+    cd ~/KDCN37K/Tools/OSINT/mr_crawley
+    python crawley.py -u "$url" -o ~/KDCN37K/Reports/crawley_$(date +%Y%m%d_%H%M%S).txt
+    echo "✅ Results saved to ~/KDCN37K/Reports/crawley_*.txt"
+    read -p "Press Enter to continue..."
+     ;;
+    0) return ;;
         *) echo "Invalid option." ;;
     esac
     read -p "Press Enter to continue..."
