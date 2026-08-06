@@ -222,6 +222,7 @@ show_tools() {
     echo " 3) PDF Tools"
     echo " 4) Image Tools"
     echo " 5) Converter"
+    echo " 6) Subfinder (Subdomain Discovery)"
     echo " 0) Back to Main Menu"
     echo -e "${CYAN}═══════════════════════════════════════════════${NC}"
     read -p "Select option: " sub_opt
@@ -231,6 +232,13 @@ show_tools() {
         3) echo "PDF tools coming soon." ;;
         4) convert --version ;;
         5) echo "Converter tools coming soon." ;;
+        6) echo "🔍 Subfinder Subdomain Discovery"
+    read -p "Enter domain (e.g., example.com): " domain
+    echo "Scanning $domain..."
+    subfinder -d "$domain" -o ~/KDCN37K/Reports/subfinder_$(date +%Y%m%d_%H%M%S).txt
+    echo "✅ Results saved to ~/KDCN37K/Reports/subfinder_*.txt"
+    read -p "Press Enter to continue..."
+    ;;
         0) return ;;
         *) echo "Invalid option." ;;
     esac
