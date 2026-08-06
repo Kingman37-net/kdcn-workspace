@@ -48,3 +48,5 @@ installed-packages.txt
 *.tmp
 Archive/
 Reports/*.txt
+Tools/GoWorkspace/pkg/
+Tools/GoWorkspace/bin/
