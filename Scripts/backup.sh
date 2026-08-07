@@ -23,6 +23,12 @@ echo "[1/9] Syncing KDCN37K workspace to Google Drive..."
 rclone sync "$HOME/KDCN37K" gdrive:KDCN37K \
     --copy-links \
     --exclude "**/.git/**" \
+    --exclude "**/node_modules/**" \
+    --exclude "**/__pycache__/**" \
+    --exclude "**/.venv/**" \
+    --exclude "**/venv/**" \
+    --exclude "**/pkg/mod/**" \
+    --exclude "**/go/pkg/mod/**" \
     --exclude "Backups/Termux/.termux/shell" \
     --exclude "groq-bot/venv/**" \
     --progress
