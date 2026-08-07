@@ -50,3 +50,6 @@ Archive/
 Reports/*.txt
 Tools/GoWorkspace/pkg/
 Tools/GoWorkspace/bin/
+Backups/Termux/.termux/colors.properties
+Backups/Termux/.termux/font.ttf
+Backups/Termux/.termux/shell
