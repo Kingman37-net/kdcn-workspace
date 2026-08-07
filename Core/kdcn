@@ -59,7 +59,7 @@ show_backup() {
     echo -e "${CYAN}═══════════════════════════════════════════════${NC}"
     read -p "Select option: " sub_opt
     case $sub_opt in
-        1) bash ~/KDCN37K/Scripts/backup.sh ;;
+        1) bash ~/KDCN37K/Backups/backup.sh ;;
         2) bash ~/KDCN37K/Recovery/restore.sh ;;
         3) cat ~/KDCN37K/Backups/backup.log ;;
         4) cat ~/KDCN37K/Backups/manifest.txt ;;
@@ -556,10 +556,11 @@ while true; do
         13) show_ai ;;
         14) show_notes ;;
         15) show_settings ;;
-        B|b) bash ~/KDCN37K/Scripts/backup.sh ; read -p "Press Enter to continue..." ;;
+        B|b) bash ~/KDCN37K/Backups/backup.sh ; read -p "Press Enter to continue..." ;;
         U|u) pkg update && pkg upgrade -y ; read -p "Press Enter to continue..." ;;
         S|s) bash ~/KDCN37K/Scripts/health-monitor.sh ; read -p "Press Enter to continue..." ;;
         E|e) echo "Exiting KDCN37K Control Center..."; exit 0 ;;
         *) echo "Invalid option."; read -p "Press Enter to continue..." ;;
     esac
 done
+
