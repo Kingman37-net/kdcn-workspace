@@ -488,6 +488,7 @@ show_settings() {
     echo " 3) Aliases Manager"
     echo " 4) Appearance"
     echo " 5) Preferences"
+    echo " 6) Disk Cleanup (dc)"
     echo " 0) Back to Main Menu"
     echo -e "${CYAN}═══════════════════════════════════════════════${NC}"
     read -p "Select option: " sub_opt
@@ -497,6 +498,7 @@ show_settings() {
         3) nano ~/.bashrc ;;
         4) bash ~/KDCN37K/Theme/kdcn-theme.sh ;;
         5) echo "Preferences coming soon." ;;
+        6) bash ~/KDCN37K/Scripts/cleanup.sh ;;
         0) return ;;
         *) echo "Invalid option." ;;
     esac

@@ -52,9 +52,8 @@ rclone sync "$HOME/KDCN37K" gdrive:KDCN37K \
     --exclude "**/go/pkg/mod/**" \
     --exclude "Backups/Termux/.termux/shell" \
     --exclude "groq-bot/venv/**" \
-    --exclude "**/.cache/**"
+    --exclude "**/.cache/**" \
     --progress
-
 # ==============================================
 # STEP 2: CLOUD - ACADEMY
 # ==============================================
@@ -77,9 +76,8 @@ rclone sync "$HOME/KDCN37K-CyberSecurity-Academy" kdcn37k_csa:KDCN37K-Academy-Ba
     --exclude "**/live_scan_results.txt" \
     --exclude "**/scan_report.txt" \
     --exclude "**/threaded_scan_report.txt" \
-    --exclude "**/.cache/**"
+    --exclude "**/.cache/**" \
     --progress
-
 # ==============================================
 # STEP 3: LOCAL PHYSICAL BACKUP - WORKSPACE
 # ==============================================
