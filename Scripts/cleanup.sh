@@ -1,33 +1,52 @@
-#!/data/data/com.termux/files/usr/bin/bash
+#!/bin/bash
 
-clear
+# ============================================
+# KDCN37K Disk Cleanup Script
+# Usage: ./cleanup.sh  or  dc
+# ============================================
 
-echo "══════════════════════════════════════"
-echo "      🧹 KDCN37K CLEANUP UTILITY"
-echo "══════════════════════════════════════"
+echo "============================================"
+echo "       KDCN37K DISK CLEANUP TOOL"
+echo "============================================"
 echo ""
 
-echo "[1/5] Cleaning Termux package cache..."
-pkg autoclean -y >/dev/null 2>&1
-apt clean >/dev/null 2>&1
+# Show current usage
+echo "[*] Current disk usage:"
+du -sh ~/KDCN37K
+echo ""
 
-echo "[2/5] Removing Python cache..."
-find ~/KDCN37K -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null
-find ~/KDCN37K -type f -name "*.pyc" -delete 2>/dev/null
-
-echo "[3/5] Removing temporary files..."
-find ~/KDCN37K -type f \( -name "*.tmp" -o -name "*.temp" -o -name "*~" \) -delete 2>/dev/null
-
-echo "[4/5] Cleaning pip cache..."
-rm -rf ~/.cache/pip 2>/dev/null
-
-echo "[5/5] Cleaning thumbnail/cache folders..."
-rm -rf ~/.cache/* 2>/dev/null
+# Confirm cleanup
+read -p "⚠️  This will clean Go caches and compress Git. Continue? (y/n) " confirm
+if [[ ! "$confirm" =~ ^[Yy]$ ]]; then
+    echo "❌ Cleanup cancelled."
+    exit 0
+fi
 
 echo ""
-echo "══════════════════════════════════════"
-echo "✅ Cleanup completed successfully."
-echo "══════════════════════════════════════"
+echo "[1/4] Cleaning Go module cache (Tools/GoWorkspace/pkg/)..."
+rm -rf ~/KDCN37K/Tools/GoWorkspace/pkg/
+echo "✅ Done."
 
 echo ""
-read -p "Press Enter to continue..."
+echo "[2/4] Cleaning global Go build cache..."
+go clean -cache -modcache
+echo "✅ Done."
+
+echo ""
+echo "[3/4] Compressing Git repository..."
+cd ~/KDCN37K
+git gc --aggressive --prune=now
+echo "✅ Done."
+
+echo ""
+echo "[4/4] Removing duplicate/temporary files..."
+# Remove duplicate installed_packages.txt if it exists
+rm -f ~/KDCN37K/installed_packages.txt 2>/dev/null
+rm -f ~/KDCN37K/installed_packages.txt 2>/dev/null
+echo "✅ Done."
+
+echo ""
+echo "============================================"
+echo "[*] Cleanup complete! New disk usage:"
+du -sh ~/KDCN37K
+echo "============================================"
