@@ -224,6 +224,7 @@ show_tools() {
     echo " 5) Converter"
     echo " 6) Subfinder (Subdomain Discovery)"
     echo " 7) Mr. Crawley (Website Crawler)"
+    echo " 8) YTConverter (YouTube Downloader)"
     echo " 0) Back to Main Menu"
     echo -e "${CYAN}═══════════════════════════════════════════════${NC}"
     read -p "Select option: " sub_opt
@@ -248,6 +249,12 @@ show_tools() {
     echo "✅ Results saved to ~/KDCN37K/Reports/crawley_*.txt"
     read -p "Press Enter to continue..."
      ;;
+        8)
+    echo "🎥 YTConverter – YouTube Downloader"
+    cd ~/KDCN37K/Tools/ytconverter/standalone
+    python ytconverter.py
+    read -p "Press Enter to continue..."
+    ;;
     0) return ;;
         *) echo "Invalid option." ;;
     esac
