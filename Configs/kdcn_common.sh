@@ -78,16 +78,11 @@ deploy-kdcn() {
     git push origin main
     echo "✅ Git push complete."
 
-    echo "☁️ Syncing to Google Drive..."
-    rclone sync ~/KDCN37K gdrive:KDCN37K_Backup -v
-    echo "✅ Backup complete."
-
     echo "📚 Deploying CyberSecurity Academy..."
     cd ~/KDCN37K-CyberSecurity-Academy
     git add .
     git commit -m "Auto-update: $(date '+%Y-%m-%d %H:%M')" || echo "No changes to commit."
     git push origin main
-    rclone sync ~/KDCN37K-CyberSecurity-Academy kdcn37k_csa:KDCN37K_CSA_Backup -v
 
     echo "🎉 Full deployment done!"
 }
