@@ -69,20 +69,28 @@ alias ts-parse='~/KDCN37K/Tools/TreeSitter/scripts/ts-parse'
 # If you need tree-sitter, fix the broken alias with the line below:
 # alias ts-python='tree-sitter parse --lib-path /data/data/com.termux/files/usr/lib/lib'
 
-# --- DEPLOYMENT FUNCTION (Git push + rclone sync) ---
+# --- DEPLOYMENT FUNCTION (Git push ONLY, no Google Drive) ---
 deploy-kdcn() {
     echo "🚀 Deploying KDCN37K updates..."
     cd ~/KDCN37K
     git add .
-    git commit -m "Automated deployment: $(date '+%Y-%m-%d %H:%M')"
+    git commit -m "Automated deployment: $(date '\''+%Y-%m-%d %H:%M'\'')"
     git push origin main
-    echo "✅ Git push complete."
+    echo "✅ KDCN37K Git push complete."
+
+    echo "🚀 Deploying KSPOS-v1.0 updates..."
+    cd ~/projects/KSPOS-v1.0
+    git add .
+    git commit -m "Automated deployment: $(date '\''+%Y-%m-%d %H:%M'\'')"
+    git push origin main
+    echo "✅ KSPOS-v1.0 Git push complete."
 
     echo "📚 Deploying CyberSecurity Academy..."
     cd ~/KDCN37K-CyberSecurity-Academy
     git add .
-    git commit -m "Auto-update: $(date '+%Y-%m-%d %H:%M')" || echo "No changes to commit."
+    git commit -m "Auto-update: $(date '\''+%Y-%m-%d %H:%M'\'')" || echo "No changes to commit."
     git push origin main
+    echo "✅ CyberSecurity Academy Git push complete."
 
     echo "🎉 Full deployment done!"
 }
