@@ -62,6 +62,7 @@ alias menu='bash ~/KDCN37K/Core/kdcn'
 alias menu-simple='bash ~/KDCN37K/Core/control-center'
 alias gs='git status'
 alias gp='git push'
+alias dl="~/KDCN37K/Tools/yt-dlp/dl.sh"'
 alias ytconverter='cd ~/KDCN37K/Tools/ytconverter/standalone && python ytconverter.py'
 alias ts-parse='~/KDCN37K/Tools/TreeSitter/scripts/ts-parse'
 
