@@ -65,6 +65,7 @@ alias gs='git status'
 alias gp='git push'
 alias dl="~/KDCN37K/Tools/yt-dlp/dl.sh"'
 alias ytconverter='cd ~/KDCN37K/Tools/ytconverter/standalone && python ytconverter.py'
+alias audit='bash ~/KDCN37K/Scripts/client-security-audit.sh'
 alias ts-parse='~/KDCN37K/Tools/TreeSitter/scripts/ts-parse'
 
 # If you need tree-sitter, fix the broken alias with the line below:
