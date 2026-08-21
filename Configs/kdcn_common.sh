@@ -50,7 +50,7 @@ alias cyber='cd ~/KDCN37K/CyberLab'
 alias web='cd ~/KDCN37K/WebDev'
 alias clients='cd ~/KDCN37K/Clients'
 alias projects='cd ~/KDCN37K/Projects'
-alias project='cd ~/KDCN37K/Projects'
+alias kd47='cd ~/KDCN47K'
 alias bot='cd ~/KDCN37K/AI/GroqBot'
 alias class='cd ~/KDCN37K-CyberSecurity-Academy'
 alias ll='ls -lah'
@@ -65,8 +65,10 @@ alias gs='git status'
 alias gp='git push'
 alias dl="~/KDCN37K/Tools/yt-dlp/dl.sh"'
 alias audit='bash ~/KDCN37K/Scripts/client-security-audit.sh'
-alias ts-parse='~/KDCN37K/Tools/TreeSitter/scripts/ts-parse'
+alias status='cd ~/KDCN47K/v1/Tools/termux-status && python status.py'
 alias pdf2doc="~/KDCN37K/Docs/Converters/pdf2doc.sh"
+
+
 # If you need tree-sitter, fix the broken alias with the line below:
 # alias ts-python='tree-sitter parse --lib-path /data/data/com.termux/files/usr/lib/lib'
 
