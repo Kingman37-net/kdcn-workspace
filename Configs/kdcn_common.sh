@@ -8,10 +8,11 @@ clear
 
 # Banner
 echo -e "\e[1;34m"
-toilet -f future "KINGMAN"
+figlet -f standard "KINGMAN"
 echo -e "\e[1;34m"
 toilet -f smblock "DIGITAL CYBER NETWORK"
 echo -e "\e[0m"
+
 echo ""
 
 # Dashboard
@@ -67,6 +68,13 @@ alias dl="~/KDCN37K/Tools/yt-dlp/dl.sh"'
 alias audit='bash ~/KDCN37K/Scripts/client-security-audit.sh'
 alias status='cd ~/KDCN47K/v1/Tools/termux-status && python status.py'
 alias pdf2doc="~/KDCN37K/Docs/Converters/pdf2doc.sh"
+
+# KDCN47K Aliases
+alias kdcn47='cd ~/KDCN47K'
+alias kdcn-v1='cd ~/KDCN47K/v1'
+alias kdcn-v2='cd ~/KDCN47K/v2'
+alias kdcn-v3='cd ~/KDCN47K/v3'
+alias menu='bash ~/KDCN47K/v1/Core/kdcn'   # Point to KDCN47K/v1
 
 
 # If you need tree-sitter, fix the broken alias with the line below:
