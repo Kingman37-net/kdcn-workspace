@@ -1,0 +1,210 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    background: #1a1a1a;
+    color: #f0f0f0;
+    font-family: 'Segoe UI', sans-serif;
+    padding: 16px;
+    min-height: 100vh;
+}
+.app { max-width: 900px; margin: 0 auto; }
+header {
+    text-align: center;
+    border-bottom: 2px solid #FFD700;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+}
+header h1 { color: #FFD700; font-size: 2rem; }
+header p { color: #aaa; font-size: 0.9rem; }
+
+.tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+.tab {
+    background: #2a2a2a;
+    border: none;
+    color: #aaa;
+    padding: 8px 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: 0.2s;
+}
+.tab.active { background: #FFD700; color: #1a1a1a; font-weight: bold; }
+.tab:hover { opacity: 0.8; }
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* Player */
+.player-card {
+    background: #2a2a2a;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid #333;
+    margin-bottom: 12px;
+}
+#now-playing {
+    color: #FFD700;
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+    min-height: 2em;
+}
+.volume-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+.volume-row input[type="range"] {
+    flex: 1;
+    accent-color: #FFD700;
+}
+
+.queue-section {
+    background: #1f1f1f;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #333;
+}
+.queue-section h3 { color: #FFD700; margin-bottom: 8px; }
+#queue-list { max-height: 150px; overflow-y: auto; }
+.queue-item {
+    background: #2a2a2a;
+    padding: 6px 12px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+.q-remove { background: none; border: none; color: #ff4444; cursor: pointer; }
+
+/* Library */
+.search-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+.search-row input {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 30px;
+    border: 1px solid #444;
+    background: #1a1a1a;
+    color: #fff;
+}
+.search-row select {
+    padding: 10px 14px;
+    border-radius: 30px;
+    border: 1px solid #444;
+    background: #1a1a1a;
+    color: #fff;
+}
+#media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+}
+.media-card {
+    background: #2a2a2a;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #333;
+    transition: 0.2s;
+    cursor: pointer;
+}
+.media-card:hover { border-color: #FFD700; }
+.media-card .thumb {
+    width: 100%;
+    aspect-ratio: 1/1;
+    border-radius: 6px;
+    background: #333;
+    object-fit: cover;
+}
+.media-card .title {
+    font-size: 0.9rem;
+    margin: 6px 0 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.media-card .meta {
+    font-size: 0.8rem;
+    color: #777;
+}
+.media-card .actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+}
+.media-card button {
+    background: #444;
+    border: none;
+    color: #ddd;
+    padding: 4px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.75rem;
+}
+.media-card .play-btn { background: #FFD700; color: #1a1a1a; font-weight: bold; }
+.media-card .fav-btn { background: #3a3a3a; }
+.media-card .fav-btn.active { background: #FFD700; color: #1a1a1a; }
+
+/* Downloader */
+.download-form {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+.download-form input { flex: 2; padding: 10px; border-radius: 8px; border: 1px solid #444; background: #1a1a1a; color: #fff; }
+.download-form select { padding: 10px; border-radius: 8px; border: 1px solid #444; background: #1a1a1a; color: #fff; }
+.download-form button { padding: 10px 24px; background: #FFD700; color: #1a1a1a; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+
+.progress-bar { background: #333; border-radius: 10px; height: 20px; overflow: hidden; margin: 8px 0; }
+#progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #FFD700, #ffaa00); transition: width 0.3s; }
+#download-status { margin-top: 8px; padding: 10px; border-radius: 8px; background: #222; border-left: 4px solid #FFD700; }
+.history-section { margin-top: 16px; }
+.history-section h3 { color: #FFD700; }
+.history-item { background: #2a2a2a; padding: 6px 12px; border-radius: 6px; margin-bottom: 4px; font-size: 0.9rem; }
+
+/* Favorites */
+#favorites-list .fav-item {
+    background: #2a2a2a;
+    padding: 10px 14px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+.fav-remove { background: none; border: none; color: #ff4444; cursor: pointer; }
+
+/* Settings */
+.settings-card {
+    background: #2a2a2a;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid #333;
+}
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #333;
+}
+.setting-item:last-child { border-bottom: none; }
+.setting-item span:first-child { color: #aaa; }
+.setting-item span:last-child { color: #fff; font-weight: bold; }
+
+footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #555;
+    font-size: 0.8rem;
+    border-top: 1px solid #2a2a2a;
+    padding-top: 16px;
+}
+footer p:last-child { margin-top: 4px; color: #444; }
