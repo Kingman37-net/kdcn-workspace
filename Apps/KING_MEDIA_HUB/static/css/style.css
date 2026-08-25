@@ -208,3 +208,12 @@ footer {
     padding-top: 16px;
 }
 footer p:last-child { margin-top: 4px; color: #444; }
+
+/* Ensure video element displays */
+#media-player {
+    width: 100%;
+    max-height: 400px;
+    background: #000;
+    border-radius: 8px;
+    display: block;
+}
