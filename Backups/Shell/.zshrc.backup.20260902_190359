@@ -1,0 +1,53 @@
+# ==========================================
+# ZSH PRIMARY SHELL (Oh My Zsh)
+# ==========================================
+
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME="robbyrussell"
+source ~/.oh-my-zsh/custom/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+source ~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+source $ZSH/oh-my-zsh.sh
+
+# ==========================================
+# KDCN37K SHARED CONFIG
+# ==========================================
+source ~/KDCN37K/Configs/kdcn_common.sh
+
+# ==========================================
+# ZSH-SPECIFIC FANCY PROMPT
+# ==========================================
+export KINGMAN="KINGMAN"
+PROMPT='%F{cyan}╭─%f%F{yellow}[%f%F{green}$KINGMAN%f%F{white}@%f%F{blue}%m%f%F{yellow}]%f%F{cyan}─%f%F{magenta}[%f%F{red}%~%f%F{magenta}]%f
+%F{cyan}╰─%f%F{196}»»»%f '
+alias pdf2doc="~/KDCN37K/Docs/Converters/pdf2doc.sh"
+alias kd47="cd ~/KDCN47K"
+alias status='cd ~/KDCN47K/v1/Tools/termux-status && python status.py'
+
+deploy-kdcn() {
+    echo "🚀 Deploying KDCN37K updates..."
+    cd ~/KDCN37K
+    git add .
+    git commit -m "Automated deployment: $(date '+%Y-%m-%d %H:%M')"
+    git push origin main
+    echo "✅ Git push complete."
+
+    echo "📚 Deploying KDCN47K updates..."
+    cd ~/KDCN47K
+    git add .
+    git commit -m "Auto-update: $(date '+%Y-%m-%d %H:%M')" || echo "No changes to commit."
+    git push origin main
+
+    echo "🎉 Full deployment done!"
+}
+
+export GPG_TTY=$(tty)
+alias ai-offline="python ~/KDCN47K/v1/AI/Agents/offline_bot.py"
+alias ai="python ~/KDCN47K/v1/AI/Agents/ai_bot.py"
+alias lg="lazygit"
+alias music="cd /sdcard/Music && cmus"
+alias gbackup="bash ~/KDCN47K/scripts/backup-google.sh"
+alias backup-full="bash ~/KDCN47K/scripts/backup-local-and-cloud.sh"
+# KDCN47K Restoration Aliases
+alias restore="bash ~/KDCN47K/scripts/restore.sh"
+alias empire-restore="bash ~/KDCN47K/scripts/restore.sh"
+alias restore-kdcn="bash ~/KDCN47K/scripts/restore.sh"
