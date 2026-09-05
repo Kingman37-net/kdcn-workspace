@@ -1,4 +1,10 @@
 #!/bin/bash
+pkg autoclean
+
+pkg clean
+
+rm -rf ~/.cache/*
+
 
 # ============================================
 # KDCN37K Disk Cleanup Script
