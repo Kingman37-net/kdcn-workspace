@@ -1,0 +1,29 @@
+# Secrets / environment overrides
+*.secret
+*.key
+*.token
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Generated analysis output
+06-ANALYSIS/json/*
+06-ANALYSIS/csv/*
+06-ANALYSIS/reports/*
+
+# Nmap generated evidence
+04-VALIDATION/nmap/*.xml
+
+# Logs
+logs/*
+
+# Local web lab content
+data/web-lab/
+
+# Editor temporary files
+*.swp
+*.swo
