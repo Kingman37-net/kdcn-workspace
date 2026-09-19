@@ -1,0 +1,355 @@
+KINGMAN DIGITAL CYBER
+NETWORK (KDCN)
+STANDARD OPERATING PROCEDURES (SOP)
+MANUAL
+Version 2.0
+
+Document Classification: Internal Business Document
+Document Owner: KINGMAN DIGITAL CYBER NETWORK (KDCN)
+Business Category: Information Technology Company
+Status: Approved
+Supersedes: SOP Manual v1.0
+
+
+Official Statement
+The Standard Operating Procedures (SOP) Manual v2.0 establishes the official
+operating procedures for all services, customer interactions, and internal
+workflows within KINGMAN DIGITAL CYBER NETWORK (KDCN). It ensures that
+every project, customer request, and business activity follows standardized,
+professional, secure, and repeatable processes.
+
+
+
+Table of Contents
+ 1. Purpose
+ 2. Scope
+ 3. Operating Principles
+ 4. Business Workflow
+ 5. Customer Communication SOP
+ 6. Customer Enquiry Procedure
+ 7. Service Consultation Procedure
+ 8. Quotation Procedure
+ 9. Payment Procedure
+ 10. Project Execution Procedure
+ 11. Quality Assurance Procedure
+ 12. Delivery Procedure
+ 13. Customer Support Procedure
+ 14. Complaint Resolution Procedure
+ 15. Revision Procedure
+ 16. Data Management Procedure
+ 17. Security Procedures
+ 18. AI Operational Procedures
+ 19. Document Control
+ 20. Version Control
+ 21. Appendices
+
+
+1. Purpose
+This manual provides standardized procedures that ensure every KDCN
+service is delivered consistently, professionally, securely, and efficiently.
+
+
+2. Scope
+This SOP applies to:
+
+    Digital Services
+    Cyber & Business Support Services
+    Customer Support
+    Sales
+    Marketing
+    AI Operations
+    Administrative Activities
+
+
+3. Operating Principles
+Every procedure shall follow these principles:
+
+    Professionalism
+    Accuracy
+   Consistency
+   Security
+   Transparency
+   Accountability
+   Customer Satisfaction
+
+
+4. Business Workflow
+   Customer Enquiry
+   Service Consultation
+   Requirements Collection
+   Quotation
+   Payment
+   Payment Verification
+   Project Planning
+   Project Execution
+   Quality Assurance
+   Delivery
+   Customer Feedback
+   After-Sales Support
+
+
+5. Customer Communication SOP
+All communications must:
+
+   Be professional and respectful.
+   Respond promptly.
+   Use clear language.
+   Confirm customer requirements.
+   Avoid technical jargon unless necessary.
+   Protect customer privacy.
+
+
+6. Customer Enquiry Procedure
+   Step 1: Welcome the Customer
+   Thank the customer and introduce KDCN.
+   Step 2: Identify the Required Service
+   Ask what service the customer needs.
+   Step 3: Gather Requirements
+    Collect only the information necessary to provide the service.
+    Step 4: Clarify Expectations
+    Confirm timelines, deliverables, and any special requirements.
+
+
+7. Service Consultation Procedure
+The consultation shall include:
+
+    Understanding customer goals.
+    Recommending suitable services.
+    Explaining deliverables.
+    Outlining the project timeline.
+    Answering customer questions.
+
+
+8. Quotation Procedure
+Each quotation shall include:
+
+    Service Name
+    Scope of Work
+    Deliverables
+    Timeline
+    Total Cost
+    Payment Terms
+    Validity Period
+    Contact Information
+
+Quotations requiring special pricing must be approved before being issued.
+
+
+9. Payment Procedure
+    Step 1: Confirm the Service
+    Confirm the selected service and final quotation.
+    Step 2: Provide Payment Details
+    Accepted payment methods:
+       M-PESA Till Number
+       Pochi La Biashara
+       Bank Transfer (Corporate Projects)
+       International Bank Transfer or Approved Payment Link
+    Step 3: Payment Verification
+    Verify payment using the official confirmation received.
+    Step 4: Project Authorization
+    Begin work only after payment verification, unless otherwise approved.
+
+
+10. Project Execution Procedure
+Every project shall include:
+
+    Project Planning
+    Task Assignment
+    Work Execution
+    Internal Review
+    Quality Check
+    Customer Approval (where applicable)
+
+
+11. Quality Assurance Procedure
+Before delivery, verify:
+
+    Accuracy
+    Completeness
+    Functionality
+    Professional Presentation
+    Compliance with Customer Requirements
+
+No project shall be delivered without completing quality assurance.
+
+
+12. Delivery Procedure
+Deliverables may be provided through:
+
+    WhatsApp
+    Email
+    Google Drive
+    Website Download Link
+
+Confirm successful delivery and request customer feedback.
+
+
+13. Customer Support Procedure
+Support requests shall be:
+
+    Acknowledged promptly.
+    Logged for tracking.
+    Reviewed.
+    Resolved or escalated as necessary.
+    Closed only after customer confirmation where appropriate.
+
+
+14. Complaint Resolution Procedure
+When handling complaints:
+
+ 1. Listen carefully.
+ 2. Acknowledge the concern.
+ 3. Investigate the issue.
+ 4. Propose a solution.
+ 5. Resolve promptly.
+ 6. Document the outcome.
+
+Maintain professionalism throughout the process.
+
+
+15. Revision Procedure
+Revisions shall follow the agreed project terms.
+
+Each revision request should:
+
+    Be reviewed.
+    Stay within the agreed project scope.
+    Be completed within the agreed timeframe.
+
+Requests outside the agreed scope may require a new quotation.
+
+
+16. Data Management Procedure
+Customer information shall:
+
+    Be collected only when necessary.
+    Be stored securely.
+    Be used only for approved business purposes.
+    Remain confidential.
+17. Security Procedures
+KDCN personnel and AI systems shall never:
+
+    Request passwords.
+    Request OTP codes.
+    Request banking PINs.
+    Share confidential customer information.
+    Disclose internal business documents without authorization.
+
+Sensitive issues shall be escalated immediately.
+
+
+18. AI Operational Procedures
+The KDCN AI Assistant shall:
+
+    Use only approved documentation.
+    Follow the AI Knowledge Handbook.
+    Follow the Institutional AI Operations Manual.
+    Escalate requests outside its approved knowledge.
+    Provide accurate and professional responses.
+    Never invent business policies or pricing.
+
+
+19. Document Control
+All SOP updates shall:
+
+    Be documented.
+    Include version numbers.
+    Record approval dates.
+    Be synchronized with the Master Knowledge Manual and related
+    documents.
+
+
+20. Version Control
+Each SOP revision shall include:
+
+    Version Number
+    Release Date
+    Summary of Changes
+    Updated Sections
+    Approval Status
+    Change Log
+
+
+21. Appendices
+Appendix A — Customer Service Workflow
+
+    Customer Enquiry
+    Consultation
+    Requirements Collection
+    Quotation
+    Payment
+    Verification
+    Project Execution
+    Quality Assurance
+    Delivery
+    Customer Feedback
+    Support
+
+Appendix B — Escalation Matrix
+
+Escalate immediately for:
+
+    Legal matters
+    Custom enterprise quotations
+    Partnership proposals
+    Payment disputes
+    Security incidents
+    Media enquiries
+    Policy exceptions
+
+Appendix C — Quality Assurance Checklist
+
+Before project delivery, verify:
+
+    Customer requirements met
+    Deliverables complete
+    Professional presentation
+    Functionality tested (where applicable)
+    Files organized correctly
+    Customer instructions followed
+
+Appendix D — Standard Response Times
+
+ Activity                                Target Response Time
+
+ Initial customer enquiry                Within 2 business hours
+
+ Quotation preparation                   Within 24 hours
+
+
+ Payment verification                    Within 1 business hour after
+                                         confirmation
+
+
+ General support request                 Within 2 business hours
+
+ Critical support issue                  Within 1 hour during business
+                                         hours
+
+
+Appendix E — Document Hierarchy
+
+    Master Knowledge Manual
+    AI Knowledge Handbook
+    Institutional AI Operations Manual
+    Standard Operating Procedures (SOP)
+    Sales & Marketing Playbook
+    Marketing Handbook
+    FAQ Manual
+    Enterprise Knowledge Database
+    Release Documents
+
+
+Official Declaration
+The Standard Operating Procedures (SOP) Manual v2.0 defines the official
+operational framework for KINGMAN DIGITAL CYBER NETWORK (KDCN). It
+ensures that every service, workflow, customer interaction, and internal
+process is carried out consistently, professionally, securely, and efficiently.
+Together with the Master Knowledge Manual v2.0, AI Knowledge Handbook
+v2.0, and Institutional AI Operations Manual v2.0, this document provides a
+standardized foundation for delivering high-quality services to both local and
+international clients.
+
+Motto: No data left unguarded. No system left unsafe.
+Tagline: Your complete digital solutions partner.
+
