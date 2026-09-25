@@ -60,3 +60,13 @@ Apps/KINGMAN-MEDIA/
 Tools/Termux/Termux-KDCN37K/
 WebDev/Project-Napowa/
 AI/KDCN-Brain/Originals-Backup/
+
+# Backup files
+Backups/Shell/*.backup.*
+Backups/Shell/*.broken.*
+Backups/Shell/zshrc.pre-oh-my-zsh
+Backups/Shell/bashrc.pre-oh-my-zsh
+
+# Temp files
+*.log
+*.tmp

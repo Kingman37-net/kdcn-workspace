@@ -1,0 +1,76 @@
+{
+  "id": "22d5e6c9da5edff710d67a5ed0baa9ff",
+  "name": "kdcn-ai-agent",
+  "status": "active",
+  "issued_on": "2026-09-20T15:30:02Z",
+  "modified_on": "2026-09-20T15:30:02Z",
+  "last_used_on": null,
+  "expires_on": "2027-09-20T23:59:59Z",
+  "policies": [
+    {
+      "id": "01184a76a2ea4cc9b9951571d64baaa3",
+      "effect": "allow",
+      "resources": {
+        "com.cloudflare.api.account.64ccd892a4a9721e0acdc82b2a568b27": "*"
+      },
+      "permission_groups": [
+        {
+          "id": "cb142f7fbc3540f0bade0cbe75f606dc",
+          "name": "CF Agents Write"
+        },
+        {
+          "id": "bdbcd690c763475a985e8641dddc09f7",
+          "name": "Workers Containers Write"
+        },
+        {
+          "id": "82c075da3f4647a2a03becd0fe240f8a",
+          "name": "Workers Observability Write"
+        },
+        {
+          "id": "2e095cf436e2455fa62c9a9c2e18c478",
+          "name": "Workers CI Write"
+        },
+        {
+          "id": "8d28297797f24fb8a0c332fe0866ec89",
+          "name": "Pages Write"
+        },
+        {
+          "id": "bf7481a1826f439697cb59a20b22293e",
+          "name": "Workers R2 Storage Write"
+        },
+        {
+          "id": "05880cd1bdc24d8bae0be2136972816b",
+          "name": "Workers Tail Read"
+        },
+        {
+          "id": "f7f0eda5697f475c90846e879bab8666",
+          "name": "Workers KV Storage Write"
+        },
+        {
+          "id": "e086da7e2179491d91ee5f35b3ca210a",
+          "name": "Workers Scripts Write"
+        },
+        {
+          "id": "c1fde68c7bcc44588cbb6ddbc16d6480",
+          "name": "Account Settings Read"
+        }
+      ]
+    },
+    {
+      "id": "169b1fc6b166473badc5d53872d70d33",
+      "effect": "allow",
+      "resources": {
+        "com.cloudflare.api.account.64ccd892a4a9721e0acdc82b2a568b27": {
+          "com.cloudflare.api.account.zone.*": "*"
+        }
+      },
+      "permission_groups": [
+        {
+          "id": "28f4b596e7d643029c524985477ae49a",
+          "name": "Workers Routes Write"
+        }
+      ]
+    }
+  ],
+  "editable": true
+}"
