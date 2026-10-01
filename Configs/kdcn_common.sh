@@ -73,6 +73,13 @@ deploy-kdcn() {
     git push origin main
     echo "✅ KDCN-DIGITAL-SYSTEM complete."
 
+    echo "🚀 Deploying KDCN-store..."
+    cd ~/kingman-site/KDCN-store
+    git add .
+    git commit -m "Automated deployment: $(date '+%Y-%m-%d %H:%M')" || echo "No changes."
+    git push origin main
+    echo "✅ KDCN-store complete."
+
     echo "🚀 Deploying 99-ARCHIVE-ORIGINALS..."
     cd ~/kingman-site/99-ARCHIVE-ORIGINALS
     git add .
