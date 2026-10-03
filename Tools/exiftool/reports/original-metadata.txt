@@ -1,0 +1,94 @@
+---- ExifTool ----
+ExifTool Version Number         : 13.59
+---- System ----
+File Name                       : original.jpg
+Directory                       : /data/data/com.termux/files/home/KDCN37K/Tools/exiftool/tests
+File Size                       : 1736 kB
+File Modification Date/Time     : 2026:10:03 22:38:56+03:00
+File Access Date/Time           : 2026:10:03 22:38:56+03:00
+File Inode Change Date/Time     : 2026:10:03 22:38:56+03:00
+File Permissions                : -rwx------
+---- File ----
+File Type                       : JPEG
+File Type Extension             : jpg
+MIME Type                       : image/jpeg
+Exif Byte Order                 : Big-endian (Motorola, MM)
+Image Width                     : 1836
+Image Height                    : 3264
+Encoding Process                : Baseline DCT, Huffman coding
+Bits Per Sample                 : 8
+Color Components                : 3
+Y Cb Cr Sub Sampling            : YCbCr4:2:0 (2 2)
+---- IFD0 ----
+Image Width                     : 1836
+Image Height                    : 3264
+Copyright                       : 
+Resolution Unit                 : inches
+Image Description               : 
+Make                            : Safaricom
+Camera Model Name               : Neon Ultra 2 O
+Software                        : 
+Orientation                     : Unknown (0)
+Modify Date                     : 2026:02:17 16:30:14
+Y Cb Cr Positioning             : Centered
+X Resolution                    : 72
+Artist                          : 
+Y Resolution                    : 72
+---- ExifIFD ----
+ISO                             : 50
+Image Unique ID                 : IMAGE 2026:02:17 16:30:14
+F Number                        : 2.0
+Exposure Time                   : 1/907
+Sub Sec Time Digitized          : 20
+Offset Time Digitized           : +03:00
+Sub Sec Time Original           : 100
+Offset Time Original            : +03:00
+Sub Sec Time                    : 10
+Offset Time                     : +03:00
+Focal Length                    : 3.7 mm
+Flash                           : No Flash
+Saturation                      : Unknown (127)
+Contrast                        : Unknown (127)
+Exif 0xa006                     : 0
+Create Date                     : 2026:02:17 16:30:14
+Exif Image Height               : 1836
+White Balance                   : Auto
+Date/Time Original              : 2026:02:17 16:30:14
+Brightness Value                : 1
+Exif Image Width                : 3264
+Aperture Value                  : 2.0
+Components Configuration        : Y, Cb, Cr, -
+Color Space                     : sRGB
+Exif Version                    : 0220
+Flashpix Version                : 0100
+Exif 0xb000                     : 0
+---- GPS ----
+GPS Img Direction Ref           : Magnetic North
+GPS Img Direction               : 0
+---- IFD1 ----
+Image Width                     : 0
+Thumbnail Offset                : 932
+Image Height                    : 0
+Orientation                     : Horizontal (normal)
+Thumbnail Length                : 8089
+Compression                     : JPEG (old-style)
+Y Cb Cr Positioning             : Centered
+Resolution Unit                 : inches
+X Resolution                    : 72
+Y Resolution                    : 72
+Thumbnail Image                 : (Binary data 8089 bytes, use -b option to extract)
+---- JFIF ----
+JFIF Version                    : 1.01
+Resolution Unit                 : None
+X Resolution                    : 1
+Y Resolution                    : 1
+---- Composite ----
+Aperture                        : 2.0
+Image Size                      : 1836x3264
+Megapixels                      : 6.0
+Shutter Speed                   : 1/907
+Create Date                     : 2026:02:17 16:30:14.20+03:00
+Date/Time Original              : 2026:02:17 16:30:14.100+03:00
+Modify Date                     : 2026:02:17 16:30:14.10+03:00
+Focal Length 35mm Equiv         : 3.7 mm
+Light Value                     : 12.8
