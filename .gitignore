@@ -70,3 +70,4 @@ Backups/Shell/bashrc.pre-oh-my-zsh
 # Temp files
 *.log
 *.tmp
+Tools/exiftool/tests/*.jpg
