@@ -37,13 +37,13 @@ alias kdcn-s47='cd ~/KDCN/Systems/KDCN47K'
 
 # --- kingman-site ---
 alias ks='cd ~/kingman-site'
-alias kdw='cd ~/kingman-site/kingman-digital-website'
-alias cto='cd ~/kingman-site/cto-website'
-alias kpf='cd ~/kingman-site/kdcn-platform'
+alias kdw='cd ~/kingman-site/KDCN-web'
+alias cto='cd ~/kingman-site/CTO-HUB-WEB'
+alias kpf='cd ~/kingman-site/KDCN-platform'
 alias ks-99='cd ~/kingman-site/99-ARCHIVE-ORIGINALS'
 alias store='cd ~/kingman-site/KDCN-store'
-alias kidc='cd ~/kingman-site/kdcn-internal-docs'
-alias logo='cd ~/kingman-site/kdcn-logo-kit'
+alias kidc='cd ~/kingman-site/KDCN-internal-docs'
+alias logo='cd ~/kingman-site/KDCN-logo-kit'
 
 # --- SYSTEM ---
 alias update='pkg update && pkg upgrade -y'

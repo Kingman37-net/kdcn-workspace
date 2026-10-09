@@ -88,32 +88,46 @@ deploy-kdcn() {
     echo "✅ 99-ARCHIVE-ORIGINALS complete."
 
     echo "🚀 Deploying kingman-digital-website..."
-    cd ~/kingman-site/kingman-digital-website
+    cd ~/kingman-site/KDCN-web
     git add .
     git commit -m "Automated deployment: $(date '+%Y-%m-%d %H:%M')" || echo "No changes."
     git push origin Root
     echo "✅ kingman-digital-website complete."
 
     echo "🚀 Deploying kdcn-logo-kit..."
-    cd ~/kingman-site/kdcn-logo-kit
+    cd ~/kingman-site/KDCN-logo-kit
     git add .
     git commit -m "Automated deployment: $(date '+%Y-%m-%d %H:%M')" || echo "No changes."
     git push origin main
     echo "✅ kdcn-logo-kit complete."
 
     echo "🚀 Deploying cto-website..."
-    cd ~/kingman-site/cto-website
+    cd ~/kingman-site/CTO-HUB-WEB
     git add .
     git commit -m "Automated deployment: $(date '+%Y-%m-%d %H:%M')" || echo "No changes."
     git push origin main
     echo "✅ cto-website complete."
 
     echo "🚀 Deploying kdcn-platform..."
-    cd ~/kingman-site/kdcn-platform
+    cd ~/kingman-site/KDCN-platform
     git add .
     git commit -m "Auto-update: $(date '+%Y-%m-%d %H:%M')" || echo "No changes."
     git push origin main
     echo "✅ kdcn-platform complete."
+
+    echo "🚀 Deploying KDCN-Digital-Platform..."
+    cd ~/kingman-site/KDCN-Digital-Platform
+    git add .
+    git commit -m "Auto-update: $(date '+%Y-%m-%d %H:%M')" || echo "No changes."
+    git push origin main
+    echo "✅ KDCN-Digital-Platform complete."
+
+    echo "🚀 Deploying KDCN-internal-docs..."
+    cd ~/kingman-site/KDCN-internal-docs
+    git add .
+    git commit -m "Auto-update: $(date '+%Y-%m-%d %H:%M')" || echo "No changes."
+    git push origin main
+    echo "✅ KDCN-internal-docs complete."
 
     echo ""
     echo "🎉 Full deployment done!"
