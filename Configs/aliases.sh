@@ -64,6 +64,7 @@ alias menu-simple='bash ~/KDCN37K/Core/control-center'
 alias gs='git status'
 alias gp='git push'
 alias gl='git log --oneline -10'
+alias grp='$HOME/KDCN37K/Scripts/git-repo-status.sh'
 
 # --- TOOLS ---
 alias dl='~/KDCN37K/Tools/yt-dlp/dl.sh'
