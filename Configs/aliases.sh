@@ -72,3 +72,16 @@ alias audit='bash ~/KDCN37K/Scripts/client-security-audit.sh'
 alias status='cd ~/KDCN47K/v1/Tools/termux-status && python status.py'
 alias pdf2doc='~/KDCN37K/Docs/Converters/pdf2doc.sh'
 alias ts-parse='~/KDCN37K/Tools/TreeSitter/scripts/ts-parse'
+
+# --- WEBDEV SCRIPTS ---
+alias webss='cd ~/KDCN37K/WebDev/scripts-system'
+alias web-cks='bash ~/KDCN37K/WebDev/scripts-system/check-sites.sh'
+alias web-sec='bash ~/KDCN37K/WebDev/scripts-system/security-scan.sh'
+alias web-fgp='bash ~/KDCN37K/WebDev/scripts-system/fingerprint.sh'
+alias web-ckd='bash ~/KDCN37K/WebDev/scripts-system/check-dangling.sh'
+
+# Short aliases (single-letter)
+alias wfgp='bash ~/KDCN37K/WebDev/scripts-system/fingerprint.sh'
+alias wckd='bash ~/KDCN37K/WebDev/scripts-system/check-dangling.sh'
+alias wcks='bash ~/KDCN37K/WebDev/scripts-system/check-sites.sh'
+alias wsec='bash ~/KDCN37K/WebDev/scripts-system/security-scan.sh'
