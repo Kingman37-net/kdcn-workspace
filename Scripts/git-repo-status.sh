@@ -1,7 +1,5 @@
 #!/data/data/com.termux/files/usr/bin/bash
 
-set -u
-
 REPOS=(
   "$HOME/kingman-site/KDCN-platform"
   "$HOME/kingman-site/CTO-HUB-WEB"
@@ -21,24 +19,25 @@ REPOS=(
 )
 
 for repo in "${REPOS[@]}"; do
-  echo "═══════════════════════════════════"
-  echo "📦 $(basename "$repo")"
-  echo "═══════════════════════════════════"
+  printf '\n========================================\n'
+  printf 'REPOSITORY: %s\n' "$(basename "$repo")"
+  printf '========================================\n'
 
-  if [ ! -d "$repo" ]; then
-    echo "⚠️  Directory not found"
-    echo ""
+  if [[ ! -d "$repo" ]]; then
+    printf 'Directory not found\n'
     continue
   fi
 
-  if git -C "$repo" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-    echo "Branch: $(git -C "$repo" branch --show-current)"
-    echo "Remote: $(git -C "$repo" remote get-url origin 2>/dev/null || echo 'none')"
-    echo ""
-    git -C "$repo" status --short
-    echo ""
+  if ! git -C "$repo" rev-parse --git-dir >/dev/null 2>&1; then
+    printf 'Not a Git repository\n'
+    continue
+  fi
+
+  remotes=$(git -C "$repo" remote -v 2>/dev/null)
+
+  if [[ -n "$remotes" ]]; then
+    printf '%s\n' "$remotes"
   else
-    echo "⚠️  Not a Git repository"
-    echo ""
+    printf 'No Git remotes configured\n'
   fi
 done
