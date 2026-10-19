@@ -1,6 +1,5 @@
 # KDCN — Canonical domain lists
 # Source of truth. Update here, every script reflects it.
-# Sourced by: check-sites.sh, security-scan.sh, check-dangling.sh, fingerprint.sh
 
 # ─── Public websites ───
 KDCN_PUBLIC=(
@@ -22,14 +21,14 @@ KDCN_EDGE=(
   "https://cdn-staging.kingmandigital.co.ke"
   "https://cdn.kingmandigital.co.ke"
   "https://media.kingmandigital.co.ke"
+  "https://api.kingmandigital.co.ke"
+  "https://hooks.kingmandigital.co.ke"
 )
 
 # ─── Reserved (blueprint, not yet deployed) ───
 KDCN_RESERVED=(
-  "https://hooks.kingmandigital.co.ke"
   "https://auth.kingmandigital.co.ke"
   "https://app.kingmandigital.co.ke"
-  "https://api.kingmandigital.co.ke"
   "https://client.kingmandigital.co.ke"
   "https://api.store.kingmandigital.co.ke"
   "https://ops.kingmandigital.co.ke"
@@ -56,12 +55,14 @@ KDCN_LIVE_HOSTS=(
   "cdn-staging.kingmandigital.co.ke"
   "cdn.kingmandigital.co.ke"
   "media.kingmandigital.co.ke"
+  "api.kingmandigital.co.ke"
+  "hooks.kingmandigital.co.ke"
 )
 
 # ─── Bare subdomains (for DNS checks) ───
 KDCN_SUBDOMAINS=(
   "www" "cto" "store" "platform" "admin"
   "cdn-dev" "cdn-staging" "cdn" "media"
-  "hooks" "auth" "app" "api" "client"
+  "api" "hooks" "auth" "app" "client"
   "portal" "ops" "status"
 )
