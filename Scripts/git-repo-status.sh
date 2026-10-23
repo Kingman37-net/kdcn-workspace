@@ -14,6 +14,7 @@ REPOS=(
   "$HOME/kingman-site/KDCN-ENGINEERING-ECOSYSTEM"
   "$HOME/kingman-site/KDCN-AI-INFO"
   "$HOME/KDCN"
+  "$HOME/KDCN-RM"
   "$HOME/KDCN37K"
   "$HOME/KDCN47K"
 )

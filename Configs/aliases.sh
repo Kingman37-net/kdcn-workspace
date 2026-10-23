@@ -45,6 +45,13 @@ alias store='cd ~/kingman-site/KDCN-store'
 alias kidc='cd ~/kingman-site/KDCN-internal-docs'
 alias logo='cd ~/kingman-site/KDCN-logo-kit'
 
+# --- KDCN-ROBOTICS-MECHA-LAB ---
+alias krm='cd ~/KDCN-RM'
+alias krm-rb='cd ~/KDCN-RM/02-ROBOTICS'
+alias krm-ma='cd ~/KDCN-RM/04-MECHA-DESIGN'
+alias krm-ai='cd ~/KDCN-RM/05-AI-SYSTEMS'
+alias krm-ts='cd ~/KDCN-RM/08-TESTING'
+
 # --- SYSTEM ---
 alias update='pkg update && pkg upgrade -y'
 alias dc='bash ~/KDCN37K/Scripts/cleanup.sh'
