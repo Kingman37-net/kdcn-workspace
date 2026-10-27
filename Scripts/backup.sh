@@ -1,231 +1,275 @@
 #!/data/data/com.termux/files/usr/bin/bash
 
-# ==============================================
-# KDCN37K MASTER BACKUP UTILITY v3.1 
-# ==============================================
-# This script handles:
-#   1. Cloud: Workspace (KDCN37K) -> Google Drive (gdrive)
-#   2. Cloud: Academy (KDCN37K-CyberSecurity-Academy) -> Google Drive (kdcn37k_csa)
-#   3. Local: Workspace -> /storage/shared/KDCN37K/kdcn_backups/
-#   4. Local: Academy -> /storage/shared/KDCN37K/kdcn_backups/
-#   5. Local Configs (SSH, Termux, Packages, History) -> ~/KDCN37K/Backups/
-# ==============================================
+# ==========================================================
+# KDCN CLOUD-ONLY BACKUP SYSTEM v4.0
+# ==========================================================
+# Approved sources:
+#   ~/KDCN37K/
+#   ~/KDCN47K/
+#   ~/KDCN/
+#   ~/KDCN-RM/
+#
+# Destination:
+#   gdrive-backup:/
+#
+# Logging:
+#   gdrive-backup:KDCN-CLOUD-BACKUP-LOGS/
+#
+# Default mode: DRY RUN
+# Real backup:   bash backup.sh --execute
+#
+# Uses rclone copy; does not delete remote-only files.
+# No local archives or configuration backups are created.
+# ==========================================================
 
-set -e
+set -Eeuo pipefail
+umask 077
 
-echo "===================================="
-echo "      KDCN37K MASTER BACKUP"
-echo "===================================="
+readonly VERSION="4.0"
+readonly REMOTE="gdrive-backup"
+readonly LOG_DIR="KDCN-CLOUD-BACKUP-LOGS"
 
-DATE=$(date "+%Y-%m-%d %H:%M:%S")
-DATE_FILE=$(date "+%Y-%m-%d_%H-%M-%S")
+readonly -a WORKSPACES=(
+    "KDCN37K"
+    "KDCN47K"
+    "KDCN"
+    "KDCN-RM"
+)
 
-# === Paths ===
-BACKUP_DIR="$HOME/KDCN37K/Backups"
-TERMUX_BACKUP="$BACKUP_DIR/Termux"
-HISTORY_BACKUP="$BACKUP_DIR/History"
+DRY_RUN=true
 
-# Local physical storage (Android internal storage)
-LOCAL_DEST="$HOME/storage/shared/KDCN37K/kdcn_backups"
+case "${1:---dry-run}" in
+    --dry-run)
+        DRY_RUN=true
+        ;;
+    --execute)
+        DRY_RUN=false
+        ;;
+    *)
+        echo "Usage: bash $0 [--dry-run|--execute]"
+        exit 2
+        ;;
+esac
 
-# === Create folders ===
-mkdir -p "$TERMUX_BACKUP"
-mkdir -p "$HISTORY_BACKUP"
-mkdir -p "$LOCAL_DEST"
+RUN_ID="$(date '+%Y%m%d-%H%M%S')"
+START_TIME="$(date '+%Y-%m-%d %H:%M:%S %Z')"
 
-echo ""
-echo "[*] Backup started: $DATE"
+# Temporary operational log. Removed when the script exits.
+# This is not a local backup archive.
+LOG_FILE="$(mktemp "${TMPDIR:-/tmp}/kdcn-cloud-backup.XXXXXX")"
 
-# ==============================================
-# STEP 1: CLOUD - WORKSPACE (KDCN37K)
-# ==============================================
-echo ""
-echo "[1/12] Syncing Workspace to Google Drive (gdrive)..."
-rclone sync "$HOME/KDCN37K" gdrive:KDCN37K \
-    --copy-links \
-    --exclude "**/.git/**" \
-    --exclude "**/node_modules/**" \
-    --exclude "**/__pycache__/**" \
-    --exclude "**/.venv/**" \
-    --exclude "**/venv/**" \
-    --exclude "**/pkg/mod/**" \
-    --exclude "**/go/pkg/mod/**" \
-    --exclude "Backups/Termux/.termux/shell" \
-    --exclude "groq-bot/venv/**" \
-    --exclude "**/.cache/**" \
-    --progress
-# ==============================================
-# STEP 2: CLOUD - ACADEMY
-# ==============================================
-echo ""
-echo "[2/12] Syncing Academy to Google Drive (kdcn37k_csa)..."
-rclone sync "$HOME/KDCN37K-CyberSecurity-Academy" kdcn37k_csa:KDCN37K-Academy-Backup \
-    --copy-links \
-    --exclude "**/.git/**" \
-    --exclude "**/__pycache__/**" \
-    --exclude "**/venv/**" \
-    --exclude "**/node_modules/**" \
-    --exclude "**/*.txt" \
-    --exclude "**/Logs/**" \
-    --exclude "**/Backups/**" \
-    --exclude "**/.pytest_cache/**" \
-    --exclude "**/*.pyc" \
-    --exclude "**/recon_report_*.txt" \
-    --exclude "**/web_recon_report_*.txt" \
-    --exclude "**/scanner_report_*.txt" \
-    --exclude "**/live_scan_results.txt" \
-    --exclude "**/scan_report.txt" \
-    --exclude "**/threaded_scan_report.txt" \
-    --exclude "**/.cache/**" \
-    --progress
+cleanup() {
+    rm -f -- "$LOG_FILE"
+}
+trap cleanup EXIT
 
-# ==============================================
-# STEP 3: LOCAL PHYSICAL BACKUP - WORKSPACE
-# ==============================================
-echo ""
-echo "[3/12] Creating local physical backup of Workspace..."
-tar -czf "$LOCAL_DEST/KDCN37K_$DATE_FILE.tar.gz" -C "$HOME" KDCN37K
-echo "✅ Workspace archive: $LOCAL_DEST/KDCN37K_$DATE_FILE.tar.gz"
+log() {
+    printf '[%s] %s\n' \
+        "$(date '+%Y-%m-%d %H:%M:%S %Z')" "$*" |
+        tee -a "$LOG_FILE"
+}
 
-# ==============================================
-# STEP 4: LOCAL PHYSICAL BACKUP - ACADEMY
-# ==============================================
-echo ""
-echo "[4/12] Creating local physical backup of Academy..."
-tar -czf "$LOCAL_DEST/KDCN37K-Academy_$DATE_FILE.tar.gz" -C "$HOME" KDCN37K-CyberSecurity-Academy
-echo "✅ Academy archive: $LOCAL_DEST/KDCN37K-Academy_$DATE_FILE.tar.gz"
+fail() {
+    log "ERROR: $*"
+    exit 1
+}
 
-# ==============================================
-# STEP 5-12: LOCAL CONFIGURATION BACKUPS
-# ==============================================
-echo ""
-echo "[5/12] Backing up shell history..."
-cp ~/.bash_history "$HISTORY_BACKUP/bash_history" 2>/dev/null || true
-cp ~/.zsh_history "$HISTORY_BACKUP/zsh_history" 2>/dev/null || true
+on_error() {
+    local code=$?
+    trap - ERR
+    log "ERROR: Backup stopped unexpectedly (exit code $code)."
+    exit "$code"
+}
+trap on_error ERR
 
-echo ""
-echo "[6/12] Saving backup log..."
-echo "Backup completed on $DATE" >> "$BACKUP_DIR/backup.log"
+log "=================================================="
+log "KDCN CLOUD-ONLY BACKUP SYSTEM v${VERSION}"
+log "Run ID: ${RUN_ID}"
+log "Started: ${START_TIME}"
+log "Remote: ${REMOTE}:"
+log "Mode: $([ "$DRY_RUN" = true ] && echo DRY-RUN || echo EXECUTE)"
+log "=================================================="
 
-echo ""
-echo "[7/12] Saving installed Termux packages..."
-pkg list-installed > "$TERMUX_BACKUP/packages.txt"
+# ----------------------------------------------------------
+# STEP 1: Verify required software
+# ----------------------------------------------------------
 
-echo ""
-echo "[8/12] Saving installed Python packages..."
-pip freeze > "$TERMUX_BACKUP/python-packages.txt" 2>/dev/null || true
+command -v rclone >/dev/null 2>&1 ||
+    fail "rclone is not installed or is not in PATH."
 
-echo ""
-echo "[9/12] Backing up shell configs..."
-cp ~/.bashrc "$TERMUX_BACKUP/bashrc.backup" 2>/dev/null || true
-cp ~/.zshrc "$TERMUX_BACKUP/zshrc.backup" 2>/dev/null || true
+# ----------------------------------------------------------
+# STEP 2: Validate approved source directories
+# ----------------------------------------------------------
 
-echo ""
-echo "[10/12] Backing up Termux configuration..."
-cp -r ~/.termux "$TERMUX_BACKUP/" 2>/dev/null || true
+for workspace in "${WORKSPACES[@]}"; do
+    source_dir="$HOME/$workspace"
 
-echo ""
-echo "[11/12] Backing up SSH keys..."
-cp -r ~/.ssh "$TERMUX_BACKUP/" 2>/dev/null || true
+    [[ -d "$source_dir" ]] ||
+        fail "Required workspace does not exist: $source_dir"
 
-# ==============================================
-# STEP 12: MANIFEST GENERATION
-# ==============================================
-echo ""
-echo "[12/12] Generating backup manifest..."
+    log "Source validated: $source_dir"
+done
 
-cat > "$BACKUP_DIR/manifest.txt" << MNF
-==========================================
-        KDCN37K BACKUP MANIFEST (v3.1)
-==========================================
+# Explicitly ensure the excluded website directory is not
+# present in the approved source list.
+for workspace in "${WORKSPACES[@]}"; do
+    [[ "$workspace" != "kingman-site" ]] ||
+        fail "The website directory must not be backed up."
+done
 
-Backup Information
-------------------
-Backup Name    : KDCN37K
-Version        : 3.1
-Backup Date    : $(date "+%Y-%m-%d")
-Backup Time    : $(date "+%I:%M %p")
-Backup ID      : $(date "+%Y%m%d-%H%M%S")
-Status         : SUCCESS ✓
+# ----------------------------------------------------------
+# STEP 3: Validate the selected Google Drive remote
+# ----------------------------------------------------------
 
-System Information
-------------------
-Hostname       : localhost
-User           : KINGMAN
-Platform       : Termux (Android)
-Architecture   : aarch64
-Android        : 14
-Kernel         : Linux
-Shell          : Zsh/Bash
-Python         : 3.14.6
+rclone listremotes |
+    grep -Fx "${REMOTE}:" >/dev/null ||
+    fail "rclone remote ${REMOTE}: is not configured."
 
-Cloud Backups
---------------
-1. Workspace  : gdrive:KDCN37K
-   Status     : SYNCED ✓
-2. Academy    : kdcn37k_csa:KDCN37K-Academy-Backup
-   Status     : SYNCED ✓
+log "Checking access to Google Drive remote ${REMOTE}:"
 
-Local Physical Backups (Internal Storage)
------------------------------------------
-Destination  : ~/storage/shared/KDCN37K/kdcn_backups/
-1. Workspace : KDCN37K_$DATE_FILE.tar.gz
-2. Academy   : KDCN37K-Academy_$DATE_FILE.tar.gz
-Status       : CREATED ✓
+rclone lsf "${REMOTE}:" >/dev/null ||
+    fail "Cannot access ${REMOTE}:. Check authentication and connection."
 
-Modules (Workspace)
--------------------
-✓ AI, API, Apps, Assets, Backups, Clients
-✓ Cloud, Configs, Core, CyberLab, Database
-✓ Docs, Flame-OS, Keyboard, Logs, Media
-✓ Notes, Projects, Recovery, Reports
-✓ Scripts, Templates, Tests, Theme, Tools, WebDev
+log "Remote connection check passed."
 
-Academy Courses (Year 1)
------------------------
-✓ Ground Zero (2), Linux (4), Networking (8)
-✓ Python (8), Web Security (7), Cryptography (3+)
+# ----------------------------------------------------------
+# STEP 4: Define exclusions
+# ----------------------------------------------------------
 
-Local Configs Backed Up
-----------------------
-✓ Bash/Zsh History   ✓ Shell Configs (.bashrc/.zshrc)
-✓ Termux Configs     ✓ SSH Keys
-✓ Installed Packages ✓ Python Packages
-✓ Backup Log         ✓ Manifest
+EXCLUDES=(
+    # Git metadata: root-level and nested repositories
+    "--exclude=/.git/**"
+    "--exclude=**/.git/**"
+    "--exclude=**/.git"
 
-Statistics
-----------
-Workspace Size  : ~58 MB
-Academy Size    : ~2 MB
-Installed Pkgs  : ~186
-Python Pkgs     : ~42
+    # Dependencies and generated files
+    "--exclude=**/node_modules/**"
+    "--exclude=**/__pycache__/**"
+    "--exclude=**/.venv/**"
+    "--exclude=**/venv/**"
+    "--exclude=**/pkg/mod/**"
+    "--exclude=**/go/pkg/mod/**"
+    "--exclude=**/groq-bot/venv/**"
+    "--exclude=**/.cache/**"
+    "--exclude=**/.pytest_cache/**"
+    "--exclude=**/*.pyc"
 
-Recovery
---------
-Install Script : Recovery/install.sh
-Restore Script : Recovery/restore.sh
-First Boot     : Recovery/first_boot.sh
+    # Local backup directories
+    "--exclude=/Backups/**"
+    "--exclude=**/Backups/**"
+)
 
-Integrity
----------
-Manifest       : OK ✓
-Backup Log     : OK ✓
-Cloud Sync     : VERIFIED ✓
-Local Archives : VERIFIED ✓
-==========================================
-KDCN37K Master Backup completed successfully.
-VALUE YOUR PRIVACY. RESPECT THE SYSTEM.
-I ALWAYS KEEP EXPERIENCE, SKILLS, OR LESSONS.
-==========================================
-MNF
+log "Configured exclusions:"
+for rule in "${EXCLUDES[@]}"; do
+    log "  $rule"
+done
 
-echo ""
-echo "===================================="
-echo "[✓] MASTER BACKUP COMPLETED SUCCESSFULLY."
-echo "===================================="
-echo "📂 Local Manifest    : $BACKUP_DIR/manifest.txt"
-echo "📦 Local Archives    : $LOCAL_DEST/"
-echo "☁️  Cloud Workspace   : gdrive:KDCN37K"
-echo "☁️  Cloud Academy     : kdcn37k_csa:KDCN37K-Academy-Backup"
-echo "===================================="
+# ----------------------------------------------------------
+# STEP 5: Back up the four approved workspaces
+# ----------------------------------------------------------
+
+OVERALL_STATUS="SUCCESS"
+
+for workspace in "${WORKSPACES[@]}"; do
+    source_dir="$HOME/$workspace"
+    destination="${REMOTE}:${workspace}"
+
+    log "--------------------------------------------------"
+    log "Workspace: ${workspace}"
+    log "Source: ${source_dir}"
+    log "Destination: ${destination}"
+
+    args=(
+        copy
+        "$source_dir"
+        "$destination"
+        --create-empty-src-dirs
+        --checkers=4
+        --transfers=2
+        --stats=30s
+        --stats-one-line
+    )
+
+    if [[ "$DRY_RUN" == true ]]; then
+        args+=(--dry-run)
+    fi
+
+    if rclone "${args[@]}" "${EXCLUDES[@]}" \
+        2>&1 | tee -a "$LOG_FILE"; then
+
+        log "Workspace operation completed: ${workspace}"
+    else
+        OVERALL_STATUS="FAILED"
+        log "ERROR: Workspace operation failed: ${workspace}"
+
+        # Do not claim that all workspaces were backed up.
+        break
+    fi
+done
+
+# ----------------------------------------------------------
+# STEP 6: Finish the report
+# ----------------------------------------------------------
+
+FINISH_TIME="$(date '+%Y-%m-%d %H:%M:%S %Z')"
+
+{
+    printf '\n'
+    printf '%s\n' "=================================================="
+    printf '%s\n' "KDCN CLOUD BACKUP REPORT"
+    printf 'Version: %s\n' "$VERSION"
+    printf 'Run ID: %s\n' "$RUN_ID"
+    printf 'Started: %s\n' "$START_TIME"
+    printf 'Finished: %s\n' "$FINISH_TIME"
+    printf 'Remote: %s:\n' "$REMOTE"
+    printf 'Mode: %s\n' "$([ "$DRY_RUN" = true ] && echo DRY-RUN || echo EXECUTE)"
+    printf 'Result: %s\n' "$OVERALL_STATUS"
+    printf '%s\n' "=================================================="
+} | tee -a "$LOG_FILE"
+
+# ----------------------------------------------------------
+# STEP 7: Upload the report to cloud storage
+# ----------------------------------------------------------
+
+if [[ "$DRY_RUN" == true ]]; then
+    log "DRY RUN: No project files were uploaded."
+    log "DRY RUN: The report was not uploaded to Google Drive."
+    log "Review the output before running with --execute."
+    exit 0
+fi
+
+if [[ "$OVERALL_STATUS" != "SUCCESS" ]]; then
+    log "Backup failed. Attempting to upload the failure report."
+
+    if rclone mkdir "${REMOTE}:${LOG_DIR}" &&
+       rclone copyto "$LOG_FILE" \
+           "${REMOTE}:${LOG_DIR}/backup-${RUN_ID}.log"; then
+        log "Failure report uploaded."
+    else
+        log "WARNING: Could not upload the failure report."
+    fi
+
+    exit 1
+fi
+
+log "Creating cloud log directory if needed."
+
+rclone mkdir "${REMOTE}:${LOG_DIR}" ||
+    fail "Could not create the cloud log directory."
+
+log "Uploading timestamped backup report."
+
+rclone copyto "$LOG_FILE" \
+    "${REMOTE}:${LOG_DIR}/backup-${RUN_ID}.log" ||
+    fail "Backup completed, but uploading the report failed."
+
+log "Updating latest backup report."
+
+rclone copyto "$LOG_FILE" \
+    "${REMOTE}:${LOG_DIR}/backup-latest.log" ||
+    fail "Could not update the latest backup report."
+
+log "Cloud backup operations completed."
+log "Log destination: ${REMOTE}:${LOG_DIR}/"
+log "=================================================="
 
