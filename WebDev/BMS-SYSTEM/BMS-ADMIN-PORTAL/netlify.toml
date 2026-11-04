@@ -1,0 +1,4 @@
+[build]
+  publish = "admin"
+
+# Add project-specific build commands only if this application requires them.
