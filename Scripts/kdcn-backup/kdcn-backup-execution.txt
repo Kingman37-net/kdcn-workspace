@@ -1,0 +1,41 @@
+[2026-10-24 23:03:44 EAT] ==================================================
+[2026-10-24 23:03:44 EAT] KDCN CLOUD-ONLY BACKUP SYSTEM v4.0
+[2026-10-24 23:03:44 EAT] Run ID: 20261024-230344
+[2026-10-24 23:03:44 EAT] Started: 2026-10-24 23:03:44 EAT
+[2026-10-24 23:03:44 EAT] Remote: gdrive-backup:
+[2026-10-24 23:03:44 EAT] Mode: EXECUTE
+[2026-10-24 23:03:45 EAT] ==================================================
+[2026-10-24 23:03:45 EAT] Source validated: /data/data/com.termux/files/home/KDCN37K
+[2026-10-24 23:03:45 EAT] Source validated: /data/data/com.termux/files/home/KDCN47K
+[2026-10-24 23:03:45 EAT] Source validated: /data/data/com.termux/files/home/KDCN
+[2026-10-24 23:03:45 EAT] Source validated: /data/data/com.termux/files/home/KDCN-RM
+[2026-10-24 23:03:46 EAT] Checking access to Google Drive remote gdrive-backup:
+2026/10/24 20:03:47 NOTICE: gdrive-backup: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id
+[2026-10-24 23:03:49 EAT] Remote connection check passed.
+[2026-10-24 23:03:49 EAT] Configured exclusions:
+[2026-10-24 23:03:49 EAT]   --exclude=/.git/**
+[2026-10-24 23:03:49 EAT]   --exclude=**/.git/**
+[2026-10-24 23:03:49 EAT]   --exclude=**/.git
+[2026-10-24 23:03:49 EAT]   --exclude=**/node_modules/**
+[2026-10-24 23:03:49 EAT]   --exclude=**/__pycache__/**
+[2026-10-24 23:03:49 EAT]   --exclude=**/.venv/**
+[2026-10-24 23:03:49 EAT]   --exclude=**/venv/**
+[2026-10-24 23:03:50 EAT]   --exclude=**/pkg/mod/**
+[2026-10-24 23:03:50 EAT]   --exclude=**/go/pkg/mod/**
+[2026-10-24 23:03:50 EAT]   --exclude=**/groq-bot/venv/**
+[2026-10-24 23:03:50 EAT]   --exclude=**/.cache/**
+[2026-10-24 23:03:50 EAT]   --exclude=**/.pytest_cache/**
+[2026-10-24 23:03:50 EAT]   --exclude=**/*.pyc
+[2026-10-24 23:03:50 EAT]   --exclude=/Backups/**
+[2026-10-24 23:03:50 EAT]   --exclude=**/Backups/**
+[2026-10-24 23:03:50 EAT] --------------------------------------------------
+[2026-10-24 23:03:50 EAT] Workspace: KDCN37K
+[2026-10-24 23:03:50 EAT] Source: /data/data/com.termux/files/home/KDCN37K
+[2026-10-24 23:03:50 EAT] Destination: gdrive-backup:KDCN37K
+2026/10/24 20:03:50 NOTICE: gdrive-backup: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id
+[2026-10-24 23:19:42 EAT] Workspace operation completed: KDCN37K
+[2026-10-24 23:19:42 EAT] --------------------------------------------------
+[2026-10-24 23:19:42 EAT] Workspace: KDCN47K
+[2026-10-24 23:19:42 EAT] Source: /data/data/com.termux/files/home/KDCN47K
+[2026-10-24 23:19:42 EAT] Destination: gdrive-backup:KDCN47K
+2026/10/24 20:19:42 NOTICE: gdrive-backup: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id

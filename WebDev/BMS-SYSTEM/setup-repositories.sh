@@ -1,10 +1,8 @@
 #!/data/data/com.termux/files/usr/bin/bash
 
-set -e
+set -u
 
-BASE="$HOME/KDCN37K/WebDev/BMS-REPOSITORY-PACK/BMS-CHAMA-GitHub-Repository-Pack"
-
-ORG="BODMAS-CHAMAA-DIGITAL-SYSTEM"
+BASE="$HOME/KDCN37K/WebDev/BMS-SYSTEM"
 
 REPOS=(
     BMS-PUBLIC-SITE
@@ -15,33 +13,40 @@ REPOS=(
     BMS-CLIENTS-PORTAL
     BMS-CDN-ASSETS
     BMS-DATABASE
+    BMS-CDIF
 )
 
+FAILED=0
+
 for REPO in "${REPOS[@]}"; do
+    DIR="$BASE/$REPO"
 
     echo
-    echo "======================================"
-    echo " Initialising $REPO"
-    echo "======================================"
+    echo "========== $REPO =========="
 
-    cd "$BASE/$REPO"
+    if [ ! -d "$DIR/.git" ]; then
+        echo "[ERROR] Git repository not found"
+        FAILED=1
+        continue
+    fi
 
-    git init -b main
+    if ! git -C "$DIR" rev-parse --verify HEAD >/dev/null 2>&1; then
+        echo "[ERROR] HEAD is not valid"
+        FAILED=1
+        continue
+    fi
 
-    git add -A
-
-    git commit -m "Initialise $REPO repository"
-
-    git remote add origin \
-    "git@github.com:$ORG/$REPO.git"
-
-    git push -u origin main
-
-    echo "[SUCCESS] $REPO uploaded."
-
+    git -C "$DIR" rev-parse --show-toplevel
+    git -C "$DIR" log -1 --format='Commit: %h %s'
+    git -C "$DIR" status --short --branch
 done
 
 echo
-echo "======================================"
-echo " ALL EIGHT REPOSITORIES PROCESSED"
-echo "======================================"
+if [ "$FAILED" -eq 0 ]; then
+    echo "All nine existing repositories verified."
+else
+    echo "Repository verification found errors."
+    exit 1
+fi
+
+echo "No repositories were initialized, modified, committed or pushed."

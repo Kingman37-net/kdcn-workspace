@@ -1,56 +1,139 @@
-# BMS CHAMA — Repository Import Guide
+# BMS CHAMA — Multi-Repository Workspace Guide
 
-This pack contains starter and governance files for eight independent GitHub
-repositories. Each directory is the proposed root of one repository. Create
-the GitHub repositories first, then copy the contents of each matching folder
-into that repository's root. Do not push this entire wrapper folder as one repo.
+## 1. Workspace Overview
 
-## Map existing workspace content into the repositories
+The BMS CHAMA system is organised into nine independent Git repositories
+under the GitHub organisation:
 
-| Existing BMS workspace path | Destination repository path |
+`BODMAS-CHAMAA-DIGITAL-SYSTEM`
+
+Each component has its own repository, Git history, remote origin and
+development lifecycle.
+
+The parent `KDCN37K` repository maintains workspace-level documentation
+and tooling. It does not own or replace the Git histories of the nine
+BMS component repositories.
+
+## 2. Repository Structure
+
+| Repository | Responsibility |
 |---|---|
-| `01-PUBLIC-SITE/docs/` | `BMS-PUBLIC-SITE/docs/` |
-| `02-MEMBERS-PORTAL/docs/` | `BMS-MEMBERS-PORTAL/docs/` |
-| `03-ADMIN-PORTAL/admin/` | `BMS-ADMIN-PORTAL/admin/` |
-| `04-API-SERVICE/api/` | `BMS-API-SERVICE/api/` |
-| `05-HOOK-SERVICE/` | `BMS-HOOK-SERVICE/` |
-| `06-CLIENTS-PORTAL/` | `BMS-CLIENTS-PORTAL/docs/` (when implemented) |
-| `07-CDN-ASSETS/` | `BMS-CDN-ASSETS/public/` |
-| `08-DATABASE/database/schema/` | `BMS-DATABASE/database/schema/` |
-| `08-DATABASE/database/seeds/` | `BMS-DATABASE/database/seeds/` |
-| `08-DATABASE/database/migrations/` | `BMS-DATABASE/database/migrations/` |
+| `BMS-PUBLIC-SITE` | Public-facing BMS website |
+| `BMS-MEMBERS-PORTAL` | Member-facing portal |
+| `BMS-ADMIN-PORTAL` | Administrative interface |
+| `BMS-API-SERVICE` | Backend API services |
+| `BMS-HOOK-SERVICE` | Webhook and external integration services |
+| `BMS-CLIENTS-PORTAL` | Client-facing portal |
+| `BMS-CDN-ASSETS` | Public static assets |
+| `BMS-DATABASE` | Database documentation and database governance |
+| `BMS-CDIF` | Central development, integration and governance framework |
 
-Also move the matching tests and documentation into the repository that owns
-the feature, or keep cross-system tests and architecture records in a separately
-versioned engineering/documentation repository. Do not silently discard them.
+## 3. Governance and Integration
 
-## Important preservation rules
+`BMS-CDIF` is the central governance and integration architecture
+repository.
 
-1. This pack does not contain your existing application source code or SQL schema contents. Copy those from your local BMS workspace.
-2. Preserve the existing API `package.json`, routes and tested application code. Review and merge the supplied documentation rather than replacing working files blindly.
-3. Do not copy `api/bodmas.db` into GitHub. Keep it backed up privately and use it only during the planned migration.
-4. Do not commit `.env`, credentials, production database dumps, real member records or private files.
-5. Check `.gitignore` before staging. Review `git status` and `git diff --cached` before every push.
-6. The Netlify configuration is a starting point. Confirm the publish directory matches the actual files after extraction.
-7. The API and hook repositories require server hosting and production integration; they are not static Netlify sites by default.
-8. `BMS-CDN-ASSETS` is for public assets only. Use private object storage with authorisation for member and financial documents.
-9. The hook documentation defines a target flow, not a completed or production-certified Daraja integration.
+It provides the architectural coordination framework for the component
+repositories. It does not replace their independent source code,
+ownership or Git histories.
 
-## Example initial Git setup
+Changes affecting multiple components should be reviewed against the
+integration architecture before implementation.
 
-Run these commands inside each repository directory after copying its contents
-and creating the matching empty GitHub repository:
+## 4. Database Preservation
+
+`BMS-DATABASE` currently serves as a documentation and database
+governance scaffold.
+
+The original integrated BMS application and SQLite baseline remain in
+`BMS-CHAMA-SYSTEM`.
+
+Preservation requirements:
+
+1. Keep the original SQLite database and application source intact.
+2. Do not assume that the database scaffold contains the complete
+   production schema or migration history.
+3. Plan and verify database migration before moving operational data.
+4. Never commit credentials, production database dumps or private
+   member records.
+5. Keep backups separate from public source repositories.
+
+## 5. Repository Independence
+
+Each component repository must retain:
+
+- Its own `.git` directory and commit history.
+- Its own `main` branch and remote configuration.
+- Its own README and project description.
+- Its own `.gitignore` and appropriate documentation.
+- Its own change review and release process.
+
+Do not run `git init` inside an existing component repository.
+
+Do not copy one repository's `.git` directory into another.
+
+Do not stage all component directories from the parent repository.
+
+Use commands targeting the intended repository, for example:
 
 ```bash
-git init -b main
-git add .
-git status --short
-git diff --cached
-git commit -m "chore: initialise BMS component repository"
-git remote add origin git@github.com:Kingman37-net/REPOSITORY-NAME.git
-git push -u origin main
+git -C "$HOME/KDCN37K/WebDev/BMS-SYSTEM/BMS-CDIF" status
+### 6\. Workspace Verification
+
+The workspace script:
+
+`setup-repositories.sh`
+
+is a read-only verification utility. It checks the existence and Git state of the nine existing repositories.
+
+It does not initialise repositories, stage files, create commits, configure remotes or push changes.
+
+Run it with:
+
+```bash
+bash WebDev/BMS-SYSTEM/setup-repositories.sh
 ```
 
-Replace `REPOSITORY-NAME` with the exact repository name. Add a GitLab mirror
-only after the GitHub origin is verified. Never force-push to overwrite an
-existing repository without first inspecting its history.
+### 7\. Security and Deployment Rules
+
+* Never commit `.env` files, access tokens, private keys or credentials.
+
+* Do not expose private member, client or financial information.
+
+* Review `.gitignore` before staging new files.
+
+* Review staged changes before committing.
+
+* Keep private member and financial documents in authorised storage.
+
+* Treat Netlify configuration as deployment configuration that must match the actual application structure.
+
+* API and webhook services require appropriate backend hosting and production integration; they are not automatically static websites.
+
+* Public CDN assets must not contain confidential documents.
+
+* Payment integrations must be tested and verified before production use.
+
+### 8\. Git Change-Control Procedure
+
+Perform changes one repository at a time.
+
+Inside the intended repository:
+
+```bash
+git status --short --branch
+git diff
+git diff --cached
+```
+
+Stage only explicitly reviewed files. Then review the staged changes before committing.
+
+Push only after verifying the intended remote, branch and commit.
+
+Never force-push over existing repository history without an explicit recovery plan and approval.
+
+### 9\. Workspace Principle
+
+Preserve repository independence, protect the original BMS application baseline, maintain central integration governance and verify every cross-component change.
+
+BMS CHAMA — Independent Components. Central Governance. Controlled Integration.
