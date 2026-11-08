@@ -1,107 +1,296 @@
+# KDCN37K Development Roadmap
 
-KDCN37K Development Roadmap
+**Workspace:** KDCN37K - KINGMAN DIGITAL CYBER NETWORK
+**Version:** v2.0.0
+**Platform:** Termux (Android aarch64)
+**Maintainer:** KINGMAN KE - KENNEDY KITHIYA KITANGA
+**Business Since:** 03 January 2021
 
-Phase 1 — Foundation ✅
+> **Core principle:** Learn in the lab. Validate through advanced review. Promote only approved outcomes into the trusted KDCN environment.
 
-· ✅ Folder structure
-· ✅ Git integration
-· ✅ GitHub repository
-· ✅ Google Drive backup
-· ✅ Termux configuration
-· ✅ Themes and dashboard
+---
 
-Phase 2 — Documentation (Current)
+## How To Read This Roadmap
 
-· Root README, ROADMAP, CHANGELOG, LICENSE
-· Folder‑level READMEs
-· Security and contribution guidelines
+- **Status:** Complete, Current, Planned, On Hold
+- **Goal:** What this phase must achieve
+- **Deliverables:** What must exist at end of phase
+- **Exit Criteria:** Rule to leave this phase. No phase is marked Complete until exit criteria are met.
+- **Related Files:** Where proof lives
 
-Phase 3 — Automation
+We do not skip ahead or build features without foundation. We establish structure first, document it well, then automate and expand.
 
-· Improved scripts (backup, update, health‑monitor, cleanup)
-· New scripts (git-sync, daily-backup, weekly‑report)
+## Current Position
 
-Phase 4 — Control Center
+**Current Phase:** Phase 2 - Documentation
+**Previous Phase:** Phase 1 - Foundation - Complete
+**Next Phase:** Phase 3 - Automation - Planned, not started
+**Version:** v2.0.0
 
-· Terminal dashboard with 9+ modules
+---
 
-Phase 5 — CyberLab
+## Phase 1 - Foundation - Complete
 
-· Organized cybersecurity tools (OSINT, Networking, Password, Forensics, CTF)
+**Status:** Complete
+**Goal:** Build a clean and organized workspace.
 
-Phase 6 — Web Development
+**Deliverables:**
+- Folder structure: 30 top-level directories, 91 total directories
+- Git integration: KDCN37K repo initialized, remote origin configured
+- GitHub repository: Published and pushing
+- Google Drive backup: rclone configured, backup working
+- Termux configuration: .bashrc, .zshrc loading kdcn_common.sh
+- Themes and dashboard: toilet banner, KINGMAN DIGITAL CYBER NETWORK dashboard, battery status
+- Main project organization: AI, CyberLab, Tools, WebDev, Projects, Docs, Scripts
 
-· Complete WebDev environment (HTML, CSS, JS, PHP, APIs)
+**Exit Criteria Met:** Workspace boots clean, git status works, backup runs, dashboard shows.
 
-Phase 7 — Python Development
+**Related Files:** README.md, CHANGELOG.md v1.0.0 to v2.0.0, Configs/kdcn_common.sh, Configs/aliases.sh
 
-· Utilities, automation, AI scripts, CLI tools
+---
 
-Phase 8 — AI Ecosystem
+## Phase 2 - Documentation - Current
 
-· Groq‑bot, local knowledge base, RAG, voice, automation
+**Status:** Current
+**Goal:** Every folder should explain itself.
 
-Phase 9 — Business Platform
+**Deliverables:**
+- Root files: README.md, ROADMAP.md, CHANGELOG.md, VERSION, LICENSE, CONTRIBUTING.md, CONDUCT.md, SECURITY.md
+- Folder-level README.md for each major folder: AI, Archive, Clients, CyberLab, Docs, Projects, Tools, WebDev, Scripts, Backups, and others
+- Archive rules: Old files moved to Archive/, frozen, named, explained
+- Identity: KDCN, 37K, pipeline 37K to 47K to KDCN OS documented in README
 
-· KDCN Digital Platform (store, client portal, dashboard, payments)
+**Exit Criteria To Complete Phase 2:**
+- Root README explains identity, pipeline, structure, principles, workflow
+- ROADMAP explains all 15 phases with status and exit criteria
+- CHANGELOG is up to date to current version
+- Every major folder has a README that explains what belongs, what does not belong, and how to use it
+- No folder has empty README with only Project Structure heading
 
-Phase 10 — Knowledge Base
+**Current Progress:** Root README done. Archive README done. ROADMAP in progress now. Remaining folders in progress.
 
-· Documentation library for all domains
+**Related Files:** README.md, ROADMAP.md, CHANGELOG.md, Archive/README.md
 
-Phase 11 — Templates
+---
 
-· Professional reusable templates
+## Phase 3 - Automation - Planned
 
-Phase 12 — Reports
+**Status:** Planned
+**Goal:** Automate repetitive work. No manual repeat for daily tasks.
 
-· Automated daily, weekly, monthly, annual reports
+**Deliverables:**
+- Improve existing scripts: backup.sh, update.sh, dashboard.sh, system-info.sh, storage.sh, health-monitor.sh, cleanup.sh
+- Add new scripts: git-sync.sh, daily-backup.sh, weekly-report.sh, workspace-check.sh
+- Scripts must be callable via kdcn command engine
+- Scripts must log to Logs/ and handle errors without stopping whole run
 
-Phase 13 — Version Management
+**Exit Criteria:**
+- Daily backup runs without manual steps
+- Git sync runs for all repos without cd trap
+- Health check reports status for all repos
 
-· Semantic versioning (v1.0 → v2.0)
+---
 
-Phase 14 — Testing
+## Phase 4 - Control Center - Planned
 
-· Bug fixes, documentation, release
+**Status:** Planned
+**Goal:** One terminal dashboard to launch everything.
 
-Phase 15 — Deployment
+**Deliverables:**
+- KDCN CONTROL CENTER menu
+- Modules: 1 CyberLab, 2 Web Development, 3 Projects, 4 AI Assistant, 5 System Information, 6 Backup, 7 Update, 8 Reports, 9 Exit
+- Every module launches from one place, no need to remember paths
 
-· GitHub, Google Drive, KDCN Website, releases
-  EOF
+**Exit Criteria:** Control Center launches, all 9 modules work, exit returns clean to shell.
 
-3. CHANGELOG.md
+---
 
-cat > CHANGELOG.md << "EOF"
+## Phase 5 - CyberLab - Planned
 
-Changelog
+**Status:** Planned
+**Goal:** Organize every cybersecurity tool with documentation.
 
-[2.0.0] – 2026-07-24
+**Deliverables:**
+- CyberLab structure: OSINT, Networking, Recon, Password, Forensics, CTF, Learning Labs
+- Documentation for every tool: purpose, install, usage, risk, lab only rule
+- Tools tested in Lab only, not promoted to OS without 47K validation
 
-Added
+**Exit Criteria:** Every tool in CyberLab has a README, purpose, and risk note. No undocumented tool.
 
-· Complete KDCN37K workspace structure (91 directories)
-· API, Archive, Database, Logs, Media, Notes, Reports, Temp folders
-· groq‑bot AI assistant integration
-· Professional roadmap and documentation
+---
 
-[1.0.0] – 2026-06-21
+## Phase 6 - Web Development - Planned
 
-· Initial workspace foundation
-· Git and GitHub integration
-· Google Drive backup
-  EOF
+**Status:** Planned
+**Goal:** Complete WebDev environment.
 
-4. VERSION
+**Deliverables:**
+- WebDev: HTML, CSS, JavaScript, PHP, APIs
+- Projects: BMS-CHAMA-SYSTEM, BMS-SYSTEM, Project-Napowa, Source_Code, scripts-system
+- GitHub Pages, Portfolio, KDCN Website integration
+- Check scripts: check-sites.sh, security-scan.sh, fingerprint.sh
 
-echo "KDCN37K Workspace v2.0.0" > VERSION
-5. LICENSE
+**Exit Criteria:** WebDev projects build, pass security scan, and have README per project.
 
-cat > LICENSE << "EOF"
-Proprietary License
+---
 
-Copyright © 2026 KINGMAN DIGITAL CYBER NETWORK (KDCN). All rights reserved.
+## Phase 7 - Python Development - Planned
 
-This software and its source code are the confidential and proprietary information of KINGMAN DIGITAL CYBER NETWORK (KDCN). You may not use, copy, modify, merge, publish, distribute, sublicense, or sell copies of this software without explicit written permission from the copyright owner.
+**Status:** Planned
+**Goal:** Python workspace for utilities and automation.
 
-For licensing inquiries, please contact: kingmandigitalcybernetwork@gmail.com
+**Deliverables:**
+- Projects/Python: Utilities, Automation, API clients, AI scripts, CLI tools
+- Python projects have requirements, README, and test notes
+- No test files in workspace root. Test files live in Projects/
+
+**Exit Criteria:** At least 3 Python utilities working via kdcn command or direct run, documented.
+
+---
+
+## Phase 8 - AI Ecosystem - Planned
+
+**Status:** Planned
+**Goal:** AI assistant and knowledge base.
+
+**Deliverables:**
+- groq-bot: AI assistant in AI/
+- Later: Groq integration, local knowledge base, RAG, voice, documents, automation
+- AI prompts and workflows documented in AI/Prompts and AI/Workflows
+
+**Exit Criteria:** groq-bot runs, answers from local knowledge, logs work, no secrets in prompts.
+
+---
+
+## Phase 9 - Business Platform - Planned
+
+**Status:** Planned
+**Goal:** KDCN Digital Platform for business operations.
+
+**Deliverables:**
+- Platform: Website, Store, Client Portal, Dashboard, AI Assistant, Booking, Payments, Reports
+- Client work separated by client in Clients/
+- Business logic separated from Lab experiments
+
+**Exit Criteria:** Platform modules defined, one module working end to end, documented.
+
+---
+
+## Phase 10 - Knowledge Base - Planned
+
+**Status:** Planned
+**Goal:** Own documentation library.
+
+**Deliverables:**
+- Notes structure: Business, Programming, Cybersecurity, Linux, Networking, AI, Web Development
+- Every note has date, source, and validation status
+
+**Exit Criteria:** Knowledge Base covers all 7 domains above, searchable by folder.
+
+---
+
+## Phase 11 - Templates - Planned
+
+**Status:** Planned
+**Goal:** Professional reusable templates.
+
+**Deliverables:**
+- Templates: HTML, CSS, JavaScript, Python, Bash, Documents
+- Templates tested, not just copied
+
+**Exit Criteria:** Each template has example output and usage note.
+
+---
+
+## Phase 12 - Reports - Planned
+
+**Status:** Planned
+**Goal:** Automated reports.
+
+**Deliverables:**
+- Reports: Daily, Weekly, Monthly, Annual
+- Reports generated from Logs and Git history, not manual typing
+
+**Exit Criteria:** Weekly report script generates one report from real data.
+
+---
+
+## Phase 13 - Version Management - Planned
+
+**Status:** Planned
+**Goal:** Semantic versioning for every release.
+
+**Deliverables:**
+- Version rules: v1.0 Foundation, v1.1 Stability, v1.2 Automation, v1.3 AI, v1.4 Business, v2.0 Enterprise
+- VERSION file updated on every release
+- CHANGELOG updated on every release
+
+**Exit Criteria:** No release without VERSION bump and CHANGELOG entry.
+
+---
+
+## Phase 14 - Testing - Planned
+
+**Status:** Planned
+**Goal:** Nothing becomes official without testing.
+
+**Deliverables:**
+- Testing workflow: Test, Fix bugs, Document, Release
+- Tests in Tests/ folder, not in workspace root
+- Test evidence recorded in Reports/
+
+**Exit Criteria:** Every promoted tool has test evidence before 47K validation.
+
+---
+
+## Phase 15 - Deployment - Planned
+
+**Status:** Planned
+**Goal:** Publish work in controlled way.
+
+**Deliverables:**
+- Deployment targets: GitHub, Google Drive Backup, KDCN Website, Documentation, Releases
+- Deploy function: deploy-kdcn in Configs/kdcn_common.sh follows pipeline order: 37K, 47K, KDCN OS
+- Deploy skips non-git repos, handles no-changes, handles push failure without stopping whole deploy
+
+**Exit Criteria:** Deploy runs for all repos, one empty repo does not stop deploy, logs show success per repo.
+
+---
+
+## Master Roadmap Summary
+
+**Phase 1 Foundation:** Complete
+**Phase 2 Documentation:** Current
+**Phase 3 Automation:** Planned
+**Phase 4 Control Center:** Planned
+**Phase 5 CyberLab:** Planned
+**Phase 6 Web Development:** Planned
+**Phase 7 Python Development:** Planned
+**Phase 8 AI Ecosystem:** Planned
+**Phase 9 Business Platform:** Planned
+**Phase 10 Knowledge Base:** Planned
+**Phase 11 Templates:** Planned
+**Phase 12 Reports:** Planned
+**Phase 13 Version Management:** Planned
+**Phase 14 Testing:** Planned
+**Phase 15 Deployment:** Planned
+
+This roadmap gives a clear sequence. We do not skip ahead.
+
+## Related Files
+
+- **README.md:** Identity, pipeline, structure, principles.
+- **CHANGELOG.md:** What was actually done, version by version.
+- **VERSION:** Current version string v2.0.0.
+- **Archive/ROADMAP-old.md:** Old roadmap, preserved for history.
+
+## Maintainer
+
+**KINGMAN KE - KENNEDY KITHIYA KITANGA**
+**KINGMAN DIGITAL CYBER NETWORK (KDCN)**
+Established: **03 January 2021**
+
+---
+
+**KDCN37K Roadmap**
+*Learn deliberately. Validate rigorously. Integrate responsibly.*
