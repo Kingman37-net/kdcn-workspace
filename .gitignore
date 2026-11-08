@@ -46,7 +46,6 @@ installed-packages.txt
 # Ignore backup logs and temp files
 *.log
 *.tmp
-Archive/
 Reports/*.txt
 Tools/GoWorkspace/pkg/
 Tools/GoWorkspace/bin/

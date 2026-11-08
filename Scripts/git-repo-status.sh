@@ -12,6 +12,8 @@ REPOS=(
   "$HOME/kingman-site/KDCN-DIGITAL-SYSTEM"
   "$HOME/kingman-site/99-ARCHIVE-ORIGINALS"
   "$HOME/kingman-site/KDCN-ENGINEERING-ECOSYSTEM"
+  "$HOME/kingman-site/KDCN-UAI"
+  "$HOME/kingman-site/KDCN-APK"
   "$HOME/kingman-site/KDCN-AI-INFO"
   "$HOME/KDCN"
   "$HOME/KDCN-RM"
