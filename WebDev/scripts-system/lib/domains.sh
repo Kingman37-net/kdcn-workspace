@@ -25,6 +25,12 @@ KDCN_EDGE=(
   "https://hooks.kingmandigital.co.ke"
 )
 
+# ─── Backups & Fallbacks ───
+KDCN_BACKUPS=(
+  "https://origin.kingmandigital.co.ke"
+  "https://gs.kingmandigital.co.ke"
+)
+
 # ─── Reserved (blueprint, not yet deployed) ───
 KDCN_RESERVED=(
   "https://auth.kingmandigital.co.ke"
@@ -41,6 +47,7 @@ KDCN_ALL=(
   "${KDCN_PUBLIC[@]}"
   "${KDCN_APPS[@]}"
   "${KDCN_EDGE[@]}"
+  "${KDCN_BACKUPS[@]}"
   "${KDCN_RESERVED[@]}"
 )
 
@@ -57,12 +64,14 @@ KDCN_LIVE_HOSTS=(
   "media.kingmandigital.co.ke"
   "api.kingmandigital.co.ke"
   "hooks.kingmandigital.co.ke"
+  "origin.kingmandigital.co.ke"
+  "gs.kingmandigital.co.ke"
 )
 
 # ─── Bare subdomains (for DNS checks) ───
 KDCN_SUBDOMAINS=(
   "www" "cto" "store" "platform" "admin"
   "cdn-dev" "cdn-staging" "cdn" "media"
-  "api" "hooks" "auth" "app" "client"
+  "api" "hooks" "origin" "gs" "auth" "app" "client"
   "portal" "ops" "status"
 )

@@ -1,15 +1,16 @@
 # KDCN Scripts System
 
-Web operations scripts for the KDCN ecosystem.
+Web operations and disaster recovery scripts for the KDCN ecosystem.
 
 ## Scripts
 
 | Script | Purpose | When to run |
 |---|---|---|
-| `check-sites.sh` | Health check all 19 hostnames | Before/after deploys |
+| `check-sites.sh` | Health check all hostnames (Including Backups) | Before/after deploys |
 | `security-scan.sh` | HTTP→HTTPS, headers, TLS, dangling DNS | Weekly |
-| `check-dangling.sh` | (review needed) | |
-| `fingerprint.sh` | (review needed) | |
+| `check-dangling.sh` | DNS CNAME takeover risk | Weekly |
+| `fingerprint.sh` | Server headers fingerprinting | As needed |
+| `failover.sh` | **Emergency DNS switch to Google Sites fallback** | When Netlify/GitHub drops |
 
 ## Structure
 
@@ -17,6 +18,7 @@ Web operations scripts for the KDCN ecosystem.
 
 scripts-system/
 ├── README.md
+├── failover.sh         ← EMERGENCY KILL SWITCH (Cloudflare API)
 ├── lib/
 │   ├── domains.sh      ← SINGLE SOURCE OF TRUTH for hostnames
 │   └── output.sh       ← shared colors + check_url helper
@@ -27,21 +29,17 @@ scripts-system/
 
 ```
 
-## Adding a new hostname
+## Architecture: Multi-Cloud DR Plan
 
-**Edit ONLY `lib/domains.sh`.** All scripts update automatically.
+1. **Primary:** `www.kingmandigital.co.ke` (Netlify)
+2. **Backup 1:** `origin.kingmandigital.co.ke` (GitHub Pages - Full Codebase)
+3. **Backup 2:** `gs.kingmandigital.co.ke` (Google Sites - Ultimate Fallback)
 
-1. Add to `KDCN_PUBLIC`, `KDCN_APPS`, `KDCN_EDGE`, or `KDCN_RESERVED`
-2. If live → also add to `KDCN_LIVE_HOSTS`
-3. If subdomain → also add to `KDCN_SUBDOMAINS`
-4. Run `./check-sites.sh` to verify
+If the primary goes down, run `./failover.sh` to instantly route traffic to the Google Sites backup via Cloudflare API.
 
 ## Conventions
 
 - Every script sources `lib/domains.sh` + `lib/output.sh`
 - No script declares its own hostname list
 - Colors come from `lib/output.sh`
-
-## Backup
-
-Tracked by `kdcn-workspace` git repo at `~/KDCN37K`.
+- **Never commit API tokens to git.** Use environment variables in production.

@@ -18,6 +18,9 @@ for url in "${KDCN_APPS[@]}"; do check_url "$url"; done
 section "Edge Infrastructure"
 for url in "${KDCN_EDGE[@]}"; do check_url "$url"; done
 
+section "Backups & Fallbacks"
+for url in "${KDCN_BACKUPS[@]}"; do check_url "$url"; done
+
 section "Reserved (not yet deployed)"
 for url in "${KDCN_RESERVED[@]}"; do check_url "$url"; done
 

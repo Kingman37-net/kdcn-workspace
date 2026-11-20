@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# KDCN — Security scan (all 9 live hosts)
+# KDCN — Security scan (all live hosts including backups)
 
 set -u
 
