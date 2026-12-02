@@ -94,3 +94,20 @@ alias wfgp='bash ~/KDCN37K/WebDev/scripts-system/fingerprint.sh'
 alias wckd='bash ~/KDCN37K/WebDev/scripts-system/check-dangling.sh'
 alias wcks='bash ~/KDCN37K/WebDev/scripts-system/check-sites.sh'
 alias wsec='bash ~/KDCN37K/WebDev/scripts-system/security-scan.sh'
+
+# --- KINGMAN RENAME TOOL - STAGE 2 ---
+# Works on BOTH sides: Termux + Local Storage
+alias krename='python3 ~/KDCN37K/Scripts/kingman-rename.py'
+krename-storage() {
+  if [ -d "/storage/emulated/0/$1" ]; then
+    python3 ~/KDCN37K/Scripts/kingman-rename.py "/storage/emulated/0/$1" "${@:2}"
+  else
+    python3 ~/KDCN37K/Scripts/kingman-rename.py "$1" "${@:2}"
+  fi
+}
+krename-termux() {
+  python3 ~/KDCN37K/Scripts/kingman-rename.py ~/"$1" "${@:2}"
+}
+krename-here() {
+  python3 ~/KDCN37K/Scripts/kingman-rename.py "." "$@"
+}
