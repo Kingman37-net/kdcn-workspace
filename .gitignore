@@ -70,3 +70,4 @@ Backups/Shell/bashrc.pre-oh-my-zsh
 *.log
 *.tmp
 Tools/exiftool/tests/*.jpg
+Projects/KDCN_PROJECT_ALPHA/
