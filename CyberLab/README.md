@@ -1,15 +1,10 @@
 # CyberLab
 
 **CyberLab** is the cybersecurity research, testing, learning, and controlled experimentation area of the **KDCN37K Workspace**.
-
 It is designed as a structured laboratory for studying cybersecurity tools, networking, terminal environments, anonymity technologies, and virtualization.
-
 ---
-
 ## Purpose
-
 CyberLab provides a controlled environment for:
-
 - Cybersecurity learning and experimentation
 - Network and connectivity testing
 - Terminal and TUI experimentation
@@ -17,9 +12,7 @@ CyberLab provides a controlled environment for:
 - Virtual machine and operating-system testing
 - Tool documentation and validation
 - Reproducible technical experiments
-
 The lab follows a controlled workflow:
-
 ```text
 LEARN
   ↓
@@ -36,12 +29,8 @@ BACKUP
 APPROVE
   ↓
 DEPLOY
-
-
 ---
-
 Directory Structure
-
 CyberLab/
 │
 ├── README.md
@@ -61,42 +50,26 @@ CyberLab/
         ├── Images/
         └── Scripts/
 
-
 ---
 
 Lab Areas
-
 Network
-
 Network/
 └── LiteSpeedTest.md
-
 Contains documentation for network-related testing utilities.
-
 Current tool:
-
 LiteSpeedTest — specialized testing of SS/SSR/V2Ray/Trojan server configurations.
-
-
 > LiteSpeedTest is not a general-purpose Internet bandwidth speed-test utility.
-
-
-
 
 ---
 
 Terminal
-
 Terminal/
 └── ncurses-utils.md
-
 Contains terminal and text-based user interface (TUI) tooling.
 
 Current package:
-
 ncurses-utils — terminal utilities and infrastructure used by terminal-based applications and interfaces.
-
-
 
 ---
 
@@ -106,17 +79,11 @@ Tor/
 └── README.md
 
 Contains documentation and controlled experiments involving the Tor network.
-
 Current environment includes:
-
 Tor
-
 Torsocks
-
 SOCKS proxy testing
-
 Tor connectivity verification
-
 
 Example verified routing:
 
@@ -131,7 +98,6 @@ Tor Network
 Destination
 
 Tor experiments are intended for authorized research, privacy testing, and learning.
-
 
 ---
 
@@ -165,30 +131,13 @@ Laboratory Principles
 CyberLab follows these principles:
 
 1. Controlled experimentation
-
-
 2. Authorized testing only
-
-
 3. Minimal unnecessary tooling
-
-
 4. Document before standardizing
-
-
 5. Validate before deployment
-
-
 6. Keep experimental work isolated
-
-
 7. Maintain reproducibility
-
-
 8. Back up important work
-
-
-
 
 ---
 
@@ -279,29 +228,16 @@ Current status
 
 Known limitations
 
-
-
 ---
-
 Current Status
-
 AreaStatus
-
 Network/Active
 Terminal/Active
 TorActive
 QEMUStructure initialized
 DocumentationIn progress
-
-
-
 ---
-
 Version
-
 CyberLab — KDCN37K Workspace v2.0.0
-
-
 ---
-
 KDCN37K — Research, experimentation, validation, and controlled development.
