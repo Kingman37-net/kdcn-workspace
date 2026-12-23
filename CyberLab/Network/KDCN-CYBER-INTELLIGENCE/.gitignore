@@ -1,28 +1,28 @@
-# Secrets / environment overrides
+# Private local configuration and credentials
 *.secret
 *.key
 *.token
 .env
 .env.*
-!.env.example
+!*.env.example
+config.env
+scan.env
 
-# Python
+# Python artifacts
 __pycache__/
 *.py[cod]
 
-# Generated analysis output
-06-ANALYSIS/json/*
-06-ANALYSIS/csv/*
-06-ANALYSIS/reports/*
+# Generated analysis outputs (keep templates and README files)
+06-ANALYSIS/json/*.generated.json
+06-ANALYSIS/csv/*.generated.csv
+06-ANALYSIS/reports/*.generated.md
 
-# Nmap generated evidence
-04-VALIDATION/nmap/*.xml
+# Generated validation evidence; add intentionally reviewed evidence explicitly
+04-VALIDATION/nmap/*.generated.xml
 
 # Logs
 logs/*
-
-# Local web lab content
-data/web-lab/
+!logs/README.md
 
 # Editor temporary files
 *.swp

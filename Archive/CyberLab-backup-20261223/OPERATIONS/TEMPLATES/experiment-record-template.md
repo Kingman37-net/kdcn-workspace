@@ -1,0 +1,23 @@
+# Experiment Record
+
+- **Experiment ID:**
+- **Title:**
+- **Date / time window:**
+- **Operator:**
+- **Purpose / research question:**
+- **Authorization reference:**
+- **In-scope assets:**
+- **Out-of-scope assets:**
+- **Environment and isolation:**
+- **Tool names and versions:**
+- **Synthetic test data used:**
+- **Risk review / backup reference:**
+- **Procedure summary:**
+- **Expected result:**
+- **Observed result:**
+- **Evidence location (redacted):**
+- **Validation status:**
+- **Limitations / unexpected behavior:**
+- **Cleanup completed:**
+- **Follow-up actions:**
+- **Review / closure:**

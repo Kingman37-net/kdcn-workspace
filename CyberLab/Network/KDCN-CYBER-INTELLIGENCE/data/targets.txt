@@ -1,4 +1,3 @@
 # KDCN authorized laboratory targets
-# One target per line
-
+# Keep loopback-only unless written authorization explicitly permits a different target.
 127.0.0.1

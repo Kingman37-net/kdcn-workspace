@@ -1,0 +1,17 @@
+{
+  "module": "HTTP Inspection",
+  "timestamp": "2026-09-10T23:37:07",
+  "result": {
+    "url": "http://127.0.0.1:8080/",
+    "status": 200,
+    "headers": {
+      "Server": "SimpleHTTP/0.6 Python/3.14.6",
+      "Date": "Thu, 10 Sep 2026 20:37:07 GMT",
+      "Content-type": "text/html",
+      "Content-Length": "28",
+      "Last-Modified": "Thu, 10 Sep 2026 20:28:48 GMT"
+    },
+    "body": "KDCN Cyber Intelligence Lab\n",
+    "error": null
+  }
+}

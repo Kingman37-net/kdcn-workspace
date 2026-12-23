@@ -1,243 +1,440 @@
-# CyberLab
+# KDCN37K CYBERLAB
+Cybersecurity Research, Experimentation & Technical Validation Environment
 
-**CyberLab** is the cybersecurity research, testing, learning, and controlled experimentation area of the **KDCN37K Workspace**.
-It is designed as a structured laboratory for studying cybersecurity tools, networking, terminal environments, anonymity technologies, and virtualization.
+[![Project](https://img.shields.io/badge/KDCN37K-CyberLab-0A66C2)](.)
+
+[![Classification](https://img.shields.io/badge/Environment-Controlled%20Laboratory-228B22)](.)
+
+[![Purpose](https://img.shields.io/badge/Purpose-Research%20%26%20Testing-6A5ACD)](.)
+
+[![Status](https://img.shields.io/badge/Status-Operational%20Documentation-success)](.)
+
 ---
-## Purpose
-CyberLab provides a controlled environment for:
-- Cybersecurity learning and experimentation
-- Network and connectivity testing
-- Terminal and TUI experimentation
-- Tor and privacy-network research
-- Virtual machine and operating-system testing
-- Tool documentation and validation
-- Reproducible technical experiments
-The lab follows a controlled workflow:
+
+## 01. Overview
+
+KDCN37K CyberLab is a dedicated cybersecurity research, experimentation, and technical validation environment within the KDCN37K ecosystem. It provides a structured environment for learning cybersecurity concepts, evaluating technical tools, conducting authorized experiments, investigating system behaviour, and developing practical technical competencies.
+
+CyberLab bridges the gap between theoretical knowledge and practical implementation while maintaining separation from production infrastructure and sensitive operational resources.
+
+CyberLab is not a general-purpose storage directory. Every resource, tool, experiment, and document must serve an identifiable technical purpose.
+
+---
+
+## 02. Mission & Objectives
+
+The primary mission of CyberLab is to establish a controlled environment for practical cybersecurity learning and technical experimentation.
+
+Core Objectives
+
+- Develop practical cybersecurity and technical competencies.
+- Evaluate security tools and their capabilities.
+- Conduct authorized network and system investigations.
+- Maintain documented experimental procedures.
+- Validate technical assumptions through controlled testing.
+- Develop reproducible testing environments.
+- Preserve sanitized evidence and experimental results.
+- Protect production infrastructure through environmental separation.
+
+---
+
+## 03. Directory Architecture
+
+CyberLab follows a domain-oriented organizational structure. Each directory represents a specific technical area.
+
 ```text
-LEARN
-  ↓
-EXPERIMENT
-  ↓
-TEST
-  ↓
-VALIDATE
-  ↓
-DOCUMENT
-  ↓
-BACKUP
-  ↓
-APPROVE
-  ↓
-DEPLOY
----
-Directory Structure
 CyberLab/
-│
-├── README.md
-│
+├── Application-Security/
+├── Cloud-Security/
+├── Digital-Forensics/
+├── Documentation/
+├── GOVERNANCE/
+├── MOBILE-TOOLKIT-MANUAL/
+├── Monitoring-Incident-Response/
 ├── Network/
-│   └── LiteSpeedTest.md
-│
+├── OPERATIONS/
+├── Reports/
+├── Systems/
 ├── Terminal/
-│   └── ncurses-utils.md
-│
+├── Tools/
 ├── Tor/
-│   └── README.md
-│
-└── Virtualization/
-    └── QEMU/
-        ├── ISOs/
-        ├── Images/
-        └── Scripts/
-
----
-
-Lab Areas
-Network
-Network/
-└── LiteSpeedTest.md
-Contains documentation for network-related testing utilities.
-Current tool:
-LiteSpeedTest — specialized testing of SS/SSR/V2Ray/Trojan server configurations.
-> LiteSpeedTest is not a general-purpose Internet bandwidth speed-test utility.
-
----
-
-Terminal
-Terminal/
-└── ncurses-utils.md
-Contains terminal and text-based user interface (TUI) tooling.
-
-Current package:
-ncurses-utils — terminal utilities and infrastructure used by terminal-based applications and interfaces.
-
----
-
-Tor
-
-Tor/
+├── Virtualization/
 └── README.md
+### Directory Responsibilities
+| Directory                     | Responsibility                                                                                          |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Application-Security/         | Application security research, secure development, authentication, API security and authorized testing. |
+| Cloud-Security/               | Cloud configuration, access control, storage security and deployment security.                          |
+| Digital-Forensics/            | Evidence management, forensic procedures and case documentation.                                        |
+| Documentation/                | Technical standards, references, glossary and architectural decisions.                                  |
+| GOVERNANCE/                   | Policies, oversight, accountability and laboratory governance.                                          |
+| MOBILE-TOOLKIT-MANUAL/        | Mobile applications, device configuration, development utilities and operational guides.                |
+| Monitoring-Incident-Response/ | Monitoring, alert triage, detection rules and incident response procedures.                             |
+| Network/                      | Network intelligence, asset discovery, authorized validation and remediation documentation.             |
+| OPERATIONS/                   | Asset inventory, backup and recovery, access management and maintenance.                                |
+| Reports/                      | Security assessments, audit reports, findings and remediation records.                                  |
+| Systems/                      | Linux and Windows configuration, identity management and system hardening.                              |
+| Terminal/                     | Terminal utilities, command-line documentation and administration references.                           |
+| Tools/                        | Technical tools, scripts, documentation and test results.                                               |
+| Tor/                          | Tor-related software, verification materials and technical documentation.                               |
+| Virtualization/               | Virtual machines, operating system images, virtualization scripts and isolated testing environments.    |
 
-Contains documentation and controlled experiments involving the Tor network.
-Current environment includes:
-Tor
-Torsocks
-SOCKS proxy testing
-Tor connectivity verification
-
-Example verified routing:
-
-Application
-    ↓
-torsocks
-    ↓
-127.0.0.1:9050
-    ↓
-Tor Network
-    ↓
-Destination
-
-Tor experiments are intended for authorized research, privacy testing, and learning.
-
----
-
-Virtualization
-
-Virtualization/
-└── QEMU/
-    ├── ISOs/
-    ├── Images/
-    └── Scripts/
-
-Contains the virtualization laboratory.
-
-ISOs
-
-Operating-system installation media and bootable images used for authorized laboratory testing.
-
-Images
-
-QEMU virtual-machine disk images and related VM storage.
-
-Scripts
-
-Automation and helper scripts for QEMU-based laboratory environments.
-
+Each directory maintains responsibility for its own technical documentation and resources.
 
 ---
 
-Laboratory Principles
+## 04. Operational Model
 
-CyberLab follows these principles:
+CyberLab operates within the broader KDCN37K technical workflow.
+KNOWLEDGE ACQUISITION
+        |
+        v
+NOTES & DOCUMENTATION
+        |
+        v
+CYBERLAB EXPERIMENTATION
+        |
+        v
+TECHNICAL VALIDATION
+        |
+        v
+RESULTS & EVIDENCE
+        |
+        v
+DOCUMENTATION UPDATE
+        |
+        v
+PRODUCTION APPROVAL
+### Environment Responsibilities
 
-1. Controlled experimentation
-2. Authorized testing only
-3. Minimal unnecessary tooling
-4. Document before standardizing
-5. Validate before deployment
-6. Keep experimental work isolated
-7. Maintain reproducibility
-8. Back up important work
+### Notes — Knowledge Acquisition
 
----
+The documentation environment for research, technical understanding, references, procedures and theoretical knowledge.
 
-Relationship to KDCN37K
+### CyberLab — Practical Experimentation
 
-CyberLab is a component of the larger:
+The controlled environment for applying knowledge, evaluating tools, conducting experiments and investigating technical behaviour.
 
-KDCN37K Workspace
+### Validation — Verification
 
-The workspace separates experimentation from mature work.
+The process of evaluating experimental results, reproducibility, security implications and technical correctness.
 
-KDCN37K
-│
-├── CyberLab
-│   ├── Network
-│   ├── Terminal
-│   ├── Tor
-│   └── Virtualization
-│
-└── Projects
+### Production — Approved Operations
 
-CyberLab is primarily an R&D and laboratory environment, rather than a production environment.
-
-
----
-
-R&D Workflow
-
-New tools and technologies should generally follow this process:
-
-1. Identify
-      ↓
-2. Research
-      ↓
-3. Install
-      ↓
-4. Verify
-      ↓
-5. Experiment
-      ↓
-6. Validate
-      ↓
-7. Document
-      ↓
-8. Backup
-      ↓
-9. Standardize
-
-Only validated and properly documented work should be considered for migration into a more controlled environment such as KDCN47K.
-
+Real operational infrastructure. Experimental resources must never be transferred into production without appropriate review, authorization and approval.
 
 ---
 
-Security Boundary
+## 05. Strategic Benefits
 
-CyberLab experiments must remain within systems, networks, virtual machines, accounts, and infrastructure that are owned by or explicitly authorized for testing.
+### 5.1 Controlled Experimentation
 
-The laboratory should not be used to access, scan, attack, disrupt, or intercept systems without authorization.
+CyberLab allows technical experiments to take place in appropriately isolated environments. Experimental mistakes should not compromise production systems, business records or operational services.
 
+### 5.2 Practical Technical Competence
+
+Studying documentation provides theoretical understanding. Controlled experiments provide practical experience. For example, studying network discovery documentation establishes foundational knowledge, while conducting authorized exercises against a laboratory network provides practical experience.
+
+### 5.3 Technical Evidence & Traceability
+
+CyberLab provides a structured location for maintaining:
+
+- Experiment documentation.
+- Configuration records.
+- Sanitized execution logs.
+- Technical observations.
+- Validation results.
+- Research reports.
+- Lessons learned.
+
+Experimental conclusions should be supported by documented evidence rather than assumptions.
+
+### 5.4 Environmental Separation
+
+CyberLab must remain separate from production infrastructure, including BMS systems, ChamaSoft services, business records and other operational resources. This separation reduces the possibility of experimental activities affecting operational continuity or data integrity.
+
+---
+
+## 06. Security Risks & Controls
+
+CyberLab activities must be governed by security controls appropriate to the resources and experiments involved.
+
+### 6.1 Unauthorized Testing
+
+Testing external systems or networks without authorization can cause security incidents, service disruption, access restrictions and legal consequences.
+
+*Required Control:* Conduct testing only against owned laboratory resources or systems covered by explicit authorization.
+
+### 6.2 Credential Exposure
+
+Tools and scripts may require authentication credentials, API tokens or configuration values. Exposing these values through repositories, logs or shared files introduces unnecessary security risks.
+
+*Required Controls:*
+
+- Never commit real secrets to Git.
+- Use synthetic credentials and dedicated testing accounts.
+- Keep sensitive environment variables outside version control.
+- Apply appropriate ".gitignore" exclusions.
+- Rotate credentials if exposure occurs.
+
+*KDCN37K Principle:* No secrets in Git.
+
+### 6.3 Unverified Software
+
+Unverified tools may introduce vulnerabilities, malicious dependencies, unexpected system modifications or unreliable results.
+
+*Required Controls:*
+
+- Verify software sources.
+- Review installation procedures.
+- Examine dependencies.
+- Avoid unnecessary administrative privileges.
+- Document installation and validation status.
+- Remove software that is no longer required.
+
+### 6.4 Uncontrolled Experiments
+
+Undocumented experiments create uncertainty regarding testing scope, execution history and technical outcomes.
+
+*Required Controls:* Every experiment must have an identifiable objective, authorized scope, documented procedure and reviewable conclusion.
 
 ---
 
-Documentation Standard
+## 07. Operational Rules
 
-Each significant tool or laboratory component should have its own documentation containing, where applicable:
+The following five rules establish the minimum operating standards for CyberLab.
 
-Purpose
+### RULE 01 — Documentation Before Execution
 
-Installation
+Document the purpose, scope, requirements and potential risks of an experiment before conducting it. Relevant theoretical knowledge and research should be recorded in the appropriate Notes/CYBER_SECURITY documentation.
 
-Version
+*Standard:* No undocumented experiments.
 
-Executable name
+### RULE 02 — Authorized Environments Only
 
-Dependencies
+Testing must take place exclusively within owned laboratory environments or systems for which explicit authorization has been granted. Acceptable environments include:
 
-Basic commands
+- Personally owned laboratory devices.
+- Locally configured virtual machines.
+- Purpose-built training environments.
+- Isolated test networks.
+- Explicitly authorized assessment environments.
 
-Configuration
+*Standard:* No authorization, no testing.
 
-Verification procedure
+### RULE 03 — Synthetic Data by Default
 
-Expected output
+Use artificial or specifically designated testing data.
 
-Security considerations
+*Examples include:*
 
-Current status
+- Synthetic accounts.
+- Dummy authentication credentials.
+- Test API tokens.
+- Sample databases.
+- Demonstration applications.
+- Artificial network configurations.
 
-Known limitations
+Real personal accounts, financial information and production business records must remain outside experimental workflows.
+
+*Standard:* Protect real data through deliberate separation.
+
+### RULE 04 — One Tool, One Directory, One README
+
+Every independently managed tool must have an identifiable directory and appropriate documentation.
+
+*Recommended example:*
+Tools/
+└── example-tool/
+    ├── README.md
+    ├── documentation/
+    ├── test-logs/
+    └── results/
+The README must identify:
+
+1. Tool description.
+2. Technical purpose.
+3. Official source.
+4. Installation requirements.
+5. Authorized testing scope.
+6. Security considerations.
+7. Validation status.
+8. Known limitations.
+
+*Standard:* No undocumented tools.
+
+### RULE 05 — Post-Experiment Review
+
+Every completed experiment must undergo a review. The review should document:
+
+- Experiment objectives.
+- Actual results.
+- Unexpected behaviour.
+- Technical findings.
+- Reproducibility.
+- Security implications.
+- Lessons learned.
+- Required maintenance or cleanup.
+
+Retain useful, sanitized evidence according to the applicable retention requirements. Transfer validated knowledge into the appropriate documentation.
+
+*Standard:* Every experiment must have a documented conclusion.
 
 ---
-Current Status
-AreaStatus
-Network/Active
-Terminal/Active
-TorActive
-QEMUStructure initialized
-DocumentationIn progress
+
+## 08. Tool Management Standards
+
+Tools introduced into CyberLab must follow a consistent lifecycle.
+| Stage| Requirement |
+
+| ----------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Research| Establish the tool's purpose and relevance. |
+| Source Verification| Identify and verify its origin. |
+| Documentation| Record installation and operational requirements. |
+| Security Review| Evaluate dependencies and potential risks. |
+| Installation| Install within an appropriate environment. |
+| Testing| Conduct authorized, controlled experiments. |
+| Validation| Review functionality and experimental results. |
+| Maintenance| Update, retain, replace or remove as appropriate. |
+
+A tool should not be introduced simply because it is available. Its presence must be justified by an identifiable technical requirement.
+
 ---
-Version
-CyberLab — KDCN37K Workspace v2.0.0
+
+## 09. Data & Evidence Management
+
+CyberLab may contain configuration records, experimental data, logs and research results. These resources must be managed according to their sensitivity and operational purpose.
+
+Data Classification
+Classification	Examples	Handling
+Public	Public documentation and references	Normal repository management.
+Laboratory	Synthetic datasets and test results	Controlled laboratory storage.
+Sensitive	Credentials, tokens and private configuration	Restricted storage outside Git.
+Operational	Production records and confidential business data	Excluded from experimental workflows.
+Evidence Requirements
+
+Experimental evidence should be:
+
+- Relevant to the experiment.
+- Sanitized before storage or sharing.
+- Associated with a documented objective.
+- Reproducible where practical.
+- Protected against unauthorized modification.
+- Retained according to documented requirements.
+
 ---
-KDCN37K — Research, experimentation, validation, and controlled development.
+
+## 10. Governance Principles
+
+CyberLab operates according to the following governance principles:
+| Principle| Requirement |
+| ----------------------------- | -------------------------------------------------------- |
+| Isolation| Separate laboratory activities from production infrastructure. |
+| Authorization| Test only within approved environments. |
+| Least Privilege| Use only the permissions necessary. |
+| Data Protection| Protect credentials and sensitive information. |
+| Traceability| Document tools, experiments and outcomes. |
+| Verification| Validate tools and results before accepting findings. |
+| Reproducibility| Maintain sufficient records to repeat experiments. |
+| Accountability| Maintain clear ownership and responsibility. |
+| Maintenance| Review and remove unnecessary resources. |
+
+---
+
+## 11. Experiment Lifecycle
+
+All laboratory experiments should follow a documented lifecycle.
+01. RESEARCH
+        |
+        v
+02. DOCUMENTATION
+        |
+        v
+03. AUTHORIZATION & SCOPE REVIEW
+        |
+        v
+04. ENVIRONMENT PREPARATION
+        |
+        v
+05. CONTROLLED EXPERIMENTATION
+        |
+        v
+06. RESULTS VALIDATION
+        |
+        v
+07. EVIDENCE DOCUMENTATION
+        |
+        v
+08. POST-EXPERIMENT REVIEW
+        |
+        v
+09. RETENTION / CLEANUP / ARCHIVING
+        |
+        v
+10. KNOWLEDGE TRANSFER
+Experiments must not proceed when authorization, scope or environmental safety requirements have not been satisfied.
+
+---
+
+## 12. Production Separation Policy
+
+CyberLab is a non-production environment. Experimental scripts, tools, configurations and unverified resources must not be introduced into production systems without appropriate technical review and approval.
+
+Before any proposed production adoption, verify:
+
+- Functional correctness.
+- Security implications.
+- Dependency integrity.
+- Configuration requirements.
+- Data protection considerations.
+- Operational reliability.
+- Recovery and rollback procedures.
+
+Laboratory success does not automatically constitute production approval.
+
+---
+
+## 13. Maintenance & Continuous Improvement
+
+CyberLab should undergo periodic maintenance to preserve its integrity and usefulness. Maintenance activities include:
+
+- Reviewing installed tools.
+- Updating technical documentation.
+- Checking repository exclusions.
+- Reviewing configuration files for accidental secrets.
+- Removing unnecessary experimental resources.
+- Verifying stored evidence.
+- Reviewing directory organization.
+- Updating operational procedures.
+
+Changes to laboratory standards should be documented and reflected in the relevant documentation.
+
+---
+
+## 14. Operational Disclaimer
+
+CyberLab is established for educational purposes, cybersecurity research, authorized technical experimentation and defensive security validation. Possession of a security tool does not imply authorization to use it against external systems. All activities must respect applicable laws, privacy requirements, organizational policies and explicit testing permissions.
+
+CyberLab must not be treated as a production environment or as automatic approval for deploying experimental software.
+
+---
+
+## 15. KDCN37K Core Philosophy
+
+The CyberLab operating philosophy is based on four fundamental stages:
+| Environment| Core Responsibility |
+| ----------------------------- | -------------------------------------- |
+| Notes| Understand |
+| CyberLab| Experiment |
+| Validation| Verify |
+| Production| Deploy only what has been approved |
+
+*Final Principle:* CyberLab exists to develop practical technical competence without compromising operational security. Every experiment must have a purpose. Every tool must have documentation. Every result must be evaluated. Every production change must be approved.
+
+---
+
+*Document:* CyberLab Master README
+*Organization:* KDCN37K
+*Classification:* Technical Infrastructure Documentation
+*Status:* Operational Guidelines
+*Scope:* All CyberLab directories, resources, tools and experimental activities.

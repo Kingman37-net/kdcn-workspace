@@ -1,0 +1,14 @@
+{
+  "module": "DNS Asset Discovery",
+  "timestamp": "2026-09-10T23:24:30",
+  "target_count": 1,
+  "results": [
+    {
+      "target": "127.0.0.1",
+      "status": "resolved",
+      "addresses": [
+        "127.0.0.1"
+      ]
+    }
+  ]
+}
