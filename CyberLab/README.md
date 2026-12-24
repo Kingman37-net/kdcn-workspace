@@ -60,6 +60,7 @@ CyberLab/
 ├── Tor/
 ├── Virtualization/
 └── README.md
+`
 ### Directory Responsibilities
 | Directory                     | Responsibility                                                                                          |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------- |
@@ -86,6 +87,7 @@ Each directory maintains responsibility for its own technical documentation and 
 ## 04. Operational Model
 
 CyberLab operates within the broader KDCN37K technical workflow.
+`
 KNOWLEDGE ACQUISITION
         |
         v
@@ -105,6 +107,7 @@ DOCUMENTATION UPDATE
         |
         v
 PRODUCTION APPROVAL
+`
 ### Environment Responsibilities
 
 ### Notes — Knowledge Acquisition
@@ -244,12 +247,14 @@ Real personal accounts, financial information and production business records mu
 Every independently managed tool must have an identifiable directory and appropriate documentation.
 
 *Recommended example:*
+`text
 Tools/
 └── example-tool/
     ├── README.md
     ├── documentation/
     ├── test-logs/
     └── results/
+`
 The README must identify:
 
 1. Tool description.
@@ -344,6 +349,7 @@ CyberLab operates according to the following governance principles:
 ## 11. Experiment Lifecycle
 
 All laboratory experiments should follow a documented lifecycle.
+`
 01. RESEARCH
         |
         v
@@ -372,6 +378,7 @@ All laboratory experiments should follow a documented lifecycle.
         |
         v
 10. KNOWLEDGE TRANSFER
+`
 Experiments must not proceed when authorization, scope or environmental safety requirements have not been satisfied.
 
 ---

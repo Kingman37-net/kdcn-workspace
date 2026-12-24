@@ -72,8 +72,9 @@ alias gs='git status'
 alias gp='git push'
 alias gl='git log --oneline -10'
 alias grp='$HOME/KDCN37K/Scripts/git-repo-status.sh'
+alias grv='git remote -v'
+alias GRV='bash "$HOME/KDCN37K/Scripts/git-remote-viewer.sh"'
 alias GLM='bash ~/kingman-site/KDCN-EDGE/scripts/git-mirror.sh'
-
 
 # --- TOOLS ---
 alias dl='~/KDCN37K/Tools/yt-dlp/dl.sh'
