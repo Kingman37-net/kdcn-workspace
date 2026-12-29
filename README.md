@@ -1,198 +1,240 @@
 # KDCN37K — KINGMAN DIGITAL CYBER NETWORK
 
-> **A structured technical workspace for cybersecurity research, IT operations, cloud management, and software development — running on Android through Termux.**
+> A structured, non-production technical workspace for cybersecurity learning, IT operations, software development, automation, and controlled experimentation.
 
-[![Platform](https://img.shields.io/badge/Platform-Termux%20%7C%20Android-2f6f9f)](.)
-[![Workspace](https://img.shields.io/badge/Workspace-KDCN37K-243b53)](.)
-[![Version](https://img.shields.io/badge/Version-v2.0.0-52796f)](.)
-[![Focus](https://img.shields.io/badge/Current%20Focus-Documentation-6c63a8)](.)
+![Platform](https://img.shields.io/badge/Platform-Termux%20%7C%20Android-2f6f9f)
+![Workspace](https://img.shields.io/badge/Workspace-KDCN37K-243b53)
+![Version](https://img.shields.io/badge/Version-v2.0.0-52796f)
+![Focus](https://img.shields.io/badge/Current%20Phase-Documentation-6c63a8)
 
 ---
 
-## 1. Overview
+## 1. Workspace Overview
 
-**KDCN37K (KINGMAN DIGITAL CYBER NETWORK)** is the original technical workspace and controlled laboratory environment within the KDCN ecosystem. It provides an organised place for research, learning, experimentation, cybersecurity work, IT operations, automation, and software development.
+**KDCN37K (KINGMAN DIGITAL CYBER NETWORK)** is the original technical workspace and controlled laboratory environment within the KDCN ecosystem.
 
-KDCN37K is a **non-production environment**. It is where tools and technical ideas are studied and tested before they are considered for wider use. A successful experiment does not, by itself, constitute approval for production deployment.
+It provides an organised environment for:
+
+- Technical research and learning.
+- Cybersecurity study and authorised laboratory exercises.
+- Termux and Linux-based IT operations.
+- Software and application development experiments.
+- Python, scripting, and workflow automation.
+- AI technology research and experimentation.
+- Technical documentation, reporting, and knowledge management.
+- Backup, recovery, and configuration management.
+
+KDCN37K is not the production business website or a general-purpose production platform. Experimental work must be reviewed and validated before it is considered for trusted use.
 
 > **Core principle:** Learn in the lab. Validate through advanced review. Promote only approved outcomes into the trusted KDCN environment.
 
-### Identity and legacy
+## 2. Identity and Technical Workflow
 
-- **KDCN:** KINGMAN DIGITAL CYBER NETWORK; established on **03 January 2021**.
-- **37K:** The personal technical identity code. The number 3 represents the three Ks associated with the maintainer’s name; 7 represents the alphabetic coding system used to derive the identifier.
-- **Legacy position:** KDCN37K remains preserved as the original foundation of the ecosystem. The move toward KDCN47K does not erase its history or replace its role as the initial learning and experimentation environment.
+### KDCN identity
 
----
+- **Organisation:** KINGMAN DIGITAL CYBER NETWORK (KDCN)
+- **Workspace:** KDCN37K
+- **Established:** 03 January 2021
+- **Platform:** Android with Termux
+- **Primary Git branch:** `main`
+- **Current version:** `v2.0.0`
 
-## 2. Position in the KDCN Workflow
+The `37K` identifier represents the original personal technical workspace identity within the KDCN ecosystem.
 
-KDCN37K is the first stage in the controlled technical workflow.
+### Controlled development pipeline
 
 | Stage | Environment | Responsibility |
-| --- | --- | --- |
-| 1 | **KDCN37K** | Research, learn, experiment, and document findings. |
-| 2 | **KDCN47K** | Perform advanced validation and review. |
-| 3 | **KDCN Master** | Integrate outcomes approved for trusted use. |
+|---|---|---|
+| 1 | KDCN37K | Research, learning, experimentation, and documentation. |
+| 2 | KDCN47K | Advanced technical validation and review. |
+| 3 | KDCN Master | Approved integration into the trusted environment. |
 
-### KDCN37K — Lab and Learn
+The required progression is:
 
-1. Research the tool, technology, or component.
-2. Understand its purpose, dependencies, permissions, and risks.
-3. Test it within a controlled environment.
-4. Record findings, limitations, and supporting evidence.
-5. Keep experimental work separate from production resources.
+**KDCN37K → KDCN47K → KDCN Master**
 
-A tool or component that passes the initial laboratory stage may proceed to **KDCN47K for advanced validation**. Only after that review may it be considered for trusted integration into **KDCN Master**.
-
-**KDCN37K → KDCN47K → KDCN Master** is the required progression. Experimental work must not bypass the validation gate.
-
----
+Passing an initial laboratory test does not automatically approve a component for production. Each promotion requires appropriate review, evidence, and authorisation.
 
 ## 3. Workspace Architecture
 
-KDCN37K uses a domain-oriented directory structure. Each top-level directory has a defined area of responsibility.
+KDCN37K uses a domain-oriented directory structure. Each directory has a defined responsibility.
 
-| Directory | Primary responsibility / contents |
-| --- | --- |
-| `AI/` | Agents, configurations, KDCN-Brain, prompts, and workflows. |
-| `API/` | API clients and definitions. |
-| `Apps/` | Application work, including KINGMAN-MEDIA, KING_MEDIA_HUB, and NEW_APP. |
-| `Archive/` | Archived work that is no longer part of active development. |
-| `Assets/` | APKs, images, and related assets. |
-| `Backups/` | Keyboard, shell, Termux, and rclone backups. |
-| `Clients/` | Client projects, separated by client. |
-| `Cloud/` | Cloud integration work. |
-| `Configs/` | Shared configuration, aliases, and `kdcn_common` settings. |
-| `Core/` | KDCN command engine and control center. |
-| `CyberLab/` | Cybersecurity research areas, including MOBILE-TOOLKIT-MANUAL, Network, Terminal, Tools, Tor, and Virtualization. |
-| `DarkFly-Tool/` | DarkFly tool area. |
-| `Database/` | Database work and definitions. |
-| `Docs/` | Contracts, converters, and general documentation. |
-| `Downloads/` | Temporary downloads; excluded from Git. |
-| `Graphics/` | BODMAS-CHAMAA graphics. |
-| `Keyboard/` | Custom keyboard layouts. |
-| `Logs/` | Runtime logs; excluded from version control. |
-| `Media/` | Media assets. |
-| `Notes/` | Personal notes and learning materials. |
-| `Projects/` | Project work, including node-test, python-test, and test-repository. |
-| `Recovery/` | Recovery procedures. |
-| `Reports/` | Reports, including MrCrawley-related reports. |
-| `Scripts/` | Termux-cleaner, kdcn-backup, and workspace scripts. |
-| `Templates/` | Reusable templates. |
-| `Tests/` | Workspace tests. |
-| `Theme/` | Hacker-kdcn theme, configuration, and logo. |
-| `Tools/` | AI-TOOLKIT, OSINT, nikto, sqlmap, exiftool, yt-dlp, GoWorkspace, Termux, and Termux-x11 resources. |
-| `WebDev/` | BMS-CHAMA-SYSTEM, BMS-SYSTEM, Project-Napowa, Source_Code, and scripts-system. |
+| Directory | Responsibility |
+|---|---|
+| `AI/` | Foundation for the KDCN AI ecosystem and controlled AI experiments. |
+| `API/` | API-related documentation, definitions, and development resources. |
+| `Apps/` | Foundation for KDCN application development and experiments. |
+| `Archive/` | Historical files and inactive material retained for reference. |
+| `Assets/` | Images, APKs, and supporting technical assets. |
+| `Backups/` | Local backup resources, package records, and configuration backups. |
+| `Clients/` | Organised client-related technical work, subject to authorisation and data protection. |
+| `Cloud/` | Cloud storage, backup, and integration documentation. |
+| `Configs/` | Shared shell configuration, aliases, environment settings, and deployment helpers. |
+| `Core/` | KDCN command engine and control-centre components. |
+| `CyberLab/` | Governed cybersecurity learning, research, and authorised testing. |
+| `DarkFly-Tool/` | Documentation and resources for the DarkFly tool area. |
+| `Database/` | Database design, schema, and related technical resources. |
+| `Docs/` | General documentation, contracts, and conversion resources. |
+| `Downloads/` | Temporary downloaded files; not a permanent storage location. |
+| `Graphics/` | Foundation for KDCN graphics and design resources. |
+| `Keyboard/` | Custom keyboard configuration, shortcuts, installation, and recovery. |
+| `Logs/` | Operational logs and diagnostic records. |
+| `Media/` | Media-related resources and supporting files. |
+| `Notes/` | Technical notes, learning materials, and reference knowledge. |
+| `Projects/` | Development projects, prototypes, and controlled experiments. |
+| `Recovery/` | Workspace recovery and restoration procedures. |
+| `Reports/` | Technical reports and documented findings. |
+| `Scripts/` | Shell scripts, maintenance utilities, and automation tools. |
+| `Templates/` | Reusable technical and documentation templates. |
+| `Tests/` | Validation scripts, test cases, and test documentation. |
+| `Theme/` | Active terminal theme and interface configuration. |
+| `Theme-v1/` | Earlier theme implementation and its documentation. |
+| `Tools/` | Technical utilities, tool resources, and supporting documentation. |
+| `WebDev/` | Controlled web-development learning, prototypes, and project resources. |
 
-> **Structure note:** This table documents the workspace layout supplied for this README. Directory contents may evolve as the environment is maintained.
+### Foundation directories
 
----
+The following directories are established as foundations for future development:
 
-## 4. Development Roadmap
+- `AI/KDCN-AI-ECOSYSTEM-V2/`
+- `Apps/KDCN-APPLICATIONS-V2/`
+- `Graphics/KDCN-GRAPHICS/`
 
-KDCN37K follows a 15-phase roadmap. The detailed phase plan is maintained in `ROADMAP.md`.
+Their presence does not imply that all planned modules or applications are complete.
 
-| Phase | Area | Scope / status recorded in this README |
-| --- | --- | --- |
-| 1 | Foundation | **Complete.** Folder structure, Git, GitHub, Google Drive backup, Termux configuration, themes, and dashboard. |
-| 2 | Documentation | **Current focus.** Root README, roadmap, changelog, license, directory READMEs, security, and contribution guidance. |
-| 3 | Automation | Improve backup, update, health-monitor, and cleanup workflows; plan git-sync, daily-backup, and weekly-report. |
-| 4 | Control Center | Terminal dashboard with nine or more modules. |
-| 5 | CyberLab | Organise OSINT, networking, password-related study, forensics, and CTF resources. |
-| 6 | Web Development | HTML, CSS, JavaScript, PHP, APIs, and portfolio work. |
-| 7 | Python Development | Utilities, automation, AI scripts, and command-line tools. |
-| 8 | AI Ecosystem | groq-bot, local knowledge base, RAG, voice, and automation. |
-| 9 | Business Platform | KDCN Digital Platform, store, client portal, dashboard, and payments. |
-| 10 | Knowledge Base | Documentation library covering the technical domains. |
-| 11 | Templates | Professional, reusable templates. |
-| 12 | Reports | Daily, weekly, monthly, and annual reports. |
-| 13 | Version Management | Semantic versioning, from v1.0 through v2.0. |
-| 14 | Testing | Bug fixes, documentation review, and release testing. |
-| 15 | Deployment | GitHub, Google Drive, KDCN website, and releases. |
+## 4. Workspace Boundaries
 
-**Planning principle:** Do not skip foundational work or build later-stage capabilities without the required groundwork.
+KDCN37K is maintained independently from the KDCN business website and production platform.
 
----
+### Included in KDCN37K
 
-## 5. Engineering and Security Principles
+- Technical learning and experimentation.
+- Cybersecurity laboratory work.
+- Local application and software prototypes.
+- AI and automation research.
+- Termux system management.
+- Technical documentation and reporting.
+- Backup and recovery engineering.
 
-The workspace is maintained according to the following principles:
+### Outside the current scope
 
-1. **Security by design** — consider security from the beginning of each change.
-2. **Least privilege** — give tools and processes only the permissions they require.
-3. **Environment separation** — keep experimentation, validation, and trusted operations distinct.
-4. **Explicit approval** — do not assume that an experimental result is approved for integration.
-5. **Traceability** — maintain records of changes, versions, tests, and decisions.
-6. **Backup and recovery** — maintain backups and verify that important resources can be restored.
-7. **No secrets in Git** — never commit passwords, tokens, private keys, credentials, or sensitive client data.
-8. **Controlled change** — review and validate changes before committing or deploying them.
+- Production website modifications.
+- Production business-platform development.
+- Client-facing production deployments.
+- Unapproved migration or integration of external projects.
+- Changes to separately maintained production repositories.
 
----
+The separate `~/kingman-site` workspace is deferred from the current KDCN37K development process. It must not be modified, migrated, or integrated as part of the current phases unless a future scope decision explicitly authorises that work.
 
-## 6. Development and Change Workflow
+## 5. Development Roadmap
 
-Use the following workflow when making changes to the environment:
+KDCN37K follows the 15-phase development roadmap maintained in `ROADMAP.md`.
 
-1. Identify the responsible area, such as CyberLab, WebDev, Tools, Projects, or AI.
-2. Review the applicable architecture and security requirements.
-3. Make changes within the correct directory and project boundary.
-4. Run relevant tests and validation checks.
-5. Inspect the complete Git diff before committing.
-6. Create a clear, descriptive commit.
-7. Push to the approved remote branch.
-8. Update documentation and version records when required.
+| Phase | Development area | Status |
+|---|---|---|
+| 1 | Foundation | Complete |
+| 2 | Documentation | Current |
+| 3 | Automation | Planned |
+| 4 | Control Center | Planned |
+| 5 | CyberLab | Planned |
+| 6 | Web Development | Planned |
+| 7 | Python Development | Planned |
+| 8 | AI Ecosystem | Planned |
+| 9 | Integration Governance | Planned |
+| 10 | Knowledge Base | Planned |
+| 11 | Templates | Planned |
+| 12 | Reports | Planned |
+| 13 | Version Management | Planned |
+| 14 | Testing | Planned |
+| 15 | Deployment and Release Management | Planned |
 
----
+A phase must meet its documented exit criteria before being marked complete. The roadmap is the authoritative source for phase goals, deliverables, dependencies, and exit criteria.
 
-## 7. Current Workspace Record
+## 6. Engineering and Security Principles
 
-The following values reflect the project status recorded in this document. Update them when the authoritative project records change.
+1. **Security by design:** Consider security throughout development.
+2. **Least privilege:** Use only the permissions required for a task.
+3. **Environment separation:** Keep experiments separate from trusted production resources.
+4. **Authorised testing:** Test only systems and resources for which permission exists.
+5. **Traceability:** Record meaningful changes, versions, test results, and decisions.
+6. **Backup and recovery:** Back up important data and periodically verify restoration procedures.
+7. **Secret protection:** Never commit passwords, access tokens, private keys, or confidential client information.
+8. **Controlled change:** Review and validate changes before committing or promoting them.
+9. **Documentation:** Document the purpose, requirements, risks, and operation of maintained components.
+10. **Responsible promotion:** Do not bypass the KDCN37K-to-KDCN47K validation process.
 
-| Field | Recorded value |
-| --- | --- |
-| Workspace | KDCN37K |
-| Release channel | Professional |
-| Version | `v2.0.0` |
-| Platform | Termux (Android aarch64) |
-| Primary branch | `main` |
-| Phase 1 | Complete |
-| Current focus | Phase 2 — Documentation |
+## 7. Development Workflow
 
-`CHANGELOG.md` is the authoritative record of completed changes. `ROADMAP.md` is the authoritative record of planned work.
+Use this standard workflow when maintaining the workspace:
 
----
+1. Identify the responsible directory and project.
+2. Review its README and applicable technical requirements.
+3. Confirm the change is within the authorised workspace boundary.
+4. Create or modify the required files.
+5. Run relevant validation and tests.
+6. Inspect the Git diff.
+7. Check for credentials and sensitive information.
+8. Update relevant documentation and version records.
+9. Commit changes with a clear message.
+10. Push approved changes to the configured remote repository.
+11. Verify local and remote repository status.
 
-## 8. Repository Documentation
+## 8. Backup and Recovery
 
-The following files are identified as part of the repository documentation set:
+Backups are part of the workspace maintenance process, not an optional final step.
+
+- Maintain local backup copies of important resources.
+- Keep repository history backups where appropriate.
+- Protect backup files from unauthorised access.
+- Keep credentials and secrets out of backup repositories intended for public access.
+- Verify backup integrity.
+- Test restoration procedures in a controlled environment.
+- Record important backup and recovery changes.
+
+A backup is not considered fully validated merely because a backup file exists. Restoration must also be tested.
+
+## 9. Repository Documentation
 
 | File | Purpose |
-| --- | --- |
-| `README.md` | Project identity, overview, and workspace guidance. |
-| `ROADMAP.md` | The 15-phase development roadmap. |
-| `ROADMAP-old.md` | Archived roadmap retained for historical reference. |
-| `CHANGELOG.md` | Version history, recorded from v1.0.0 to v2.0.0. |
-| `VERSION` | Current version string. |
-| `LICENSE` | Proprietary license for KINGMAN DIGITAL CYBER NETWORK. |
-| `CONTRIBUTING.md` | Contribution guidance. |
+|---|---|
+| `README.md` | Workspace identity, architecture, boundaries, and workflow. |
+| `ROADMAP.md` | Development phases, deliverables, and exit criteria. |
+| `CHANGELOG.md` | Recorded project changes and release history. |
+| `VERSION` | Current workspace version. |
+| `LICENSE` | Repository usage and licensing terms. |
+| `CONTRIBUTING.md` | Contribution and change procedures. |
 | `CONDUCT.md` | Conduct expectations. |
-| `SECURITY.md` | Security policy. |
-| `.gitignore` | Exclusions for logs, backups, secrets, and temporary files. |
+| `SECURITY.md` | Security reporting and handling policy. |
+| `.gitignore` | Files and data excluded from version control. |
 
----
+## 10. Current Workspace Record
 
-## 9. Maintainer
+| Field | Value |
+|---|---|
+| Workspace | KDCN37K |
+| Organisation | KINGMAN DIGITAL CYBER NETWORK |
+| Platform | Termux on Android |
+| Primary branch | `main` |
+| Version | `v2.0.0` |
+| Previous phase | Phase 1 — Foundation |
+| Current phase | Phase 2 — Documentation |
+| Next phase | Phase 3 — Automation |
+| Repository host | GitHub |
 
-**KINGMAN KE — KENNEDY KITHIYA KITANGA**  
-**KINGMAN DIGITAL CYBER NETWORK (KDCN)**  
+`ROADMAP.md` controls development planning and phase status. `CHANGELOG.md` records completed and pending changes. `VERSION` contains the current version identifier.
+
+## 11. Maintainer
+
+**KINGMAN DIGITAL CYBER NETWORK (KDCN)**
+
 Established: **03 January 2021**
 
 ---
 
 <div align="center">
 
-**KDCN37K — KINGMAN DIGITAL CYBER NETWORK**  
+**KDCN37K — KINGMAN DIGITAL CYBER NETWORK**
+
 *Learn deliberately. Validate rigorously. Integrate responsibly.*
 
 </div>

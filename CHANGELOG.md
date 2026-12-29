@@ -2,27 +2,47 @@
 
 All notable changes to this project will be documented in this file.
 
-This changelog follows Keep a Changelog style. Format: Added, Changed, Fixed, Security, Removed.
-Versioning follows Semantic Versioning: MAJOR.MINOR.PATCH.
-Full roadmap is in ROADMAP.md. Identity and structure are in README.md.
+This changelog follows Keep a Changelog style:
+Added, Changed, Fixed, Security, Removed.
+
+Versioning follows Semantic Versioning:
+MAJOR.MINOR.PATCH.
+
+The full development roadmap is maintained in ROADMAP.md.
+Workspace identity and architecture are documented in README.md.
 
 ---
 
 ## [Unreleased] - In Progress
 
 ### Added
-- New root README.md: Identity, pipeline 37K Lab to 47K Advanced Validation to KDCN OS Lock, structure, principles, workflow
-- New Archive README.md: Archive rules, what belongs, what does not belong, how to archive, how to restore, difference between KDCN37K/Archive and kingman-site/99-ARCHIVE-ORIGINALS
-- New ROADMAP.md: 15 phases with Status, Goal, Deliverables, Exit Criteria, Current Phase Phase 2 Documentation
+- Expanded root README.md with workspace identity, architecture, development pipeline, operating principles, and project workflow.
+- Expanded ROADMAP.md into a structured 15-phase development plan with goals, deliverables, dependencies, and exit criteria.
+- Added or expanded directory documentation for API, Assets, Backups, Cloud, Configs, Core, Database, Logs, Recovery, Reports, Scripts, and Tools.
+- Documented workspace boundaries between experimental development, validation, and trusted integration.
 
 ### Changed
-- ROADMAP.md rewritten from informal plan to professional roadmap with exit criteria per phase
-- README.md rewritten from short overview with empty Project Structure to full identity and structure
-- Archive workflow: Old README moved to Archive/Archive-README-old.md before overwrite, history preserved
+- Reorganised the development roadmap around the controlled pipeline:
+  KDCN37K → KDCN47K → KDCN Master.
+- Replaced the former Business Platform roadmap phase with Integration Governance.
+- Refined Web Development and Deployment phases to focus on controlled workspace activities rather than unrelated production projects.
+- Clarified that the separate ~/kingman-site workspace is deferred and outside the current KDCN37K development scope.
+- Updated documentation standards to require clear directory responsibilities, scope boundaries, and completion evidence.
 
 ### Fixed
-- Fixed Archive README self-link: Now links to ../README.md, not to itself
-- Fixed root README empty Project Structure: Now lists all 30 top-level directories
+- Removed outdated production-platform references from the current roadmap.
+- Corrected inconsistencies between the root README and roadmap regarding workspace identity and development direction.
+- Improved documentation structure and Markdown consistency.
+
+### Security
+- Reinforced the requirement to protect credentials, confidential information, and client data.
+- Reaffirmed that cybersecurity activities must remain authorised and within defined laboratory scope.
+
+### Phase 2 Status
+- Phase 2 — Documentation remains in progress.
+- Root README and ROADMAP rewrites are prepared for review.
+- Remaining directory documentation and final consistency checks are pending.
+- No new workspace release has been declared.
 
 ---
 
