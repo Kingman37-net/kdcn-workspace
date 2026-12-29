@@ -71,3 +71,16 @@ Backups/Shell/bashrc.pre-oh-my-zsh
 *.tmp
 Tools/exiftool/tests/*.jpg
 Projects/KDCN_PROJECT_ALPHA/
+
+# KDCN37K - Sensitive local configuration
+AI/Configs/api_keys.env
+AI/KDCN-Brain/Configs/cloudflare_token_config.json
+AI/config.env
+Configs/rclone.conf
+Backups/rclone/rclone.conf
+Backups/Termux/.ssh/authorized_keys
+Tools/Termux/Termux-KDCN37K/.ssh/authorized_keys
+.env
+.env.*
+*.pem
+*.key
