@@ -903,7 +903,7 @@ kdcn_ascii_banner() {
   echo -e "${M}        ╚═════╝  ╚═════╝ ${RST}"
   echo -e "${C}==========================================${RST}"
   echo -e "${Y}     [ KDCN 37K // TERMUX-STYLE STUDIO ]${RST}"
-  echo -e "${W}      Dev : ${G}Khokon Talukdar${RST}"
+  echo -e "${W}      Dev : ${G}KINGMAN37-NET${RST}"
   echo -e "${C}==========================================${RST}"
 }
 
@@ -1261,10 +1261,8 @@ fi
 print_banner_by_id "1"
 printf "${YELLOW}  ⚡ %s${NC}\n" "$SUBTITLE"
 printf "${GREEN}  ============================================================${NC}\n"
-printf "${WHITE}  👑 Developer : ${GREEN}Khokon Talukdar${NC}\n"
-printf "${WHITE}  🌐 Facebook  : ${CYAN}https://www.facebook.com/Khokon.talukder.2026${NC}\n"
+printf "${WHITE}  👑 Developer : ${GREEN}KINGMAN37-NET${NC}\n"
 printf "${WHITE}  🐙 GitHub    : ${GREEN}https://github.com/Kingman37-net${NC}\n"
-printf "${WHITE}  ✈️  Telegram  : ${PURPLE}@d3v1lj0k3r${NC}\n"
 printf "${GREEN}  ------------------------------------------------------------${NC}\n"
 printf "${WHITE}  User         : ${CYAN}%s${NC}\n" "$(whoami)"
 printf "${WHITE}  Date & Time  : ${CYAN}%s${NC}\n" "$(date '+%a, %d %b %Y | %I:%M %p')"
