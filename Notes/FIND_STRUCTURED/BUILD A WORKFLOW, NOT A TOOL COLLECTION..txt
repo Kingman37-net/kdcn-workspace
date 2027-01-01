@@ -1,0 +1,333 @@
+# OPTION A: YOU WANT CYBERSECURITY SKILLS
+
+If you mean “how do I actually use these tools/resources in real life on my own machine?”, the answer is: build a workflow, not a tool collection. 🧩
+
+Option A: You Want Cybersecurity Skills
+
+Use the tools in phases, not randomly.
+
+Phase 1 — Build Your Lab Environment First
+
+Set up:
+
+A laptop/PC
+
+Virtualization software (VirtualBox or VMware)
+
+Linux VM (Ubuntu or Kali)
+
+A second VM for testing
+
+Browser + terminal familiarity
+
+
+Goal:
+
+Your Computer
+ ├── Linux VM (your workstation)
+ └── Practice VM (targets/labs)
+
+This creates a safe place to practice.
+
+
+---
+
+Phase 2 — Learn Networking Before Heavy Tools
+
+Learn:
+
+IP addresses
+
+DNS
+
+Ports
+
+TCP/UDP
+
+HTTP/HTTPS
+
+Routing
+
+Firewalls
+
+
+Without networking knowledge:
+
+Tool usage = button clicking
+
+With networking knowledge:
+
+Tool usage = understanding results
+
+
+---
+
+Phase 3 — Use Categories as Workflows
+
+Recon / Information Gathering
+
+Use when asking:
+
+> “What exists?”
+
+
+
+Typical workflow:
+
+Target
+↓
+Find hosts
+↓
+Find services
+↓
+Map exposure
+
+You practice:
+
+Discovering services
+
+Reading network results
+
+Asset mapping
+
+
+
+---
+
+Vulnerability Assessment
+
+Use when asking:
+
+> “What is weak?”
+
+
+
+Workflow:
+
+Discover systems
+↓
+Scan configurations
+↓
+Validate findings
+↓
+Document risk
+
+Focus on:
+
+Reading reports
+
+Eliminating false positives
+
+Understanding severity
+
+
+
+---
+
+Web Security
+
+Use when asking:
+
+> “How does this application behave?”
+
+
+
+Workflow:
+
+Browser traffic
+↓
+Inspect requests
+↓
+Observe responses
+↓
+Identify mistakes
+
+Learn:
+
+Cookies
+
+Sessions
+
+APIs
+
+Authentication flows
+
+
+
+---
+
+Forensics / Monitoring
+
+Use when asking:
+
+> “What happened?”
+
+
+
+Workflow:
+
+Collect evidence
+↓
+Analyze artifacts
+↓
+Build timeline
+↓
+Explain findings
+
+
+---
+
+# Option B: You Want Software Development + Security
+
+Option B: You Want Software Development + Security
+
+Use the second image like this:
+
+Month 1–2
+
+Learn:
+
+Linux
+Git
+HTML
+CSS
+JavaScript
+
+Build:
+
+landing pages
+
+forms
+
+dashboards
+
+
+
+---
+
+Month 3–4
+
+Learn:
+
+Python
+SQL
+APIs
+
+Build:
+
+scripts
+
+automation
+
+database apps
+
+
+
+---
+
+Month 5–6
+
+Learn:
+
+Docker
+Cloud basics
+Security concepts
+
+Build:
+
+deployed projects
+
+containers
+
+monitoring setups
+
+
+
+---
+
+What To Do Every Day (Very Practical)
+
+Use this cycle:
+
+Learn concept (30 min)
+↓
+Watch demo (15 min)
+↓
+Practice (60 min)
+↓
+Write notes (15 min)
+↓
+Build something small
+
+Example:
+
+Day:
+
+Learn DNS
+↓
+Open packet captures
+↓
+Observe traffic
+↓
+Document findings
+↓
+Repeat
+
+
+---
+
+# BIGGEST MISTAKE TO AVOID 🚫
+
+Biggest Mistake to Avoid 🚫
+
+Do not do:
+
+Install 40 tools
+Watch tutorials
+Collect bookmarks
+Never build
+
+Do:
+
+One concept
+↓
+One tool
+↓
+One project
+↓
+Repeat
+
+
+---
+
+Based on Your Interests (building projects + making money)
+
+A strong route is:
+
+Web Development
+↓
+Automation (Python)
+↓
+Cloud
+↓
+Security
+↓
+Freelance / Client Projects
+
+That path creates both technical depth and monetizable skills.
+
+If you tell me your goal:
+
+cybersecurity career
+
+bug bounty
+
+freelance web dev
+
+SaaS building
+
+automation business
+
+IT job
+
+full-stack dev

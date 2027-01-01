@@ -1,0 +1,85 @@
+ Proprietary License
+KINGMAN DIGITAL CYBER NETWORK (KDCN)
+KDCN37K Workspace
+
+Copyright (c) 2026 KINGMAN DIGITAL CYBER NETWORK (KDCN).
+All rights reserved.
+
+Maintainer: KINGMAN KE - KENNEDY KITHIYA KITANGA
+Business Since: 03 January 2021
+Contact: kingmandigitalcybernetwork@gmail.com
+
+---
+
+1. Ownership
+
+This software, source code, documentation, scripts, configurations, templates, and all related materials in KDCN37K are the confidential and proprietary property of KINGMAN DIGITAL CYBER NETWORK (KDCN).
+
+2. What This License Covers
+
+This license covers the KDCN37K workspace in its entirety, including:
+- Source code, scripts, and automation
+- Documentation, README, ROADMAP, CHANGELOG, guides
+- Configurations, themes, keyboard layouts
+- Templates, reports, and project definitions
+- CyberLab documentation and lab definitions
+
+Third party tools referenced or used in this workspace, such as nikto, sqlmap, exiftool, yt-dlp, and others, remain under their own original licenses. This license does not claim ownership of those third party tools.
+
+3. Permissions - What You May Do
+
+Without written permission, you may:
+- Read this repository for personal learning, if you have been given access
+- Report security issues privately, following SECURITY.md
+
+Nothing else is permitted without explicit written permission.
+
+4. Restrictions - What You May NOT Do
+
+Without explicit written permission from the copyright owner, you may NOT:
+- Use, copy, modify, merge, publish, distribute, sublicense, or sell copies of this software
+- Reproduce, redistribute, or re-host this workspace or any part of it
+- Use this workspace, scripts, or lab materials for unauthorized access, data theft, disruption, or any illegal activity
+- Use KDCN37K tools, scripts, or documentation to attack, probe, or exploit systems without written authorization from the system owner
+- Remove, alter, or obscure copyright notices, license headers, or attribution
+- Claim ownership, authorship, or affiliation with KINGMAN DIGITAL CYBER NETWORK
+
+5. Defensive Use Only
+
+KDCN37K is a defensive security and learning workspace. Lab tools and materials are for:
+- Learning and research in controlled environments
+- Defensive security, auditing with permission, and system hardening
+- Authorized testing on systems you own or have written permission to test
+
+Any offensive, unauthorized, or illegal use is strictly prohibited and is not authorized by this license.
+
+6. No Secrets, No Client Data
+
+This license does not grant any right to access, copy, or distribute passwords, tokens, private keys, credentials, backup keys, or client data, even if such data is accidentally present. If you find such data, report it privately following SECURITY.md and delete your copy.
+
+7. No Warranty
+
+This software is provided AS IS, without warranty of any kind, express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, and non-infringement. The copyright owner does not guarantee that the software is error free, secure, or suitable for any specific use.
+
+8. Limitation of Liability
+
+In no event shall KINGMAN DIGITAL CYBER NETWORK (KDCN) or KINGMAN KE be liable for any claim, damages, or other liability, whether in an action of contract, tort, or otherwise, arising from, out of, or in connection with the software or the use or other dealings in the software.
+
+9. Termination
+
+This license terminates automatically if you violate any term. Upon termination, you must delete all copies and stop all use.
+
+10. Licensing Inquiries
+
+For licensing inquiries, permission requests, partnership, or commercial use, contact:
+
+KINGMAN DIGITAL CYBER NETWORK (KDCN)
+Email: kingmandigitalcybernetwork@gmail.com
+Subject: KDCN37K License Request - [Your Purpose]
+
+Include: Who you are, what you want to use, for what purpose, for how long, and whether it is commercial or non-commercial.
+
+---
+
+KDCN37K - KINGMAN DIGITAL CYBER NETWORK
+Learn deliberately. Validate rigorously. Integrate responsibly.
