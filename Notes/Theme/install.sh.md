@@ -1,10 +1,10 @@
-# !/data/data/com.termux/files/usr/bin/bash
+#!/data/data/com.termux/files/usr/bin/bash
 
-GITHUB_USERRR="Kingman37-net"
+GITHUB_USERR="Kingman37-net"
 REPO_NAME="kdcn-workspace"
 BRANCH="main"
 
-RAW_BASE="https://raw.githubusercontent.com/${GITHUB_USERRR}/${REPO_NAME}/${BRANCH}"
+RAW_BASE="https://raw.githubusercontent.com/${GITHUB_USERR}/${REPO_NAME}/${BRANCH}"
 BANNER_DEST="$HOME/banner.sh"
 FONTS_DIR="$HOME/.termux/fonts"
 
