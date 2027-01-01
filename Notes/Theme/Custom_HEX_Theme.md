@@ -30,7 +30,7 @@ stylish_font_menu() {
   local max_page=$(( (total + per_page - 1) / per_page ))
 
   while true; do
-    codex_ascii_banner
+    kdcn_ascii_banner
     local start=$(( (page - 1) * per_page ))
     local end=$(( start + per_page - 1 ))
     [ "$end" -ge "$total" ] && end=$(( total - 1 ))

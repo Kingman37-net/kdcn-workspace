@@ -1,6 +1,6 @@
 # Logo Assets
 
-This directory is reserved for approved KDCN Theme-v1 / CODEX BD Cyber Security identity assets.
+This directory is reserved for approved KDCN Theme-v1 / KDCN 37K Cyber Security identity assets.
 
 ## Accepted asset formats
 

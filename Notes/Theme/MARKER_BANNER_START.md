@@ -1,16 +1,16 @@
 # !/data/data/com.termux/files/usr/bin/bash
 
-SUBTITLE="CODEX BD CYBER SECURITY // SYSTEM ONLINE"
+SUBTITLE="KDCN 37K CYBER SECURITY // SYSTEM ONLINE"
 BANNER_PATH="$HOME/banner.sh"
-ACTIVE_BANNER_FILE="$HOME/.codexbd_selected_banner"
-BANNER_ENABLED_FILE="$HOME/.codexbd_banner_enabled"
+ACTIVE_BANNER_FILE="$HOME/.kdcn37k_selected_banner"
+BANNER_ENABLED_FILE="$HOME/.kdcn37k_banner_enabled"
 
-MARKER_BANNER_START="# >>> CODEXBD BANNER ONLY START <<<"
-MARKER_BANNER_END="# <<< CODEXBD BANNER ONLY END >>>"
-MARKER_SHELL_START="# >>> CODEXBD SHELL ONLY START <<<"
-MARKER_SHELL_END="# <<< CODEXBD SHELL ONLY END >>>"
-LEGACY_MARKER_START="# >>> CODEXBD NETHUNTER BANNER & SHELL START <<<"
-LEGACY_MARKER_END="# <<< CODEXBD NETHUNTER BANNER & SHELL END >>>"
+MARKER_BANNER_START="# >>> KDCN37K BANNER ONLY START <<<"
+MARKER_BANNER_END="# <<< KDCN37K BANNER ONLY END >>>"
+MARKER_SHELL_START="# >>> KDCN37K SHELL ONLY START <<<"
+MARKER_SHELL_END="# <<< KDCN37K SHELL ONLY END >>>"
+LEGACY_MARKER_START="# >>> KDCN37K NETHUNTER BANNER & SHELL START <<<"
+LEGACY_MARKER_END="# <<< KDCN37K NETHUNTER BANNER & SHELL END >>>"
 
 COLORS_FILE="$HOME/.termux/colors.properties"
 FONT_FILE="$HOME/.termux/font.ttf"
@@ -886,7 +886,7 @@ futuristic_loader() {
   echo ""
 }
 
-codex_ascii_banner() {
+kdcn_ascii_banner() {
   clear
   echo -e "${C}==========================================${RST}"
   echo -e "${C} ██████╗  ██████╗  ██████╗  ███████╗ ██╗  ██╗${RST}"
@@ -902,7 +902,7 @@ codex_ascii_banner() {
   echo -e "${M}        ██████╔╝ ██████╔╝${RST}"
   echo -e "${M}        ╚═════╝  ╚═════╝ ${RST}"
   echo -e "${C}==========================================${RST}"
-  echo -e "${Y}     [ CODEX BD // TERMUX-STYLE STUDIO ]${RST}"
+  echo -e "${Y}     [ KDCN 37K // TERMUX-STYLE STUDIO ]${RST}"
   echo -e "${W}      Dev : ${G}Khokon Talukdar${RST}"
   echo -e "${C}==========================================${RST}"
 }
@@ -956,7 +956,7 @@ apply_font_file() {
   cp "$src" "$FONT_FILE"
   termux-reload-settings 2>/dev/null || true
   echo -e " ${G}[OK]${RST} Font: ${C}${label}${RST}"
-  echo -e " ${Y}0123456789 ABCDEFG -> != === => {CODEX BD}${RST}"
+  echo -e " ${Y}0123456789 ABCDEFG -> != === => {KDCN 37K}${RST}"
 }
 
 background_color_menu() {
@@ -966,7 +966,7 @@ background_color_menu() {
   local max_page=$(( (total + per_page - 1) / per_page ))
 
   while true; do
-    codex_ascii_banner
+    kdcn_ascii_banner
     local start=$(( (page - 1) * per_page ))
     local end=$(( start + per_page - 1 ))
     [ "$end" -ge "$total" ] && end=$(( total - 1 ))
@@ -1033,7 +1033,7 @@ stylish_font_menu() {
   local max_page=$(( (total + per_page - 1) / per_page ))
 
   while true; do
-    codex_ascii_banner
+    kdcn_ascii_banner
     local start=$(( (page - 1) * per_page ))
     local end=$(( start + per_page - 1 ))
     [ "$end" -ge "$total" ] && end=$(( total - 1 ))
@@ -1191,11 +1191,11 @@ EOF
 # Sets ONLY the custom shell prompt block in ~/.bashrc without touching banner
 set_custom_shell_prompt() {
     printf "\n${YELLOW}  --- Set Custom Shell Prompt ---${NC}\n"
-    printf "${CYAN}  Enter username for 'user㉿codexbd' (leave blank for 'user'): ${NC}"
+    printf "${CYAN}  Enter username for 'user㉿kdcn37k' (leave blank for 'user'): ${NC}"
     read -r custom_user
     [ -z "$custom_user" ] && custom_user="user"
 
-    printf "${YELLOW}  Save ONLY custom shell prompt '%s㉿codexbd'? (y/n): ${NC}" "$custom_user"
+    printf "${YELLOW}  Save ONLY custom shell prompt '%s㉿kdcn37k'? (y/n): ${NC}" "$custom_user"
     read -r confirm_s
     case "$confirm_s" in
         y|Y)
@@ -1206,10 +1206,10 @@ set_custom_shell_prompt() {
             cat << EOF >> "$HOME/.bashrc"
 
 $MARKER_SHELL_START
-export PS1="\[\033[1;34m\]┌──(\[\033[1;31m\]${custom_user}\[\033[1;32m\]㉿\[\033[1;36m\]codexbd\[\033[1;34m\])-[\[\033[1;33m\]\A\[\033[1;34m\]]-[\[\033[1;37m\]\w\[\033[1;34m\]]\n\[\033[1;34m\]└─\[\033[1;31m\]# \[\033[0m\]"
+export PS1="\[\033[1;34m\]┌──(\[\033[1;31m\]${custom_user}\[\033[1;32m\]㉿\[\033[1;36m\]kdcn37k\[\033[1;34m\])-[\[\033[1;33m\]\A\[\033[1;34m\]]-[\[\033[1;37m\]\w\[\033[1;34m\]]\n\[\033[1;34m\]└─\[\033[1;31m\]# \[\033[0m\]"
 $MARKER_SHELL_END
 EOF
-            printf "${GREEN}  [✓] Only shell prompt '%s㉿codexbd' set! Banner was NOT changed.${NC}\n\n" "$custom_user"
+            printf "${GREEN}  [✓] Only shell prompt '%s㉿kdcn37k' set! Banner was NOT changed.${NC}\n\n" "$custom_user"
             cd "$HOME" || exit 0
             exec bash -l
             ;;
@@ -1263,7 +1263,7 @@ printf "${YELLOW}  ⚡ %s${NC}\n" "$SUBTITLE"
 printf "${GREEN}  ============================================================${NC}\n"
 printf "${WHITE}  👑 Developer : ${GREEN}Khokon Talukdar${NC}\n"
 printf "${WHITE}  🌐 Facebook  : ${CYAN}https://www.facebook.com/Khokon.talukder.2026${NC}\n"
-printf "${WHITE}  🐙 GitHub    : ${GREEN}https://github.com/codexbd04${NC}\n"
+printf "${WHITE}  🐙 GitHub    : ${GREEN}https://github.com/Kingman37-net${NC}\n"
 printf "${WHITE}  ✈️  Telegram  : ${PURPLE}@d3v1lj0k3r${NC}\n"
 printf "${GREEN}  ------------------------------------------------------------${NC}\n"
 printf "${WHITE}  User         : ${CYAN}%s${NC}\n" "$(whoami)"
@@ -1272,7 +1272,7 @@ printf "${GREEN}  ============================================================${
 echo ""
 
 printf "${CYAN}   [1] Banner            ${GRAY}--> ${WHITE}11 ASCII Banners${NC}\n"
-printf "${GREEN}   [2] Shell Prompt      ${GRAY}--> ${WHITE}Custom user㉿codexbd${NC}\n"
+printf "${GREEN}   [2] Shell Prompt      ${GRAY}--> ${WHITE}Custom user㉿kdcn37k${NC}\n"
 printf "${BLUE}   [3] Background Color  ${GRAY}--> ${WHITE}150 Themes + HEX${NC}\n"
 printf "${PURPLE}   [4] Font              ${GRAY}--> ${WHITE}105 Fonts + Local TTF${NC}\n"
 printf "${RED}   [5] Remove All        ${GRAY}--> ${WHITE}Banner, Shell, Color & Font${NC}\n"

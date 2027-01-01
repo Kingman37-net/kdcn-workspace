@@ -26,7 +26,7 @@ futuristic_loader() {
   echo ""
 }
 
-codex_ascii_banner() {
+kdcn_ascii_banner() {
   clear
   echo -e "${C}==========================================${RST}"
   echo -e "${C} ██████╗  ██████╗  ██████╗  ███████╗ ██╗  ██╗${RST}"
@@ -42,7 +42,7 @@ codex_ascii_banner() {
   echo -e "${M}        ██████╔╝ ██████╔╝${RST}"
   echo -e "${M}        ╚═════╝  ╚═════╝ ${RST}"
   echo -e "${C}==========================================${RST}"
-  echo -e "${Y}     [ CODEX BD // TERMUX-STYLE STUDIO ]${RST}"
+  echo -e "${Y}     [ KDCN 37K // TERMUX-STYLE STUDIO ]${RST}"
   echo -e "${W}      Dev : ${G}Khokon Talukdar${RST}"
   echo -e "${C}==========================================${RST}"
 }

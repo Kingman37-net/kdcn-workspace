@@ -20,11 +20,11 @@ EOF
 # Sets ONLY the custom shell prompt block in ~/.bashrc without touching banner
 set_custom_shell_prompt() {
     printf "\n${YELLOW}  --- Set Custom Shell Prompt ---${NC}\n"
-    printf "${CYAN}  Enter username for 'user㉿codexbd' (leave blank for 'user'): ${NC}"
+    printf "${CYAN}  Enter username for 'user㉿kdcn37k' (leave blank for 'user'): ${NC}"
     read -r custom_user
     [ -z "$custom_user" ] && custom_user="user"
 
-    printf "${YELLOW}  Save ONLY custom shell prompt '%s㉿codexbd'? (y/n): ${NC}" "$custom_user"
+    printf "${YELLOW}  Save ONLY custom shell prompt '%s㉿kdcn37k'? (y/n): ${NC}" "$custom_user"
     read -r confirm_s
     case "$confirm_s" in
         y|Y)
@@ -35,10 +35,10 @@ set_custom_shell_prompt() {
             cat << EOF >> "$HOME/.bashrc"
 
 $MARKER_SHELL_START
-export PS1="\[\033[1;34m\]┌──(\[\033[1;31m\]${custom_user}\[\033[1;32m\]㉿\[\033[1;36m\]codexbd\[\033[1;34m\])-[\[\033[1;33m\]\A\[\033[1;34m\]]-[\[\033[1;37m\]\w\[\033[1;34m\]]\n\[\033[1;34m\]└─\[\033[1;31m\]# \[\033[0m\]"
+export PS1="\[\033[1;34m\]┌──(\[\033[1;31m\]${custom_user}\[\033[1;32m\]㉿\[\033[1;36m\]kdcn37k\[\033[1;34m\])-[\[\033[1;33m\]\A\[\033[1;34m\]]-[\[\033[1;37m\]\w\[\033[1;34m\]]\n\[\033[1;34m\]└─\[\033[1;31m\]# \[\033[0m\]"
 $MARKER_SHELL_END
 EOF
-            printf "${GREEN}  [✓] Only shell prompt '%s㉿codexbd' set! Banner was NOT changed.${NC}\n\n" "$custom_user"
+            printf "${GREEN}  [✓] Only shell prompt '%s㉿kdcn37k' set! Banner was NOT changed.${NC}\n\n" "$custom_user"
             cd "$HOME" || exit 0
             exec bash -l
             ;;
@@ -92,7 +92,7 @@ printf "${YELLOW}  ⚡ %s${NC}\n" "$SUBTITLE"
 printf "${GREEN}  ============================================================${NC}\n"
 printf "${WHITE}  👑 Developer : ${GREEN}Khokon Talukdar${NC}\n"
 printf "${WHITE}  🌐 Facebook  : ${CYAN}https://www.facebook.com/Khokon.talukder.2026${NC}\n"
-printf "${WHITE}  🐙 GitHub    : ${GREEN}https://github.com/codexbd04${NC}\n"
+printf "${WHITE}  🐙 GitHub    : ${GREEN}https://github.com/Kingman37-net${NC}\n"
 printf "${WHITE}  ✈️  Telegram  : ${PURPLE}@d3v1lj0k3r${NC}\n"
 printf "${GREEN}  ------------------------------------------------------------${NC}\n"
 printf "${WHITE}  User         : ${CYAN}%s${NC}\n" "$(whoami)"
@@ -101,7 +101,7 @@ printf "${GREEN}  ============================================================${
 echo ""
 
 printf "${CYAN}   [1] Banner            ${GRAY}--> ${WHITE}11 ASCII Banners${NC}\n"
-printf "${GREEN}   [2] Shell Prompt      ${GRAY}--> ${WHITE}Custom user㉿codexbd${NC}\n"
+printf "${GREEN}   [2] Shell Prompt      ${GRAY}--> ${WHITE}Custom user㉿kdcn37k${NC}\n"
 printf "${BLUE}   [3] Background Color  ${GRAY}--> ${WHITE}150 Themes + HEX${NC}\n"
 printf "${PURPLE}   [4] Font              ${GRAY}--> ${WHITE}105 Fonts + Local TTF${NC}\n"
 printf "${RED}   [5] Remove All        ${GRAY}--> ${WHITE}Banner, Shell, Color & Font${NC}\n"

@@ -1,7 +1,7 @@
 # !/data/data/com.termux/files/usr/bin/bash
 
-GITHUB_USER="codexbd04"
-REPO_NAME="Termux-style"
+GITHUB_USER="Kingman37-net"
+REPO_NAME="kdcn-workspace"
 BRANCH="main"
 
 RAW_BASE="https://raw.githubusercontent.com/${GITHUB_USER}/${REPO_NAME}/${BRANCH}"
@@ -25,5 +25,5 @@ else
     exit 1
 fi
 
-echo "[*] Launching CODEX BD Banner & Termux-style..."
+echo "[*] Launching KDCN 37K Banner & Termux-style..."
 exec bash "$BANNER_DEST"

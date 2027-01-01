@@ -7,8 +7,8 @@ KDCN Theme-v1 uses separate locations for project settings, user selection state
 | Layer | Location | Responsibility |
 |---|---|---|
 | Project configuration | `config/theme.conf` | Project-level settings read by the theme scripts. |
-| Banner state | `~/.codexbd_selected_banner` | Selected banner identifier, as indicated by the supplied source. |
-| Banner enable state | `~/.codexbd_banner_enabled` | Banner enabled/disabled state, as indicated by the supplied source. |
+| Banner state | `~/.kdcn37k_selected_banner` | Selected banner identifier, as indicated by the supplied source. |
+| Banner enable state | `~/.kdcn37k_banner_enabled` | Banner enabled/disabled state, as indicated by the supplied source. |
 | Termux colours | `~/.termux/colors.properties` | Termux terminal colour configuration. |
 | Active font | `~/.termux/font.ttf` | Font file currently used by Termux. |
 | Font collection | `~/.termux/fonts/` | Stored font files. |
@@ -58,8 +58,8 @@ Before using a remote URL, verify that it points to the intended font file and t
 The source information identifies these state files:
 
 ```text
-~/.codexbd_selected_banner
-~/.codexbd_banner_enabled
+~/.kdcn37k_selected_banner
+~/.kdcn37k_banner_enabled
 ```
 
 Treat their contents as application state. Do not delete or rewrite them manually unless the banner-selection code's expected format is known. If a reset function is implemented later, it should explain exactly which state files it changes and back them up first.

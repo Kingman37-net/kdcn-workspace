@@ -22,7 +22,7 @@ apply_font_file() {
   cp "$src" "$FONT_FILE"
   termux-reload-settings 2>/dev/null || true
   echo -e " ${G}[OK]${RST} Font: ${C}${label}${RST}"
-  echo -e " ${Y}0123456789 ABCDEFG -> != === => {CODEX BD}${RST}"
+  echo -e " ${Y}0123456789 ABCDEFG -> != === => {KDCN 37K}${RST}"
 }
 
 background_color_menu() {
@@ -32,7 +32,7 @@ background_color_menu() {
   local max_page=$(( (total + per_page - 1) / per_page ))
 
   while true; do
-    codex_ascii_banner
+    kdcn_ascii_banner
     local start=$(( (page - 1) * per_page ))
     local end=$(( start + per_page - 1 ))
     [ "$end" -ge "$total" ] && end=$(( total - 1 ))

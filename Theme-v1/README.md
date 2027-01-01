@@ -1,6 +1,6 @@
 # KDCN THEME-v1
 
-**Project:** KDCN / CODEX BD Cyber Security Terminal Theme  
+**Project:** KDCN / KDCN 37K Cyber Security Terminal Theme  
 **Platform:** Termux on Android (Bash-first)  
 **Project directory:** `~/KDCN37K/Theme-v1`
 
@@ -10,7 +10,7 @@ KDCN Theme-v1 is a modular terminal-customization project intended to bring a co
 
 The source material shared for this project identifies the banner subtitle as:
 
-> CODEX BD CYBER SECURITY // SYSTEM ONLINE
+> KDCN 37K CYBER SECURITY // SYSTEM ONLINE
 
 The system is designed around these areas:
 
@@ -92,8 +92,8 @@ The source information supplied for this project refers to the following user-ho
 
 | Path | Purpose indicated by the source |
 |---|---|
-| `~/.codexbd_selected_banner` | Stores the selected banner identifier. |
-| `~/.codexbd_banner_enabled` | Stores whether banner display is enabled. |
+| `~/.kdcn37k_selected_banner` | Stores the selected banner identifier. |
+| `~/.kdcn37k_banner_enabled` | Stores whether banner display is enabled. |
 | `~/.termux/colors.properties` | Termux colour configuration file. |
 | `~/.termux/font.ttf` | Active Termux font file. |
 | `~/.termux/fonts/` | Directory for downloaded or stored font files. |
@@ -144,7 +144,7 @@ The uninstaller removes only the marked KDCN Theme-v1 startup block. It does not
 When changing a module, update its documentation and preserve the separation between:
 
 1. project files inside `Theme-v1/`;
-2. user-home state files such as `.codexbd_selected_banner`;
+2. user-home state files such as `.kdcn37k_selected_banner`;
 3. Termux appearance files inside `~/.termux/`;
 4. shell startup integration inside `.bashrc` or `.zshrc`.
 
